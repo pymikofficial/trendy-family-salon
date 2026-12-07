@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Trendy Family Salon | Family salon near South City Mall, Kolkata</title>
-<meta name="description" content="Trendy Family Salon near South City Mall, Kolkata. Haircuts, pedicures and grooming for the whole family by Munawar. Book on WhatsApp.">
+<meta name="description" content="Trendy Family Salon near South City Mall, Kolkata. Haircuts, beard styling, facials, hair colour, hair patch and pedicure for the whole family by Munawar. Book on WhatsApp.">
 <meta name="theme-color" content="#0f0e0c">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Trendy Family Salon, near South City Mall, Kolkata">
@@ -22,12 +22,14 @@
   "description": "Family salon near South City Mall, Kolkata, run by Munawar.",
   "address": {
     "@type": "PostalAddress",
-    "streetAddress": "Near South City Mall",
+    "streetAddress": "261/3 Prince Anwar Shah Road, near Manna Khabar More",
     "addressLocality": "Kolkata",
     "addressRegion": "West Bengal",
     "addressCountry": "IN"
   },
-  "areaServed": "Kolkata"
+  "areaServed": "Kolkata",
+  "telephone": "+91 97488 00113",
+  "image": "assets/img/storefront.jpg"
 }
 </script>
 <style>
@@ -159,6 +161,12 @@ section{padding:88px 0}
 .map{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);min-height:340px;background:var(--ink-3)}
 .map iframe{width:100%;height:100%;min-height:340px;border:0;filter:grayscale(.35) contrast(1.05)}
 
+.findus{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
+@media(min-width:900px){.findus{gap:24px;max-width:760px;margin-inline:auto;margin-top:48px}}
+.findus figure{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--ink)}
+.findus img,.findus video{width:100%;height:auto;aspect-ratio:3/4.4;object-fit:cover;display:block;background:var(--ink-3)}
+.findus figcaption{padding:12px 14px;font-size:.85rem;color:var(--ivory-dim)}
+
 footer{padding:40px 0 120px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
 @media(min-width:760px){footer{padding-bottom:44px}}
 .foot{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
@@ -219,7 +227,7 @@ footer{padding:40px 0 120px;border-top:1px solid var(--line);color:var(--muted);
           <a class="btn btn-gold js-wa" href="#visit"><svg><use href="#i-wa"/></svg>Book on WhatsApp</a>
           <a class="btn btn-line js-call" href="#visit"><svg><use href="#i-call"/></svg>Call the salon</a>
         </div>
-        <a class="loc" href="#visit"><svg><use href="#i-pin"/></svg>On the road near South City Mall, Kolkata</a>
+        <a class="loc" href="#visit"><svg><use href="#i-pin"/></svg>Prince Anwar Shah Road, close to South City Mall</a>
       </div>
       <div class="stack reveal" aria-hidden="true">
         <figure class="a"><img src="assets/img/guest-3.jpg" alt="" width="972" height="1296"></figure>
@@ -255,7 +263,7 @@ footer{padding:40px 0 120px;border-top:1px solid var(--line);color:var(--muted);
       <div class="head reveal">
         <span class="eyebrow">Services</span>
         <h2>The menu</h2>
-        <p class="lead">Message on WhatsApp for anything not listed here, Munawar will tell you straight away.</p>
+        <p class="lead">Prices on WhatsApp for now. Message for anything not listed here and Munawar will tell you straight away.</p>
       </div>
       <div class="menu reveal" id="menu"></div>
       <div class="menu-note reveal">
@@ -293,7 +301,17 @@ footer{padding:40px 0 120px;border-top:1px solid var(--line);color:var(--muted);
           </div>
         </div>
       </div>
-      <div class="map reveal"><iframe id="map" title="Map near South City Mall, Kolkata" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+      <div class="map reveal"><iframe id="map" title="Map of Trendy Family Salon, Prince Anwar Shah Road, Kolkata" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+    </div>
+    <div class="wrap findus">
+      <figure class="reveal">
+        <img src="assets/img/storefront.jpg" alt="Trendy Family Salon entrance with black and gold door" width="900" height="1200">
+        <figcaption>Look for the black and gold door, right under the cafe sign.</figcaption>
+      </figure>
+      <figure class="reveal">
+        <video src="assets/walk-to-salon.mp4" poster="assets/img/walk-poster.jpg" controls muted playsinline preload="none" width="474" height="848"></video>
+        <figcaption>A 30 second walk from the crossing to the salon.</figcaption>
+      </figure>
     </div>
   </section>
 </main>
@@ -318,17 +336,22 @@ footer{padding:40px 0 120px;border-top:1px solid var(--line);color:var(--muted);
    Leave a value empty ("") and the site hides or softens it.
    ========================================================= */
 const SALON = {
-  phone: "",            // 10 digit mobile, e.g. "9876543210"
+  phone: "9748800113",  // 10 digit mobile
   whatsapp: "",         // leave empty to use the same number as phone
-  address: "On the road near South City Mall, Kolkata",
-  mapQuery: "South City Mall, Kolkata",
+  address: "261/3 Prince Anwar Shah Road, near Manna Khabar More, close to South City Mall, Kolkata",
+  mapQuery: "261/3 Prince Anwar Shah Road, Kolkata",
   hours: "",            // e.g. "Open daily, 10 AM to 9 PM"
   waMessage: "Hi Munawar, I found Trendy Family Salon online and would like to book an appointment."
 };
 
 // price: "" shows "Ask on WhatsApp"
 const SERVICES = [
-  { name: "Haircut and styling", desc: "Cuts and styling, finished the way you like to wear it.", price: "" },
+  { name: "Men's haircut and styling", desc: "Fades, textured crops and classic cuts, finished the way you like to wear it.", price: "" },
+  { name: "Women's haircut and styling", desc: "Trims, layers and restyles for every length of hair.", price: "" },
+  { name: "Beard trim and styling", desc: "Shaping, line-ups and grooming for a beard that looks looked after.", price: "" },
+  { name: "Hair colour", desc: "Colour and grey coverage with salon-grade products.", price: "" },
+  { name: "Facial", desc: "Cleansing and glow facials for skin that needs a reset.", price: "" },
+  { name: "Hair patch", desc: "Natural looking, non-surgical hair patches fitted and styled in the salon.", price: "" },
   { name: "Pedicure", desc: "A full pedicure that leaves tired, walked-on feet clean, smooth and comfortable again.", price: "" }
 ];
 
