@@ -31,6 +31,7 @@
     "addressCountry": "IN"
   },
   "areaServed": "Kolkata",
+  "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], "opens": "09:00", "closes": "22:00"}],
   "telephone": ["+91 97488 00113", "+91 70036 11917"],
   "image": "https://trendy-family-salon.netlify.app/assets/img/storefront-night.jpg",
   "url": "https://trendy-family-salon.netlify.app/"
@@ -244,7 +245,7 @@ footer{padding:40px 0 120px;border-top:1px solid var(--line);color:var(--muted);
           <a class="btn btn-gold js-wa" href="#visit"><svg><use href="#i-wa"/></svg>Book on WhatsApp</a>
           <a class="btn btn-line js-call" href="#visit"><svg><use href="#i-call"/></svg>Call the salon</a>
         </div>
-        <a class="loc" href="#visit"><svg><use href="#i-pin"/></svg>Prince Anwar Shah Road, close to South City Mall</a>
+        <a class="loc" href="#visit"><svg><use href="#i-pin"/></svg>Prince Anwar Shah Road, close to South City Mall. Open every day, 9 AM to 10 PM</a>
       </div>
       <div class="stack reveal" aria-hidden="true">
         <figure class="a"><img src="assets/img/storefront-night.jpg" alt="" width="1000" height="1333"></figure>
@@ -376,7 +377,7 @@ const SALON = {
   whatsapp: "",         // leave empty to use the same number as phone
   address: "261/3 Prince Anwar Shah Road, near Manna Khabar More, close to South City Mall, Kolkata",
   mapQuery: "261/3 Prince Anwar Shah Road, Kolkata",
-  hours: "",            // e.g. "Open daily, 10 AM to 9 PM"
+  hours: "Open every day, 9 AM to 10 PM",
   waMessage: "Hi Munawar, I found Trendy Family Salon online and would like to book an appointment."
 };
 
