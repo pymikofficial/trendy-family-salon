@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Trendy Family Salon | Family salon near South City Mall, Kolkata</title>
-<meta name="description" content="Trendy Family Salon near South City Mall, Kolkata. Haircuts, beard styling, facials, hair colour, hair patch and pedicure for the whole family by Munawar. Book on WhatsApp.">
+<meta name="description" content="Trendy Family Salon near South City Mall, Kolkata. Haircuts from Rs 150, shaving, hair colour, hair spa, facials, waxing, pedicure, manicure and hair wigs for gents and ladies, by Munawar. Book on WhatsApp.">
 <meta name="theme-color" content="#0f0e0c">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Trendy Family Salon, near South City Mall, Kolkata">
@@ -135,12 +135,17 @@ section{padding:88px 0}
 .services{background:var(--ivory);color:var(--ink)}
 .services .eyebrow{color:var(--gold-deep)}
 .services .lead{color:#5b5446}
-.menu{display:grid;gap:0;border-top:1px solid rgba(15,14,12,.14)}
-.item{display:grid;grid-template-columns:1fr auto;gap:6px 20px;padding:24px 0;border-bottom:1px solid rgba(15,14,12,.14)}
-.item h3{font-size:1.5rem}
-.item p{grid-column:1/-1;color:#5b5446;font-size:.95rem;max-width:40rem}
-.price{font-family:var(--serif);font-size:1.3rem;color:var(--gold-deep);align-self:end}
-.price.ask{font-family:var(--sans);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+.tabs{display:inline-flex;gap:6px;padding:6px;border-radius:999px;background:#ebe3d2;margin-bottom:36px}
+.tabs button{all:unset;cursor:pointer;padding:10px 22px;border-radius:999px;font-weight:700;font-size:.92rem;color:#5b5446}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--gold-soft)}
+.tabs button:focus-visible{outline:2px solid var(--gold-deep);outline-offset:2px}
+.menu{display:grid;gap:36px 56px}
+@media(min-width:860px){.menu{grid-template-columns:1fr 1fr}}
+.cat h3{font-size:1.45rem;padding-bottom:10px;border-bottom:1px solid rgba(15,14,12,.18);margin-bottom:6px}
+.line{display:flex;align-items:baseline;gap:10px;padding:9px 0;font-size:.98rem}
+.line span:first-child{flex:none;max-width:70%}
+.line i{flex:1;border-bottom:1px dotted rgba(15,14,12,.3);transform:translateY(-4px)}
+.line b{font-family:var(--sans);font-weight:700;font-size:1rem;color:var(--gold-deep);white-space:nowrap}
 .menu-note{margin-top:28px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:22px 24px;border-radius:var(--r);background:var(--ink);color:var(--ivory)}
 .menu-note p{color:var(--ivory-dim);font-size:.95rem}
 
@@ -289,9 +294,13 @@ footer{padding:40px 0 120px;border-top:1px solid var(--line);color:var(--muted);
       <div class="head reveal">
         <span class="eyebrow">Services</span>
         <h2>The menu</h2>
-        <p class="lead">Prices on WhatsApp for now. Message for anything not listed here and Munawar will tell you straight away.</p>
+        <p class="lead">Clear prices for gents and ladies. Book on WhatsApp and Munawar will confirm your slot.</p>
       </div>
-      <div class="menu reveal" id="menu"></div>
+      <div class="tabs reveal" role="tablist" aria-label="Price list">
+        <button type="button" role="tab" aria-selected="true" data-menu="gents">Gents</button>
+        <button type="button" role="tab" aria-selected="false" data-menu="ladies">Ladies</button>
+      </div>
+      <div class="menu reveal" id="menu" role="tabpanel"></div>
       <div class="menu-note reveal">
         <p>Not sure what you need. Send a photo of the style you want on WhatsApp.</p>
         <a class="btn btn-gold btn-sm js-wa" href="#visit"><svg><use href="#i-wa"/></svg>Ask Munawar</a>
@@ -370,16 +379,22 @@ const SALON = {
   waMessage: "Hi Munawar, I found Trendy Family Salon online and would like to book an appointment."
 };
 
-// price: "" shows "Ask on WhatsApp"
-const SERVICES = [
-  { name: "Men's haircut and styling", desc: "Fades, textured crops and classic cuts, finished the way you like to wear it.", price: "" },
-  { name: "Women's haircut and styling", desc: "Trims, layers and restyles for every length of hair.", price: "" },
-  { name: "Beard trim and styling", desc: "Shaping, line-ups and grooming for a beard that looks looked after.", price: "" },
-  { name: "Hair colour", desc: "Colour and grey coverage with salon-grade products.", price: "" },
-  { name: "Facial", desc: "Cleansing and glow facials for skin that needs a reset.", price: "" },
-  { name: "Hair patch", desc: "Natural looking, non-surgical hair patches fitted and styled in the salon.", price: "" },
-  { name: "Pedicure", desc: "A full pedicure that leaves tired, walked-on feet clean, smooth and comfortable again.", price: "" }
-];
+// Price list in rupees, from the salon's own rate cards. Edit names and prices here.
+const MENU = {
+  gents: [
+    { cat: "Hair and shaving", items: [["Haircut",150],["Normal shaving",50],["Gillette foam shaving",100],["L'Oréal hair colour",549],["Garnier hair colour",350],["L'Oréal shampoo",100],["Hair spa",599],["Hair straightening",1599],["Hair fall treatment",599],["Head massage",199]] },
+    { cat: "Facial and skin", items: [["Face and neck de-tan",400],["Hand de-tan",499],["O3 facial",1499],["Lotus facial",1199],["Shahnaz facial",1299]] },
+    { cat: "Hands and feet", items: [["Normal pedicure",599],["Special pedicure",899],["Manicure",549],["Special manicure",799],["Back polishing",499],["Hand polishing",499]] },
+    { cat: "Hair wig", items: [["Hair wig",5999],["Hair wig servicing",499]] }
+  ],
+  ladies: [
+    { cat: "Hair care", items: [["Ladies haircut",399],["L'Oréal shampoo",349],["L'Oréal hair spa",999],["Oil massage and shoulder massage",599],["Head massage",349],["Hair smoothing",2999]] },
+    { cat: "Waxing and threading", items: [["Full hand waxing",399],["Back waxing",399],["Full leg waxing",599],["Underarm waxing",199],["Full face threading",149],["Eyebrow threading",30]] },
+    { cat: "Facial and polishing", items: [["Lotus facial",1299],["Shahnaz facial",1499],["O3 facial",1899],["Back polishing",399],["Hand polishing",299],["Full hand polishing",499]] },
+    { cat: "De-tan", items: [["De-tan",400],["Hand de-tan",500]] },
+    { cat: "Hands and feet", items: [["Normal pedicure",649],["Normal manicure",549],["Special pedicure",899],["Special manicure",749]] }
+  ]
+};
 
 const GUESTS = [
   ["guest-3.jpg",972,1296],["guest-5.jpg",718,949],["guest-1.jpg",972,1296],
@@ -394,7 +409,6 @@ const GUESTS = [
   const missing = [];
   if(!phone) missing.push("phone number");
   if(!SALON.hours) missing.push("opening hours");
-  if(SERVICES.some(s=>!s.price)) missing.push("prices");
 
   document.querySelectorAll(".js-wa").forEach(a=>{
     if(wa){ a.href = "https://wa.me/91"+wa+"?text="+encodeURIComponent(SALON.waMessage); a.target="_blank"; a.rel="noopener"; }
@@ -411,9 +425,16 @@ const GUESTS = [
   document.getElementById("map").src = "https://www.google.com/maps?q="+encodeURIComponent(SALON.mapQuery)+"&output=embed";
   document.getElementById("yr").textContent = new Date().getFullYear();
 
-  document.getElementById("menu").innerHTML = SERVICES.map(s=>
-    `<div class="item"><h3>${s.name}</h3><span class="price ${s.price?"":"ask"}">${s.price?("&#8377;"+s.price):"Ask on WhatsApp"}</span><p>${s.desc}</p></div>`
-  ).join("");
+  const menuEl = document.getElementById("menu");
+  const inr = n => "&#8377;" + n.toLocaleString("en-IN");
+  const showMenu = key => {
+    menuEl.innerHTML = MENU[key].map(c =>
+      `<div class="cat"><h3>${c.cat}</h3>${c.items.map(([n,p]) => `<div class="line"><span>${n}</span><i></i><b>${inr(p)}</b></div>`).join("")}</div>`
+    ).join("");
+    document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.menu === key));
+  };
+  document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => showMenu(b.dataset.menu)));
+  showMenu("gents");
 
   const g = document.getElementById("gallery");
   g.innerHTML = GUESTS.map(([f,w,h])=>`<button type="button" aria-label="Open photo"><img src="assets/img/${f}" width="${w}" height="${h}" alt="Munawar with a guest at Trendy Family Salon"></button>`).join("");
