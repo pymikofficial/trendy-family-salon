@@ -31,7 +31,7 @@
     "addressCountry": "IN"
   },
   "areaServed": "Kolkata",
-  "telephone": "+91 97488 00113",
+  "telephone": ["+91 97488 00113", "+91 70036 11917"],
   "image": "https://trendy-family-salon.netlify.app/assets/img/storefront-night.jpg",
   "url": "https://trendy-family-salon.netlify.app/"
 }
@@ -329,7 +329,7 @@ footer{padding:40px 0 120px;border-top:1px solid var(--line);color:var(--muted);
         <div class="card">
           <div class="row"><svg><use href="#i-pin"/></svg><div><b>Address</b><span id="addr"></span></div></div>
           <div class="row"><svg><use href="#i-clock"/></svg><div><b>Hours</b><span id="hours"></span></div></div>
-          <div class="row"><svg><use href="#i-call"/></svg><div><b>Phone and WhatsApp</b><span id="phone"></span></div></div>
+          <div class="row"><svg><use href="#i-call"/></svg><div><b>Call or WhatsApp</b><span id="phone"></span></div></div>
           <div class="cta-row">
             <a class="btn btn-gold js-wa" href="#visit"><svg><use href="#i-wa"/></svg>WhatsApp</a>
             <a class="btn btn-line" id="dir" href="#" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg>Directions</a>
@@ -372,6 +372,7 @@ footer{padding:40px 0 120px;border-top:1px solid var(--line);color:var(--muted);
    ========================================================= */
 const SALON = {
   phone: "9748800113",  // 10 digit mobile
+  phone2: "7003611917", // second call number, leave empty to hide
   whatsapp: "",         // leave empty to use the same number as phone
   address: "261/3 Prince Anwar Shah Road, near Manna Khabar More, close to South City Mall, Kolkata",
   mapQuery: "261/3 Prince Anwar Shah Road, Kolkata",
@@ -420,7 +421,11 @@ const GUESTS = [
 
   document.getElementById("addr").textContent = SALON.address;
   document.getElementById("hours").textContent = SALON.hours || "Message on WhatsApp for today's timings";
-  document.getElementById("phone").textContent = phone ? "+91 "+phone.slice(0,5)+" "+phone.slice(5) : "Number coming soon";
+  const fmt = n => "+91 "+n.slice(0,5)+" "+n.slice(5);
+  const phone2 = digits(SALON.phone2);
+  document.getElementById("phone").innerHTML = phone
+    ? `<a href="tel:+91${phone}">${fmt(phone)}</a> <small style="color:var(--muted)">(WhatsApp)</small>` + (phone2 ? `<br><a href="tel:+91${phone2}">${fmt(phone2)}</a>` : "")
+    : "Number coming soon";
   document.getElementById("dir").href = "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(SALON.mapQuery);
   document.getElementById("map").src = "https://www.google.com/maps?q="+encodeURIComponent(SALON.mapQuery)+"&output=embed";
   document.getElementById("yr").textContent = new Date().getFullYear();
