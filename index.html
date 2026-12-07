@@ -9,7 +9,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Trendy Family Salon, near South City Mall, Kolkata">
 <meta property="og:description" content="Different style, for the whole family. Book your chair with Munawar on WhatsApp.">
-<meta property="og:image" content="assets/img/guest-3.jpg">
+<meta property="og:image" content="assets/img/storefront-night.jpg">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,7 +29,7 @@
   },
   "areaServed": "Kolkata",
   "telephone": "+91 97488 00113",
-  "image": "assets/img/storefront.jpg"
+  "image": "assets/img/storefront-night.jpg"
 }
 </script>
 <style>
@@ -93,9 +93,9 @@ nav a:hover{color:var(--gold-soft)}
 .stack{position:relative;height:440px;max-width:460px;margin-inline:auto;width:100%}
 .stack figure{position:absolute;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 60px rgba(0,0,0,.55)}
 .stack figure img{width:100%;height:100%;object-fit:cover}
-.stack .a{width:62%;height:82%;left:0;top:0;transform:rotate(-3deg)}
-.stack .b{width:58%;height:70%;right:0;bottom:0;transform:rotate(3.5deg)}
-.stack .tag{position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);background:var(--ink-2);border:1px solid var(--line);padding:10px 16px;border-radius:999px;font-size:.8rem;color:var(--gold-soft);white-space:nowrap;z-index:3}
+.stack .a{width:66%;height:90%;left:0;top:0;transform:rotate(-2.5deg)}
+.stack .b{width:46%;height:56%;right:0;bottom:8%;transform:rotate(4deg)}
+.stack .tag{position:absolute;right:0;bottom:-6px;background:var(--ink-2);border:1px solid var(--line);padding:10px 16px;border-radius:999px;font-size:.8rem;color:var(--gold-soft);white-space:nowrap;z-index:3}
 @media(max-width:520px){.stack{height:360px}}
 
 /* marquee strip */
@@ -119,6 +119,13 @@ section{padding:88px 0}
 .fact svg{width:26px;height:26px;color:var(--gold);flex:none;margin-top:2px}
 .fact b{display:block;font-size:1rem;margin-bottom:2px}
 .fact p{color:var(--ivory-dim);font-size:.93rem}
+
+/* inside */
+.inside{border-top:1px solid var(--line);padding-top:72px}
+.inside-grid{display:grid;gap:36px;align-items:center}
+@media(min-width:900px){.inside-grid{grid-template-columns:1fr 380px;gap:72px}}
+.tour{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--ink-3);max-width:380px;width:100%;margin-inline:auto;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.tour video{width:100%;height:auto;aspect-ratio:478/850;object-fit:cover;display:block}
 
 /* services */
 .services{background:var(--ivory);color:var(--ink)}
@@ -208,6 +215,7 @@ footer{padding:40px 0 120px;border-top:1px solid var(--line);color:var(--muted);
     </a>
     <nav aria-label="Main">
       <a href="#about">Munawar</a>
+      <a href="#inside">Inside</a>
       <a href="#services">Services</a>
       <a href="#guests">Guests</a>
       <a href="#visit">Visit</a>
@@ -230,7 +238,7 @@ footer{padding:40px 0 120px;border-top:1px solid var(--line);color:var(--muted);
         <a class="loc" href="#visit"><svg><use href="#i-pin"/></svg>Prince Anwar Shah Road, close to South City Mall</a>
       </div>
       <div class="stack reveal" aria-hidden="true">
-        <figure class="a"><img src="assets/img/guest-3.jpg" alt="" width="972" height="1296"></figure>
+        <figure class="a"><img src="assets/img/storefront-night.jpg" alt="" width="1000" height="1333"></figure>
         <figure class="b"><img src="assets/img/guest-5.jpg" alt="" width="718" height="949"></figure>
         <span class="tag">Familiar faces in Munawar's chair</span>
       </div>
@@ -255,6 +263,20 @@ footer{padding:40px 0 120px;border-top:1px solid var(--line);color:var(--muted);
         <div class="fact"><svg><use href="#i-family"/></svg><div><b>One salon for the family</b><p>Parents, children and grandparents, all looked after in one visit.</p></div></div>
         <div class="fact"><svg><use href="#i-star"/></svg><div><b>Trusted by familiar faces</b><p>Well known names from Bengali film and television have sat in his chair.</p></div></div>
       </div>
+    </div>
+  </section>
+
+  <section id="inside" class="inside">
+    <div class="wrap inside-grid">
+      <div class="reveal">
+        <span class="eyebrow">Step inside</span>
+        <h2 style="margin:16px 0 18px">A look around the salon</h2>
+        <p class="lead" style="margin-bottom:28px">Take a quick walk past the chairs, the mirrors and the wall of happy regulars before you book your visit.</p>
+        <a class="btn btn-gold js-wa" href="#visit"><svg><use href="#i-wa"/></svg>Book your chair</a>
+      </div>
+      <figure class="tour reveal">
+        <video src="assets/salon-tour.mp4" poster="assets/img/tour-poster.jpg" controls muted playsinline preload="none" width="478" height="850"></video>
+      </figure>
     </div>
   </section>
 
