@@ -145,6 +145,8 @@ section{padding:88px 0}
 .cat h3{font-size:1.45rem;padding-bottom:10px;border-bottom:1px solid rgba(15,14,12,.18);margin-bottom:6px}
 .line{display:flex;align-items:baseline;gap:10px;padding:9px 0;font-size:.98rem}
 .line span:first-child{flex:none;max-width:70%}
+a.line{color:inherit;border-radius:8px;transition:background .15s ease}
+a.line:hover,a.line:focus-visible{background:rgba(169,127,28,.10);outline:none}
 .line i{flex:1;border-bottom:1px dotted rgba(15,14,12,.3);transform:translateY(-4px)}
 .line b{font-family:var(--sans);font-weight:700;font-size:1rem;color:var(--gold-deep);white-space:nowrap}
 .menu-note{margin-top:28px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:22px 24px;border-radius:var(--r);background:var(--ink);color:var(--ivory)}
@@ -295,7 +297,7 @@ footer{padding:40px 0 120px;border-top:1px solid var(--line);color:var(--muted);
       <div class="head reveal">
         <span class="eyebrow">Services</span>
         <h2>The menu</h2>
-        <p class="lead">Clear prices for gents and ladies. Book on WhatsApp and Munawar will confirm your slot.</p>
+        <p class="lead">Clear prices for gents and ladies. Tap any service to book it on WhatsApp, and Munawar will confirm your slot.</p>
       </div>
       <div class="tabs reveal" role="tablist" aria-label="Price list">
         <button type="button" role="tab" aria-selected="true" data-menu="gents">Gents</button>
@@ -330,7 +332,7 @@ footer{padding:40px 0 120px;border-top:1px solid var(--line);color:var(--muted);
         <div class="card">
           <div class="row"><svg><use href="#i-pin"/></svg><div><b>Address</b><span id="addr"></span></div></div>
           <div class="row"><svg><use href="#i-clock"/></svg><div><b>Hours</b><span id="hours"></span></div></div>
-          <div class="row"><svg><use href="#i-call"/></svg><div><b>Call or WhatsApp</b><span id="phone"></span></div></div>
+          <div class="row"><svg><use href="#i-call"/></svg><div><b>WhatsApp and call</b><span id="phone"></span></div></div>
           <div class="cta-row">
             <a class="btn btn-gold js-wa" href="#visit"><svg><use href="#i-wa"/></svg>WhatsApp</a>
             <a class="btn btn-line" id="dir" href="#" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg>Directions</a>
@@ -374,11 +376,11 @@ footer{padding:40px 0 120px;border-top:1px solid var(--line);color:var(--muted);
 const SALON = {
   phone: "9748800113",  // 10 digit mobile
   phone2: "7003611917", // second call number, leave empty to hide
-  whatsapp: "",         // leave empty to use the same number as phone
+  whatsapp: "9330671177", // WhatsApp booking number
   address: "261/3 Prince Anwar Shah Road, near Manna Khabar More, close to South City Mall, Kolkata",
   mapQuery: "261/3 Prince Anwar Shah Road, Kolkata",
   hours: "Open every day, 9 AM to 10 PM",
-  waMessage: "Hi Munawar, I found Trendy Family Salon online and would like to book an appointment."
+  waMessage: "Hi Munawar, I found Trendy Family Salon online and I want to visit your salon."
 };
 
 // Price list in rupees, from the salon's own rate cards. Edit names and prices here.
@@ -424,9 +426,11 @@ const GUESTS = [
   document.getElementById("hours").textContent = SALON.hours || "Message on WhatsApp for today's timings";
   const fmt = n => "+91 "+n.slice(0,5)+" "+n.slice(5);
   const phone2 = digits(SALON.phone2);
-  document.getElementById("phone").innerHTML = phone
-    ? `<a href="tel:+91${phone}">${fmt(phone)}</a> <small style="color:var(--muted)">(WhatsApp)</small>` + (phone2 ? `<br><a href="tel:+91${phone2}">${fmt(phone2)}</a>` : "")
-    : "Number coming soon";
+  const waLink = msg => "https://wa.me/91"+wa+"?text="+encodeURIComponent(msg);
+  document.getElementById("phone").innerHTML =
+    (wa ? `WhatsApp <a href="${waLink(SALON.waMessage)}" target="_blank" rel="noopener">${fmt(wa)}</a><br>` : "") +
+    (phone ? `Call <a href="tel:+91${phone}">${fmt(phone)}</a>` : "") +
+    (phone2 ? ` or <a href="tel:+91${phone2}">${fmt(phone2)}</a>` : "");
   document.getElementById("dir").href = "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(SALON.mapQuery);
   document.getElementById("map").src = "https://www.google.com/maps?q="+encodeURIComponent(SALON.mapQuery)+"&output=embed";
   document.getElementById("yr").textContent = new Date().getFullYear();
@@ -435,7 +439,7 @@ const GUESTS = [
   const inr = n => "&#8377;" + n.toLocaleString("en-IN");
   const showMenu = key => {
     menuEl.innerHTML = MENU[key].map(c =>
-      `<div class="cat"><h3>${c.cat}</h3>${c.items.map(([n,p]) => `<div class="line"><span>${n}</span><i></i><b>${inr(p)}</b></div>`).join("")}</div>`
+      `<div class="cat"><h3>${c.cat}</h3>${c.items.map(([n,p]) => `<a class="line" href="${wa ? waLink(`Hi Munawar, I want to book ${n} (Rs ${p}) at Trendy Family Salon.`) : "#visit"}" target="_blank" rel="noopener"><span>${n}</span><i></i><b>${inr(p)}</b></a>`).join("")}</div>`
     ).join("");
     document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.menu === key));
   };
