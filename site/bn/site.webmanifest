@@ -1,0 +1,44 @@
+{
+  "name": "Trendy Family Salon",
+  "short_name": "Trendy Salon",
+  "description": "প্রিন্স আনোয়ার শাহ রোডে, সাউথ সিটি মলের কাছে ফ্যামিলি স্যালন, কলকাতা। রেট লিস্ট আর WhatsApp-এ বুকিং।",
+  "lang": "bn-IN",
+  "id": "/bn/",
+  "start_url": "/bn/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0f0e0c",
+  "theme_color": "#0f0e0c",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "WhatsApp-এ বুক করুন",
+      "url": "/book"
+    },
+    {
+      "name": "রেট লিস্ট",
+      "url": "/bn/#services"
+    },
+    {
+      "name": "রাস্তা দেখুন",
+      "url": "/directions"
+    }
+  ]
+}

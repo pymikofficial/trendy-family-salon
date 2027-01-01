@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="{{LANG_TAG}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>[[title]]</title>
+<meta name="description" content="[[=description]]">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0f0e0c">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="{{URL}}">
+{{HREFLANGS}}
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Trendy Family Salon">
+{{OG_LOCALES}}
+<meta property="og:title" content="[[=og_title]]">
+<meta property="og:description" content="[[=og_desc]]">
+<meta property="og:url" content="{{URL}}">
+<meta property="og:image" content="{{SHARE_CARD}}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="[[=og_alt]]">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{{SHARE_CARD}}">
+<meta name="geo.region" content="IN-WB">
+<meta name="geo.placename" content="Kolkata">
+<meta name="geo.position" content="{{LAT}};{{LNG}}">
+<meta name="ICBM" content="{{LAT}}, {{LNG}}">
+
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="{{PATH}}site.webmanifest">
+{{PRELOADS}}
+<script>document.documentElement.className="js"</script>
+<style>
+@font-face{font-family:"Manrope";font-style:normal;font-weight:400 700;font-display:swap;src:url(/assets/fonts/manrope.woff2) format("woff2")}
+@font-face{font-family:"Bodoni Moda";font-style:normal;font-weight:500 700;font-display:swap;src:url(/assets/fonts/bodoni-moda.woff2) format("woff2")}
+@font-face{font-family:"Bodoni Moda";font-style:italic;font-weight:500;font-display:swap;src:url(/assets/fonts/bodoni-moda-italic.woff2) format("woff2")}
+/* Stand-in fonts sized to match, so the page does not jump when the real fonts arrive */
+@font-face{font-family:"Manrope fb";src:local("Roboto"),local("Arial"),local("Helvetica Neue");size-adjust:103.5%}
+@font-face{font-family:"Bodoni fb";src:local("Georgia");size-adjust:105%}
+@font-face{font-family:"Bodoni fb";font-style:italic;src:local("Georgia Italic"),local("Georgia-Italic");size-adjust:99%}
+@font-face{font-family:"Bodoni fb2";src:local("Noto Serif");size-adjust:96.5%}
+:root{
+  --ink:#0f0e0c; --ink-2:#181613; --ink-3:#24211c;
+  --gold:#e2b43c; --gold-soft:#f1d27a; --gold-ink:#8a6410;
+  --ivory:#f6f0e3; --ivory-dim:#cfc6b4; --muted:#8f8676;
+  --line:rgba(226,180,60,.22);
+  --ok:#5fd08a; --off:#d9826a;
+  --r:14px;
+  --name:"Bodoni Moda","Bodoni fb","Bodoni fb2",Didot,"Bodoni 72",Georgia,serif;
+  --serif:var(--name);
+  --sans:"Manrope","Manrope fb",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:78px}
+body{background:var(--ink);color:var(--ivory);font-family:var(--sans);font-size:16px;line-height:1.6;overflow-x:hidden;-webkit-tap-highlight-color:rgba(226,180,60,.18)}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+.eyebrow{font-family:var(--sans);font-size:.74rem;line-height:1.6;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:600}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:clamp(2rem,5vw,3.1rem)}
+.lead{color:var(--ivory-dim);font-size:1.05rem;max-width:34rem;text-wrap:pretty}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-80px;z-index:90;background:var(--gold);color:var(--ink);font-weight:700;padding:12px 18px;border-radius:999px}
+.skip:focus{top:12px}
+
+/* language switch, the first thing on every page */
+.langbar{display:grid;grid-template-columns:repeat(3,1fr);background:var(--gold)}
+.langbar a{display:flex;align-items:center;justify-content:center;min-height:46px;padding:4px;border-left:1px solid rgba(15,14,12,.28);color:var(--ink);
+  /* phone fonts here, so a label in another script never pulls in a web font */
+  font-family:system-ui,"Noto Sans","Noto Sans Bengali","Noto Sans Devanagari",sans-serif;font-size:1.1rem;font-weight:700;line-height:1.3;
+  text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.langbar a:first-child{border-left:0}
+.langbar a[aria-current]{background:var(--ink);color:var(--gold);text-decoration:none}
+.langbar a:focus-visible{outline-color:var(--ink);outline-offset:-5px}
+.langbar a[aria-current]:focus-visible{outline-color:var(--gold)}
+@media(min-width:860px){
+  .langbar{grid-template-columns:repeat(3,124px);justify-content:end;padding-right:max(20px,calc((100% - 1120px) / 2))}
+  .langbar a{min-height:38px;font-size:1rem}
+  .langbar a:first-child{border-left:1px solid rgba(15,14,12,.28)}
+  .langbar a:last-child{border-right:1px solid rgba(15,14,12,.28)}
+}
+
+/* header */
+header{position:sticky;top:0;z-index:40;background:rgba(15,14,12,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;height:66px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand svg{width:34px;height:34px;color:var(--gold)}
+.brand b{font-family:var(--name);font-weight:700;font-size:1.12rem;letter-spacing:.01em;line-height:1;display:block}
+.brand small{display:block;font-size:.62rem;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-top:4px}
+.nav{display:none;gap:30px;font-size:.92rem;color:var(--ivory-dim)}
+.nav a{padding:8px 0}
+.nav a:hover{color:var(--gold-soft)}
+@media(min-width:860px){.nav{display:flex}}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:0 24px;border-radius:999px;font-weight:700;font-size:.95rem;transition:transform .15s ease,background .2s ease,border-color .2s ease,color .2s ease;white-space:nowrap}
+.btn svg{width:19px;height:19px;flex:none}
+.btn:active{transform:scale(.98)}
+.btn-gold{background:var(--gold);color:var(--ink)}
+.btn-gold:hover{background:var(--gold-soft)}
+.btn-line{border:1px solid rgba(246,240,227,.35);color:var(--ivory)}
+.btn-line:hover{border-color:var(--gold);color:var(--gold-soft)}
+.btn-sm{min-height:44px;padding:0 18px;font-size:.86rem}
+/* on a phone these words are only heard by screen readers, wider screens show them */
+.btn .wide{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.nb{white-space:nowrap}
+@media(min-width:480px){.btn .wide{position:static;width:auto;height:auto;overflow:visible;clip-path:none}}
+@media(max-width:479px){.cta-row .btn{flex:1 1 auto;padding:0 14px}.bar .btn{padding:0 15px;gap:7px}}
+@media(max-width:379px){.brand{gap:8px}.brand svg{width:30px;height:30px}.brand b{font-size:1rem}.bar .btn{padding:0 12px}}
+
+/* hero */
+.hero{position:relative;padding:40px 0 64px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto auto;width:620px;height:620px;background:radial-gradient(closest-side,rgba(226,180,60,.16),transparent);pointer-events:none}
+.hero-grid{display:grid;gap:40px;align-items:center}
+@media(min-width:900px){.hero-grid{grid-template-columns:1.05fr .95fr;gap:48px}.hero{padding:96px 0 110px}}
+.hero h1{font-size:clamp(2.7rem,8.4vw,5.2rem);margin:18px 0 22px}
+.hero h1{text-wrap:wrap}
+.hero h1 em{display:block;font-style:italic;color:var(--gold)}
+.hero .lead{margin-bottom:28px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+.facts-line{margin-top:24px;display:grid;gap:2px;font-size:.9rem;color:var(--ivory-dim)}
+.facts-line a{display:flex;align-items:flex-start;gap:10px;padding:6px 0}
+.facts-line a:hover{color:var(--gold-soft)}
+.facts-line svg{width:17px;height:17px;color:var(--gold);flex:none;margin-top:3px}
+.facts-line .u{white-space:nowrap;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--muted);flex:none;margin:7px 4px 0}
+.is-open .dot{background:var(--ok);box-shadow:0 0 0 4px rgba(95,208,138,.16)}
+.is-closed .dot{background:var(--off)}
+.stack{position:relative;height:440px;max-width:460px;margin-inline:auto;width:100%}
+.stack figure{position:absolute;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 60px rgba(0,0,0,.55);background:var(--ink-3)}
+.stack figure img{width:100%;height:100%;object-fit:cover}
+.stack .a{width:66%;height:90%;left:0;top:0;transform:rotate(-2.5deg)}
+.stack .b{width:46%;height:56%;right:0;bottom:8%;transform:rotate(4deg)}
+.stack .tag{position:absolute;right:0;bottom:-6px;background:var(--ink-2);border:1px solid var(--line);padding:10px 16px;border-radius:999px;font-size:.8rem;color:var(--gold-soft);white-space:nowrap;z-index:3}
+@media(max-width:520px){.stack{height:360px}}
+
+/* moving strip of services */
+.strip{border-block:1px solid var(--line);background:var(--ink-2);overflow:hidden}
+.strip-track{display:flex;gap:44px;padding:16px 0;width:max-content;animation:slide 40s linear infinite;font-family:var(--serif);font-style:italic;font-weight:500;font-size:1.25rem;color:var(--gold-soft)}
+.strip:hover .strip-track{animation-play-state:paused}
+.strip-track span{display:inline-flex;align-items:center;gap:44px}
+.strip-track span::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold-ink)}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+section{padding:88px 0}
+@media(max-width:600px){section{padding:68px 0}}
+.head{display:grid;gap:14px;margin-bottom:40px}
+
+/* about */
+.about-grid{display:grid;gap:40px}
+@media(min-width:900px){.about-grid{grid-template-columns:1fr 1fr;gap:72px;align-items:center}}
+.quote{font-family:var(--serif);font-size:clamp(1.5rem,3.6vw,2.1rem);line-height:1.3;margin-top:18px;text-wrap:pretty}
+.quote em{color:var(--gold);font-style:italic}
+.facts{display:grid;gap:14px}
+.fact{display:flex;gap:16px;align-items:flex-start;padding:20px;border:1px solid var(--line);border-radius:var(--r);background:var(--ink-2)}
+.fact svg{width:26px;height:26px;color:var(--gold);flex:none;margin-top:2px}
+.fact b{display:block;font-size:1rem;margin-bottom:2px}
+.fact p{color:var(--ivory-dim);font-size:.93rem;text-wrap:pretty}
+
+/* services */
+.services{background:var(--ivory);color:var(--ink)}
+.services .eyebrow{color:var(--gold-ink)}
+.services .lead{color:#5b5446}
+.services :focus-visible{outline-color:var(--gold-ink)}
+.tabs{display:none;gap:6px;padding:6px;border-radius:999px;background:#ebe3d2;margin-bottom:32px}
+.js .tabs{display:inline-flex}
+.tabs button{all:unset;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;padding:0 24px;border-radius:999px;font-weight:700;font-size:.92rem;color:#5b5446}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--gold-soft)}
+.tabs button:focus-visible{outline:2px solid var(--gold-ink);outline-offset:2px}
+.menu{display:grid;gap:36px 56px}
+.menu{scroll-margin-top:96px}
+.menu + .menu{margin-top:48px}
+.js .menu + .menu{margin-top:0}
+@media(min-width:860px){.menu{grid-template-columns:1fr 1fr}}
+.menu-title{font-size:1.9rem;grid-column:1/-1;margin-bottom:-12px}
+.js .menu-title{display:none}
+.cat h3{font-size:1.45rem;padding-bottom:10px;border-bottom:1px solid rgba(15,14,12,.18);margin-bottom:6px}
+.line{display:flex;align-items:baseline;gap:10px;padding:11px 8px;margin-inline:-8px;font-size:.98rem;border-radius:8px;transition:background .15s ease}
+.line:hover{background:rgba(138,100,16,.10)}
+.line span{flex:none;max-width:70%}
+.line i{flex:1;border-bottom:1px dotted rgba(15,14,12,.3);transform:translateY(-4px)}
+.line b{font-weight:700;font-size:1rem;color:var(--gold-ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.menu-note{margin-top:32px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:22px 24px;border-radius:var(--r);background:var(--ink);color:var(--ivory)}
+.menu-note p{color:var(--ivory-dim);font-size:.95rem}
+.menu-note :focus-visible{outline-color:var(--gold)}
+
+/* inside */
+.inside-grid{display:grid;gap:36px;align-items:center}
+@media(min-width:900px){.inside-grid{grid-template-columns:1fr 380px;gap:72px}}
+.inside h2{margin:16px 0 18px}
+.inside .lead{margin-bottom:28px}
+.tour{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--ink-3);max-width:380px;width:100%;margin-inline:auto;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.tour video{width:100%;height:auto;aspect-ratio:478/850;object-fit:cover}
+
+/* guests */
+.guests{border-top:1px solid var(--line)}
+.guests-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:760px){.guests-grid{grid-template-columns:repeat(3,1fr);gap:18px}}
+.shot{display:block;border-radius:var(--r);overflow:hidden;cursor:zoom-in;border:1px solid var(--line);aspect-ratio:4/5;background:var(--ink-3)}
+.guests-grid li:first-child{grid-row:span 2}
+.guests-grid li:first-child .shot{aspect-ratio:auto;height:100%}
+.shot img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.shot:hover img{transform:scale(1.04)}
+
+/* photo viewer */
+.lb{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100vw;height:100vh;height:100dvh;overflow:hidden}
+.lb[open]{display:flex;align-items:center;justify-content:center}
+.lb::backdrop{background:rgba(8,7,6,.94)}
+.lb img{max-height:86vh;max-width:min(92vw,900px);border-radius:10px}
+.lb button{position:absolute;top:16px;right:16px;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--ink-2);color:var(--ivory);font-size:1.5rem;line-height:1;cursor:pointer}
+
+/* visit */
+.visit{background:var(--ink-2);border-top:1px solid var(--line)}
+.visit-grid{display:grid;gap:28px}
+@media(min-width:900px){.visit-grid{grid-template-columns:.9fr 1.1fr;gap:48px}}
+.visit .head{margin-bottom:28px}
+.card{border:1px solid var(--line);border-radius:var(--r);padding:28px;background:var(--ink)}
+.row{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.row:first-child{padding-top:0}
+.row:last-of-type{border-bottom:0}
+.row svg{width:22px;height:22px;color:var(--gold);flex:none;margin-top:3px}
+.row b{display:block;font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:3px}
+.row small{display:block;text-wrap:pretty;color:var(--ivory-dim);font-size:.9rem;margin-top:4px}
+.row a{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;display:inline-block;padding:3px 0}
+.row a:hover{color:var(--gold-soft)}
+.status{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:.9rem;color:var(--ivory-dim)}
+.status .dot{margin:0 2px 0 0}
+.card .cta-row{margin-top:20px}
+.map{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);min-height:340px;background:var(--ink-3)}
+.map iframe{display:block;width:100%;height:100%;min-height:340px;border:0;filter:grayscale(.35) contrast(1.05)}
+.findus{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
+@media(min-width:900px){.findus{gap:24px;max-width:760px;margin-inline:auto;margin-top:48px}}
+.findus figure{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--ink)}
+.findus img,.findus video{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;background:var(--ink-3)}
+.findus figcaption{text-wrap:pretty;padding:12px 14px;font-size:.85rem;color:var(--ivory-dim)}
+
+/* footer */
+footer{padding:48px 0 128px;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}
+@media(min-width:760px){footer{padding-bottom:48px}}
+.foot{display:grid;gap:28px}
+@media(min-width:760px){.foot{grid-template-columns:1.3fr 1fr;align-items:end}}
+.foot b{font-family:var(--name);font-weight:700;font-size:1.15rem;color:var(--ivory);display:block;margin-bottom:6px}
+.foot address{font-style:normal;line-height:1.7}
+.foot a:not(.btn){text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;display:inline-block;padding:2px 0}
+.foot a:not(.btn):hover{color:var(--gold-soft)}
+.foot-side{display:grid;gap:14px;justify-items:start}
+@media(min-width:760px){.foot-side{justify-items:end;text-align:right}}
+
+/* sticky booking bar on phones */
+.dock{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:50;display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:8px;padding:8px;border-radius:999px;background:rgba(24,22,19,.94);border:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.dock .btn{min-height:46px;padding:0 10px;font-size:.9rem;gap:7px}
+@media(max-width:340px){.dock{gap:6px}.dock .btn{padding:0 4px;gap:5px;font-size:.84rem}}
+@media(min-width:760px){.dock{display:none}}
+
+/* gentle reveal on scroll, only when scripts run */
+.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.in{opacity:1;transform:none}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .strip-track{animation:none}
+  .js .reveal{opacity:1;transform:none;transition:none}
+  .shot img,.btn{transition:none}
+}
+{{LANG_CSS}}@media print{
+  :root{color-scheme:light}
+  html{background:#fff}
+  body{display:flex;flex-direction:column;background:#fff!important;color:#000!important;font-size:11pt}
+  .langbar,header,.dock,.strip,.hero,#about,.inside,.guests,.visit,.tabs,.menu-note,.foot-side,.skip,.head .lead,.services .eyebrow{display:none!important}
+  footer{order:-1;padding:0 0 10px;border:0;border-bottom:1px solid #999;color:#000}
+  .foot b{color:#000;font-size:20pt}
+  .foot a:not(.btn){text-decoration:none;color:#000}
+  .services{background:#fff!important;padding:14px 0 0}
+  .head{margin-bottom:6px}
+  .menu,.menu[hidden]{display:grid!important;grid-template-columns:1fr 1fr;gap:10px 36px;margin-top:14px!important}
+  .menu-title{display:block!important;margin:0;font-size:16pt}
+  .cat{break-inside:avoid}
+  .cat h3{font-size:12pt;margin-bottom:2px;padding-bottom:4px}
+  .line{padding:2px 0;margin:0;font-size:10pt}
+  .line b{color:#000;font-size:10pt}
+  .js .reveal{opacity:1!important;transform:none!important}
+}
+</style>
+<script type="application/ld+json">{{JSONLD}}</script>
+</head>
+<body id="top">
+<a class="skip" href="#main">[[skip]]</a>
+
+<nav class="langbar" aria-label="[[=language]]">
+{{LANGBAR}}
+</nav>
+
+<!-- Reusable icons -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2Zm5.8 14.05c-.24.69-1.42 1.32-1.97 1.37-.5.05-1.14.07-1.84-.12-.42-.13-.97-.31-1.67-.61-2.94-1.27-4.86-4.23-5.01-4.43-.15-.2-1.2-1.6-1.2-3.05 0-1.45.76-2.17 1.03-2.46.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.39-.44.52-.15.15-.3.31-.13.6.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.39-.25.66-.15.27.1 1.72.81 2.02.96.3.15.49.22.57.34.07.12.07.69-.17 1.38Z"/></symbol>
+    <symbol id="i-call" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3 12.6V4a1 1 0 0 1 1-1h8.6a1 1 0 0 1 .7.3l7.4 7.4a1 1 0 0 1 0 1.4l-8.6 8.6a1 1 0 0 1-1.4 0l-7.4-7.4a1 1 0 0 1-.3-.7Z"/><circle cx="8" cy="8" r="1.5" fill="currentColor"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="m8.3 10.7 7.4-4.4M8.3 13.3l7.4 4.4"/></g></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/></symbol>
+    <symbol id="i-family" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8" cy="7" r="3"/><circle cx="17" cy="9" r="2.3"/><path d="M2.5 20c0-3.3 2.5-6 5.5-6s5.5 2.7 5.5 6M14 20c0-2.6 1.3-4.6 3-4.6s3.5 2 3.5 4.6"/></g></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></symbol>
+    <symbol id="i-mark" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22.5" fill="none" stroke="currentColor" stroke-width="1.4"/><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="17.5" cy="33.5" r="4.2"/><circle cx="30.5" cy="33.5" r="4.2"/><path d="M20.2 30.3 31 11M27.8 30.3 17 11"/></g><circle cx="24" cy="22.6" r="1.3" fill="currentColor"/></symbol>
+  </defs>
+</svg>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top">
+      <svg aria-hidden="true"><use href="#i-mark"/></svg>
+      <span><b>Trendy Family Salon</b><small>[[city]]</small></span>
+    </a>
+    <nav class="nav" aria-label="[[=nav_label]]">
+      <a href="#about">Munawar</a>
+      <a href="#services">[[nav_prices]]</a>
+      <a href="#inside">[[nav_inside]]</a>
+      <a href="#guests">[[nav_guests]]</a>
+      <a href="#visit">[[nav_visit]]</a>
+    </nav>
+    <a class="btn btn-gold btn-sm" href="{{WA}}" target="_blank" rel="noopener" aria-label="[[=book_wa]]"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>[[book]]</span></a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">[[hero_eyebrow]]</p>
+        <h1>[[hero_h1]]</h1>
+        <p class="lead">[[hero_lead]]</p>
+        <div class="cta-row">
+          <a class="btn btn-gold" href="{{WA}}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>[[book_wa]]</span></a>
+          <a class="btn btn-line" href="tel:{{TEL1}}"><svg aria-hidden="true"><use href="#i-call"/></svg><span>[[call_salon]]</span></a>
+        </div>
+        <ul class="facts-line">
+          <li><a href="#visit" class="js-open"><span class="dot" aria-hidden="true"></span><span class="js-open-text">[[hours_line]]</span></a></li>
+          <li><a href="#visit"><svg aria-hidden="true"><use href="#i-pin"/></svg><span>[[where_line]]</span></a></li>
+          <li><a href="#services"><svg aria-hidden="true"><use href="#i-tag"/></svg><span>[[price_line]] <span class="u">[[all_prices]]</span></span></a></li>
+        </ul>
+      </div>
+      <div class="stack">
+        <figure class="a">{{PIC_HERO_A}}</figure>
+        <figure class="b">{{PIC_HERO_B}}</figure>
+        <span class="tag">[[hero_tag]]</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="strip" aria-hidden="true">
+    <div class="strip-track">
+{{STRIP}}
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="wrap about-grid">
+      <div class="reveal">
+        <h2 class="eyebrow">[[about_eyebrow]]</h2>
+        <p class="quote">[[about_quote]]</p>
+      </div>
+      <ul class="facts reveal">
+        <li class="fact"><svg aria-hidden="true"><use href="#i-home"/></svg><div><b>[[fact1_t]]</b><p>[[fact1_p]]</p></div></li>
+        <li class="fact"><svg aria-hidden="true"><use href="#i-family"/></svg><div><b>[[fact2_t]]</b><p>[[fact2_p]]</p></div></li>
+        <li class="fact"><svg aria-hidden="true"><use href="#i-star"/></svg><div><b>[[fact3_t]]</b><p>[[fact3_p]]</p></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="services" class="services">
+    <div class="wrap">
+      <div class="head reveal">
+        <p class="eyebrow">[[price_eyebrow]]</p>
+        <h2>[[price_h2]]</h2>
+        <p class="lead">[[price_lead]]</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="[[=price_eyebrow]]">
+        <button type="button" role="tab" id="tab-gents" aria-controls="gents" aria-selected="true">[[gents]]</button>
+        <button type="button" role="tab" id="tab-ladies" aria-controls="ladies" aria-selected="false" tabindex="-1">[[ladies]]</button>
+      </div>
+{{MENU_GENTS}}
+{{MENU_LADIES}}
+      <div class="menu-note">
+        <p>[[ask_line]]</p>
+        <a class="btn btn-gold btn-sm" href="{{WA}}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>[[ask_btn]]</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="inside" class="inside">
+    <div class="wrap inside-grid">
+      <div class="reveal">
+        <p class="eyebrow">[[inside_eyebrow]]</p>
+        <h2>[[inside_h2]]</h2>
+        <p class="lead">[[inside_lead]]</p>
+        <a class="btn btn-gold" href="{{WA}}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>[[book_chair]]</span></a>
+      </div>
+      <figure class="tour reveal">
+        <video src="/assets/video/salon-tour.mp4" poster="/assets/img/tour-cover.webp" controls muted playsinline preload="none" width="478" height="850" aria-label="[[=tour_aria]]"></video>
+      </figure>
+    </div>
+  </section>
+
+  <section id="guests" class="guests">
+    <div class="wrap">
+      <div class="head reveal">
+        <p class="eyebrow">[[guests_eyebrow]]</p>
+        <h2>[[guests_h2]]</h2>
+        <p class="lead">[[guests_lead]]</p>
+      </div>
+      <ul class="guests-grid" id="gallery">
+{{GALLERY}}
+      </ul>
+    </div>
+  </section>
+
+  <section id="visit" class="visit">
+    <div class="wrap visit-grid">
+      <div class="reveal">
+        <div class="head">
+          <p class="eyebrow">[[visit_eyebrow]]</p>
+          <h2>[[visit_h2]]</h2>
+        </div>
+        <div class="card">
+          <div class="row"><svg aria-hidden="true"><use href="#i-pin"/></svg><div><b>[[address_t]]</b><span id="addr">[[address]]</span><small>[[address_help]]</small></div></div>
+          <div class="row"><svg aria-hidden="true"><use href="#i-clock"/></svg><div><b>[[hours_t]]</b><span id="hours" data-open="{{OPEN}}" data-close="{{CLOSE}}" data-now-open="[[=now_open]]" data-now-closing="[[=now_closing]]" data-now-early="[[=now_early]]" data-now-late="[[=now_late]]">[[hours_line]]</span><span class="status js-open" hidden><span class="dot" aria-hidden="true"></span><span class="js-open-text"></span></span></div></div>
+          <div class="row"><svg aria-hidden="true"><use href="#i-call"/></svg><div><b>[[phone_t]]</b><span id="phone">WhatsApp <a href="{{WA}}" target="_blank" rel="noopener">{{WA_SHOW}}</a><br>[[call]] <a href="tel:{{TEL1}}">{{TEL1_SHOW}}</a> [[or]] <a href="tel:{{TEL2}}">{{TEL2_SHOW}}</a></span></div></div>
+          <div class="cta-row">
+            <a class="btn btn-gold" href="{{WA}}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span></a>
+            <a class="btn btn-line" href="{{DIR}}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg><span>[[directions]]</span></a>
+          </div>
+        </div>
+      </div>
+      <div class="map reveal"><iframe src="{{MAP_EMBED}}" title="[[=map_title]]" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+    </div>
+    <div class="wrap findus">
+      <figure class="reveal">
+        {{PIC_DOOR}}
+        <figcaption>[[door_caption]]</figcaption>
+      </figure>
+      <figure class="reveal">
+        <video src="/assets/video/walk-to-salon.mp4" poster="/assets/img/walk-cover.webp" controls muted playsinline preload="none" width="474" height="632" aria-label="[[=walk_aria]]"></video>
+        <figcaption>[[walk_caption]]</figcaption>
+      </figure>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <b>Trendy Family Salon</b>
+      <address>[[address]]<br>[[hours_line]]<br><a href="tel:{{TEL1}}">{{TEL1_SHOW}}</a>, <a href="tel:{{TEL2}}">{{TEL2_SHOW}}</a></address>
+    </div>
+    <div class="foot-side">
+      <a class="btn btn-line btn-sm" id="share" href="{{SHARE}}" data-text="[[=share_text]]" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-share"/></svg><span>[[share]]</span></a>
+      <span>&copy; <span id="yr">{{YEAR}}</span> {{CREDIT}}</span>
+    </div>
+  </div>
+</footer>
+
+<nav class="dock" aria-label="[[=dock_label]]">
+  <a class="btn btn-gold" href="{{WA}}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span></a>
+  <a class="btn btn-line" href="tel:{{TEL1}}"><svg aria-hidden="true"><use href="#i-call"/></svg><span>[[call]]</span></a>
+  <a class="btn btn-line" href="{{DIR}}" target="_blank" rel="noopener" aria-label="[[=map_aria]]"><svg aria-hidden="true"><use href="#i-pin"/></svg><span>[[map]]</span></a>
+</nav>
+
+<dialog class="lb" id="lb" aria-label="[[=photo_label]]"><button type="button" aria-label="[[=photo_close]]">&times;</button></dialog>
+
+<script>
+/* Everything a visitor needs is already in the page above. This script only adds the extras:
+   the Gents and Ladies tabs, the open now line, the photo viewer and sharing.
+   It holds no words of its own, they come from the page, so it is the same in every language. */
+(function(){
+  var $ = function(s, el){ return (el || document).querySelector(s); };
+  var $$ = function(s, el){ return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
+
+  // Gents and Ladies tabs
+  var tabs = $$('[role="tab"]');
+  var pick = function(id, focus){
+    tabs.forEach(function(t){
+      var on = t.getAttribute("aria-controls") === id;
+      t.setAttribute("aria-selected", on);
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+      if(on && focus) t.focus();
+    });
+  };
+  tabs.forEach(function(t, i){
+    t.addEventListener("click", function(){ pick(t.getAttribute("aria-controls")); });
+    t.addEventListener("keydown", function(e){
+      var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if(!d) return;
+      e.preventDefault();
+      pick(tabs[(i + d + tabs.length) % tabs.length].getAttribute("aria-controls"), true);
+    });
+  });
+  var fromHash = function(){
+    var h = location.hash.slice(1);
+    if(h === "gents" || h === "ladies"){ pick(h); document.getElementById(h).scrollIntoView(); return true; }
+    return false;
+  };
+  if(tabs.length){ if(!fromHash()) pick("gents"); window.addEventListener("hashchange", fromHash); }
+
+  // Open now line, worked out in Kolkata time from the hours printed on the page
+  var hoursEl = $("#hours");
+  var toMin = function(s){ var p = s.split(":"); return (+p[0]) * 60 + (+p[1]); };
+  var tick = function(){
+    try{
+      var parts = new Intl.DateTimeFormat("en-GB", {timeZone:"Asia/Kolkata", hour:"2-digit", minute:"2-digit", hourCycle:"h23"}).formatToParts(new Date());
+      var now = 0;
+      parts.forEach(function(p){ if(p.type === "hour") now += (+p.value) * 60; if(p.type === "minute") now += (+p.value); });
+      var open = toMin(hoursEl.getAttribute("data-open")), close = toMin(hoursEl.getAttribute("data-close"));
+      var isOpen = now >= open && now < close;
+      var text = hoursEl.getAttribute("data-now-" + (isOpen ? (close - now <= 60 ? "closing" : "open") : (now < open ? "early" : "late")));
+      $$(".js-open").forEach(function(el){
+        el.hidden = false;
+        el.classList.toggle("is-open", isOpen);
+        el.classList.toggle("is-closed", !isOpen);
+        $(".js-open-text", el).textContent = text;
+      });
+    }catch(e){}
+  };
+  if(hoursEl && window.Intl){ tick(); setInterval(tick, 60000); }
+
+  // Photo viewer
+  var lb = $("#lb");
+  if(lb && lb.showModal){
+    var big = document.createElement("img");
+    big.alt = "";
+    lb.appendChild(big);
+    $$(".shot").forEach(function(a){
+      a.addEventListener("click", function(e){
+        e.preventDefault();
+        big.src = a.href;
+        big.alt = $("img", a).alt;
+        lb.showModal();
+      });
+    });
+    lb.addEventListener("click", function(e){ if(e.target !== big) lb.close(); });
+  }
+
+  // Share button uses the phone's own share sheet when it has one
+  var share = $("#share");
+  if(share && navigator.share){
+    share.addEventListener("click", function(e){
+      e.preventDefault();
+      navigator.share({title: "Trendy Family Salon", text: share.getAttribute("data-text"), url: location.origin + location.pathname}).catch(function(){});
+    });
+  }
+
+  $("#yr").textContent = new Date().getFullYear();
+
+  // Reveal on scroll
+  var items = $$(".reveal");
+  if("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(es){ es.forEach(function(x){ if(x.isIntersecting){ x.target.classList.add("in"); io.unobserve(x.target); } }); }, {threshold:.08, rootMargin:"0px 0px -4% 0px"});
+    items.forEach(function(el){ io.observe(el); });
+  } else items.forEach(function(el){ el.classList.add("in"); });
+})();
+</script>
+</body>
+</html>

@@ -1,44 +1,62 @@
 # Trendy Family Salon
 
-Website for Trendy Family Salon, 261/3 Prince Anwar Shah Road, Manna Khabar More, Kolkata 700033.
+Website for Trendy Family Salon, 261/3 Prince Anwar Shah Road, Manna Khabar More, Kolkata 700033, in three languages.
 
-Live at https://trendy-family-salon.netlify.app
+| Language | Address |
+| --- | --- |
+| English | https://trendy-family-salon.netlify.app |
+| বাংলা | https://trendy-family-salon.netlify.app/bn/ |
+| हिन्दी | https://trendy-family-salon.netlify.app/hi/ |
 
-Plain HTML, no build step. Netlify publishes the `site` folder on every push to `main`.
+The first thing on every page is a bar with the three languages. Netlify publishes the `site` folder on every push to `main`.
 
 ## What is where
 
 | Path | What it is |
 | --- | --- |
-| `site/index.html` | The whole page. Text, prices, styles and the small script are all in this one file. |
+| `content/site.json` | **Every word, price, phone number and the address**, each line in English, Bengali and Hindi. This is the file to edit. |
+| `src/page.html` | The layout, styles and small script, shared by all three pages. |
+| `src/bengali-hindi.css` | Extra styles for the Bengali and Hindi pages. |
+| `build.py` | Puts the words into the layout and writes the three pages, the sitemap and the home screen files into `site`. |
+| `site/index.html`, `site/bn/index.html`, `site/hi/index.html` | The finished pages. Made by `build.py`, never edit them by hand. |
 | `site/404.html` | Page shown for a wrong link. |
 | `site/assets/img` | Photos. The `.jpg` files are the masters, the `.avif` files are lighter copies made from them. |
 | `site/assets/video` | The salon tour and the walk to the door. |
-| `site/assets/fonts` | Bodoni Moda and Manrope, cut down to what the site uses. Both are under the Open Font License. |
-| `site/robots.txt`, `site/sitemap.xml` | Help Google find and read the page. |
-| `site/site.webmanifest`, icons in `site/` | Name and icon when someone adds the site to their phone home screen. |
+| `site/assets/fonts` | Bodoni Moda and Manrope for English, Tiro Bangla and Tiro Devanagari Hindi for the headings in those languages. All are under the Open Font License. |
 | `netlify.toml` | Publish folder, security headers, caching and the short links. |
-| `tools/check.py` | Checks the page before a push. |
-| `tools/build_images.py`, `tools/build_fonts.py` | Rebuild the light photo copies and the fonts. |
+| `tools/check.py` | Checks all three pages before a push. |
+| `tools/build_images.py`, `tools/build_fonts.py`, `tools/build_share_cards.py` | Rebuild the light photo copies, the fonts and the link preview pictures. |
 
-## Before every push
+## Every change, three steps
+
+1. Edit `content/site.json`. Change the line in all three languages.
+2. Build and check.
+
+```
+python3 build.py
+```
 
 ```
 python3 tools/check.py
 ```
 
-It confirms that every photo and file exists, there is one WhatsApp number everywhere, the printed phone numbers match the links, every price row is well formed, and the address, hours, map point and price range told to Google match what is printed on the page. Fix anything it reports before pushing.
+3. Fix anything the checker reports, then commit and push. The site is live in a few seconds.
+
+The checker confirms that the pages match the words file, every line exists in all three languages and in the right script, prices, phone numbers, hours and the map point are the same on every page, each price row opens WhatsApp with the right service, every photo and file exists, and the details told to Google match what is printed.
 
 ## Changing things
 
-Everything a visitor sees is written directly in `site/index.html`. The script at the bottom only adds extras and reads its values from the page, so there is one place to edit.
+1. **A price or a service.** Find the row under `prices` and edit the name or the number. The price is written once and used in all three languages. The WhatsApp message, the lowest price in the search text and the price range for Google follow on their own.
+2. **Opening hours.** Change `open` and `close` under `facts`, then `open_time` and `close_time` under `words`. Every sentence that mentions the hours, and the open now line, follow. Then run `tools/build_share_cards.py`, because the hours are also in the link preview pictures.
+3. **Phone or WhatsApp number.** Change it under `facts`. Also update the `/book` link in `netlify.toml`.
+4. **Address or map point.** Change `street_address`, `pin`, `lat` and `lng` under `facts` and the `address` line under `words`. Also update `/directions` in `netlify.toml`.
+5. **Any sentence.** Find it under `words`. Keep names such as Munawar, Trendy Family Salon and WhatsApp in English letters in every language. Prices and phone numbers use 0 to 9 everywhere. Times and the address use Bengali digits on the Bengali page.
+6. **A photo.** Add the new `.jpg` to `site/assets/img` under a new name, point `build.py` at it, add it to `tools/build_images.py` and run that script. Phones keep photos for 30 days, so never reuse an old file name for a different photo.
+7. Set `updated` under `facts` to the day of the change, it goes into the sitemap.
 
-1. **A price or a service.** Find the row in the `Gents` or `Ladies` list and edit the name or the number. Each row is one line. The WhatsApp message for that row is built from the row itself.
-2. **Lowest or highest price changed.** Update `priceRange` near the top of the file. The checker tells you the exact value.
-3. **Opening hours.** Search for `9 AM to 10 PM` and update each place, then update `data-open` and `data-close` on the hours line and `opens` and `closes` near the top of the file. The open now line follows `data-open` and `data-close`.
-4. **Phone or WhatsApp number.** Search for the old number and replace it everywhere, in both forms, for example `919330671177` and `93306 71177`. Also update the `/book` link in `netlify.toml`.
-5. **Address or map point.** Search for `261/3` for the address and `22.50134` for the map point, and update every place, including `netlify.toml`.
-6. **A photo.** Add the new `.jpg` to `site/assets/img` under a new name, point the page at it, add it to `tools/build_images.py` and run that script. Phones keep photos for 30 days, so never reuse an old file name for a different photo.
+## WhatsApp messages
+
+A tap on a price opens WhatsApp with a message in the visitor's own language. The service, Gents or Ladies and the price are also written in English inside the brackets, so Munawar always knows which row it is.
 
 ## Short links
 
@@ -48,6 +66,7 @@ These work on the live address and are handy for messages, posters and QR codes.
 | --- | --- |
 | `/book` or `/whatsapp` | WhatsApp chat with the salon |
 | `/card` | The home page. This is the address inside the QR code on the metal card, so never remove it |
+| `/bangla` or `/bengali`, `/hindi`, `/english` | The site in that language |
 | `/directions` or `/map` | Google Maps directions to the door |
 | `/prices` or `/menu` | The price list |
 | `/gents`, `/ladies` | That price list, already opened |
@@ -55,10 +74,11 @@ These work on the live address and are handy for messages, posters and QR codes.
 ## Moving to a custom domain
 
 1. Add the domain in Netlify and make it the primary domain.
-2. Replace `https://trendy-family-salon.netlify.app` with the new address in `site/index.html`, `site/robots.txt` and `site/sitemap.xml`.
-3. Run `python3 tools/check.py`, then push.
+2. Change `origin` under `facts` in `content/site.json`, and the address in `site/robots.txt`.
+3. Build, check, then push.
 
 ## Notes
 
 1. The map and the directions link use a map point, not a place search. Google still lists the salon at an old address, so a search by name would send people to the wrong place. Once the Google listing is corrected, the map can point at the listing instead.
 2. The page sends a strict security policy. If you add anything loaded from another website, for example an analytics script, allow it in the `Content-Security-Policy` line in `netlify.toml` or the browser will block it.
+3. Plain text on the Bengali and Hindi pages uses the phone's own letters, so those pages stay light. Only the headings use our own fonts.

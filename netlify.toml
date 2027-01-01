@@ -1,4 +1,5 @@
-# Only the "site" folder is published. No build step.
+# Only the "site" folder is published. Netlify builds nothing, the pages are made with
+# python3 build.py and saved in the repo, so what you see in "site" is what goes live.
 [build]
   publish = "site"
 
@@ -85,6 +86,31 @@
   status = 302
   force = true
 
+# The site in each language, easy to say on the phone
+[[redirects]]
+  from = "/bangla"
+  to = "/bn/"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/bengali"
+  to = "/bn/"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/hindi"
+  to = "/hi/"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/english"
+  to = "/"
+  status = 302
+  force = true
+
 # Old file addresses from the first version of the site
 [[redirects]]
   from = "/assets/salon-tour.mp4"
@@ -108,5 +134,15 @@
 
 [[headers]]
   for = "/site.webmanifest"
+  [headers.values]
+    Content-Type = "application/manifest+json; charset=utf-8"
+
+[[headers]]
+  for = "/bn/site.webmanifest"
+  [headers.values]
+    Content-Type = "application/manifest+json; charset=utf-8"
+
+[[headers]]
+  for = "/hi/site.webmanifest"
   [headers.values]
     Content-Type = "application/manifest+json; charset=utf-8"

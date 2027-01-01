@@ -3,19 +3,42 @@
   "short_name": "Trendy Salon",
   "description": "Family salon on Prince Anwar Shah Road, near South City Mall, Kolkata. Price list and WhatsApp booking.",
   "lang": "en-IN",
+  "id": "/",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "background_color": "#0f0e0c",
   "theme_color": "#0f0e0c",
   "icons": [
-    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ],
   "shortcuts": [
-    { "name": "Book on WhatsApp", "url": "/book" },
-    { "name": "Price list", "url": "/#services" },
-    { "name": "Directions", "url": "/directions" }
+    {
+      "name": "Book on WhatsApp",
+      "url": "/book"
+    },
+    {
+      "name": "Price list",
+      "url": "/#services"
+    },
+    {
+      "name": "Directions",
+      "url": "/directions"
+    }
   ]
 }

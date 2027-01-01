@@ -1,0 +1,24 @@
+
+/* Bengali and Hindi pages only. "Tiro" is the Bengali or the Hindi cut, set by build.py.
+   No letter spacing and no capitals here, they break the joined top line of these scripts,
+   and every line is a little taller so the signs above and below the letters have room. */
+:root{
+  --serif:"Tiro","Bodoni Moda","Bodoni fb","Bodoni fb2",Georgia,serif;
+  /* plain text uses the phone's own Bengali and Hindi letters, they are clear and there is nothing to download */
+  --sans:"Manrope","Manrope fb","Kohinoor Bangla","Noto Sans Bengali","Nirmala UI",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+:root:lang(hi){--sans:"Manrope","Manrope fb","Kohinoor Devanagari","Noto Sans Devanagari","Nirmala UI",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{line-height:1.7}
+.eyebrow,.brand small,.row b{letter-spacing:0;text-transform:none}
+.eyebrow{font-size:.98rem}
+.brand small{font-size:.8rem;margin-top:3px}
+@media(min-width:380px) and (max-width:430px){.brand b{font-size:1.04rem}}
+.row b{font-size:.92rem}
+h1,h2,h3{letter-spacing:0;line-height:1.3}
+h2{font-size:clamp(1.95rem,4.8vw,2.9rem)}
+.hero h1{font-size:clamp(2.35rem,7.6vw,4.15rem);line-height:1.26;margin:12px 0 18px}
+.quote{font-size:clamp(1.4rem,3.3vw,1.95rem);line-height:1.6}
+.strip-track{font-size:1.2rem;line-height:1.6;padding:12px 0}
+.cat h3{font-size:1.4rem;padding-bottom:6px}
+.menu-title{font-size:1.8rem}
+.lead{line-height:1.75}

@@ -1,0 +1,44 @@
+{
+  "name": "Trendy Family Salon",
+  "short_name": "Trendy Salon",
+  "description": "प्रिंस अनवर शाह रोड पर, साउथ सिटी मॉल के पास फैमिली सैलून, कोलकाता। रेट लिस्ट और WhatsApp पर बुकिंग।",
+  "lang": "hi-IN",
+  "id": "/hi/",
+  "start_url": "/hi/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0f0e0c",
+  "theme_color": "#0f0e0c",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "WhatsApp पर बुक करें",
+      "url": "/book"
+    },
+    {
+      "name": "रेट लिस्ट",
+      "url": "/hi/#services"
+    },
+    {
+      "name": "रास्ता देखें",
+      "url": "/directions"
+    }
+  ]
+}

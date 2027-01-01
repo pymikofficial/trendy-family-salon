@@ -9,10 +9,16 @@
 <meta name="theme-color" content="#0f0e0c">
 <meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://trendy-family-salon.netlify.app/">
+<link rel="alternate" hreflang="en" href="https://trendy-family-salon.netlify.app/">
+<link rel="alternate" hreflang="bn" href="https://trendy-family-salon.netlify.app/bn/">
+<link rel="alternate" hreflang="hi" href="https://trendy-family-salon.netlify.app/hi/">
+<link rel="alternate" hreflang="x-default" href="https://trendy-family-salon.netlify.app/">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Trendy Family Salon">
 <meta property="og:locale" content="en_IN">
+<meta property="og:locale:alternate" content="bn_IN">
+<meta property="og:locale:alternate" content="hi_IN">
 <meta property="og:title" content="Trendy Family Salon, near South City Mall, Kolkata">
 <meta property="og:description" content="Different style, for the whole family. See the price list and book your chair with Munawar on WhatsApp.">
 <meta property="og:url" content="https://trendy-family-salon.netlify.app/">
@@ -52,7 +58,8 @@
   --line:rgba(226,180,60,.22);
   --ok:#5fd08a; --off:#d9826a;
   --r:14px;
-  --serif:"Bodoni Moda","Bodoni fb","Bodoni fb2",Didot,"Bodoni 72",Georgia,serif;
+  --name:"Bodoni Moda","Bodoni fb","Bodoni fb2",Didot,"Bodoni 72",Georgia,serif;
+  --serif:var(--name);
   --sans:"Manrope","Manrope fb",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -72,12 +79,29 @@ h2{font-size:clamp(2rem,5vw,3.1rem)}
 .skip{position:absolute;left:12px;top:-80px;z-index:90;background:var(--gold);color:var(--ink);font-weight:700;padding:12px 18px;border-radius:999px}
 .skip:focus{top:12px}
 
+/* language switch, the first thing on every page */
+.langbar{display:grid;grid-template-columns:repeat(3,1fr);background:var(--gold)}
+.langbar a{display:flex;align-items:center;justify-content:center;min-height:46px;padding:4px;border-left:1px solid rgba(15,14,12,.28);color:var(--ink);
+  /* phone fonts here, so a label in another script never pulls in a web font */
+  font-family:system-ui,"Noto Sans","Noto Sans Bengali","Noto Sans Devanagari",sans-serif;font-size:1.1rem;font-weight:700;line-height:1.3;
+  text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.langbar a:first-child{border-left:0}
+.langbar a[aria-current]{background:var(--ink);color:var(--gold);text-decoration:none}
+.langbar a:focus-visible{outline-color:var(--ink);outline-offset:-5px}
+.langbar a[aria-current]:focus-visible{outline-color:var(--gold)}
+@media(min-width:860px){
+  .langbar{grid-template-columns:repeat(3,124px);justify-content:end;padding-right:max(20px,calc((100% - 1120px) / 2))}
+  .langbar a{min-height:38px;font-size:1rem}
+  .langbar a:first-child{border-left:1px solid rgba(15,14,12,.28)}
+  .langbar a:last-child{border-right:1px solid rgba(15,14,12,.28)}
+}
+
 /* header */
 header{position:sticky;top:0;z-index:40;background:rgba(15,14,12,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.bar{display:flex;align-items:center;justify-content:space-between;height:66px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;height:66px}
 .brand{display:flex;align-items:center;gap:10px}
 .brand svg{width:34px;height:34px;color:var(--gold)}
-.brand b{font-family:var(--serif);font-weight:700;font-size:1.12rem;letter-spacing:.01em;line-height:1;display:block}
+.brand b{font-family:var(--name);font-weight:700;font-size:1.12rem;letter-spacing:.01em;line-height:1;display:block}
 .brand small{display:block;font-size:.62rem;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-top:4px}
 .nav{display:none;gap:30px;font-size:.92rem;color:var(--ivory-dim)}
 .nav a{padding:8px 0}
@@ -93,8 +117,12 @@ header{position:sticky;top:0;z-index:40;background:rgba(15,14,12,.88);backdrop-f
 .btn-line{border:1px solid rgba(246,240,227,.35);color:var(--ivory)}
 .btn-line:hover{border-color:var(--gold);color:var(--gold-soft)}
 .btn-sm{min-height:44px;padding:0 18px;font-size:.86rem}
-.btn .wide{display:none}
-@media(min-width:480px){.btn .wide{display:inline}}
+/* on a phone these words are only heard by screen readers, wider screens show them */
+.btn .wide{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.nb{white-space:nowrap}
+@media(min-width:480px){.btn .wide{position:static;width:auto;height:auto;overflow:visible;clip-path:none}}
+@media(max-width:479px){.cta-row .btn{flex:1 1 auto;padding:0 14px}.bar .btn{padding:0 15px;gap:7px}}
+@media(max-width:379px){.brand{gap:8px}.brand svg{width:30px;height:30px}.brand b{font-size:1rem}.bar .btn{padding:0 12px}}
 
 /* hero */
 .hero{position:relative;padding:40px 0 64px;overflow:hidden}
@@ -110,7 +138,7 @@ header{position:sticky;top:0;z-index:40;background:rgba(15,14,12,.88);backdrop-f
 .facts-line a{display:flex;align-items:flex-start;gap:10px;padding:6px 0}
 .facts-line a:hover{color:var(--gold-soft)}
 .facts-line svg{width:17px;height:17px;color:var(--gold);flex:none;margin-top:3px}
-.facts-line .u{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.facts-line .u{white-space:nowrap;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
 .dot{width:9px;height:9px;border-radius:50%;background:var(--muted);flex:none;margin:7px 4px 0}
 .is-open .dot{background:var(--ok);box-shadow:0 0 0 4px rgba(95,208,138,.16)}
 .is-closed .dot{background:var(--off)}
@@ -143,7 +171,7 @@ section{padding:88px 0}
 .fact{display:flex;gap:16px;align-items:flex-start;padding:20px;border:1px solid var(--line);border-radius:var(--r);background:var(--ink-2)}
 .fact svg{width:26px;height:26px;color:var(--gold);flex:none;margin-top:2px}
 .fact b{display:block;font-size:1rem;margin-bottom:2px}
-.fact p{color:var(--ivory-dim);font-size:.93rem}
+.fact p{color:var(--ivory-dim);font-size:.93rem;text-wrap:pretty}
 
 /* services */
 .services{background:var(--ivory);color:var(--ink)}
@@ -208,7 +236,7 @@ section{padding:88px 0}
 .row:last-of-type{border-bottom:0}
 .row svg{width:22px;height:22px;color:var(--gold);flex:none;margin-top:3px}
 .row b{display:block;font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:3px}
-.row small{display:block;color:var(--ivory-dim);font-size:.9rem;margin-top:4px}
+.row small{display:block;text-wrap:pretty;color:var(--ivory-dim);font-size:.9rem;margin-top:4px}
 .row a{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;display:inline-block;padding:3px 0}
 .row a:hover{color:var(--gold-soft)}
 .status{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:.9rem;color:var(--ivory-dim)}
@@ -220,14 +248,14 @@ section{padding:88px 0}
 @media(min-width:900px){.findus{gap:24px;max-width:760px;margin-inline:auto;margin-top:48px}}
 .findus figure{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--ink)}
 .findus img,.findus video{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;background:var(--ink-3)}
-.findus figcaption{padding:12px 14px;font-size:.85rem;color:var(--ivory-dim)}
+.findus figcaption{text-wrap:pretty;padding:12px 14px;font-size:.85rem;color:var(--ivory-dim)}
 
 /* footer */
 footer{padding:48px 0 128px;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}
 @media(min-width:760px){footer{padding-bottom:48px}}
 .foot{display:grid;gap:28px}
 @media(min-width:760px){.foot{grid-template-columns:1.3fr 1fr;align-items:end}}
-.foot b{font-family:var(--serif);font-weight:700;font-size:1.15rem;color:var(--ivory);display:block;margin-bottom:6px}
+.foot b{font-family:var(--name);font-weight:700;font-size:1.15rem;color:var(--ivory);display:block;margin-bottom:6px}
 .foot address{font-style:normal;line-height:1.7}
 .foot a:not(.btn){text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;display:inline-block;padding:2px 0}
 .foot a:not(.btn):hover{color:var(--gold-soft)}
@@ -237,6 +265,7 @@ footer{padding:48px 0 128px;border-top:1px solid var(--line);color:var(--muted);
 /* sticky booking bar on phones */
 .dock{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:50;display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:8px;padding:8px;border-radius:999px;background:rgba(24,22,19,.94);border:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .dock .btn{min-height:46px;padding:0 10px;font-size:.9rem;gap:7px}
+@media(max-width:340px){.dock{gap:6px}.dock .btn{padding:0 4px;gap:5px;font-size:.84rem}}
 @media(min-width:760px){.dock{display:none}}
 
 /* gentle reveal on scroll, only when scripts run */
@@ -250,8 +279,10 @@ footer{padding:48px 0 128px;border-top:1px solid var(--line);color:var(--muted);
   .shot img,.btn{transition:none}
 }
 @media print{
+  :root{color-scheme:light}
+  html{background:#fff}
   body{display:flex;flex-direction:column;background:#fff!important;color:#000!important;font-size:11pt}
-  header,.dock,.strip,.hero,#about,.inside,.guests,.visit,.tabs,.menu-note,.foot-side,.skip,.head .lead,.services .eyebrow{display:none!important}
+  .langbar,header,.dock,.strip,.hero,#about,.inside,.guests,.visit,.tabs,.menu-note,.foot-side,.skip,.head .lead,.services .eyebrow{display:none!important}
   footer{order:-1;padding:0 0 10px;border:0;border-bottom:1px solid #999;color:#000}
   .foot b{color:#000;font-size:20pt}
   .foot a:not(.btn){text-decoration:none;color:#000}
@@ -266,90 +297,16 @@ footer{padding:48px 0 128px;border-top:1px solid var(--line);color:var(--muted);
   .js .reveal{opacity:1!important;transform:none!important}
 }
 </style>
-<script type="application/ld+json">
-{
- "@context": "https://schema.org",
- "@graph": [
-  {
-   "@type": "HairSalon",
-   "@id": "https://trendy-family-salon.netlify.app/#salon",
-   "name": "Trendy Family Salon",
-   "description": "Family salon for gents and ladies on Prince Anwar Shah Road, near South City Mall, Kolkata, run by Munawar.",
-   "url": "https://trendy-family-salon.netlify.app/",
-   "image": [
-    "https://trendy-family-salon.netlify.app/assets/img/storefront-night.jpg",
-    "https://trendy-family-salon.netlify.app/assets/img/storefront.jpg"
-   ],
-   "logo": "https://trendy-family-salon.netlify.app/icon-512.png",
-   "telephone": "+91 97488 00113",
-   "contactPoint": [
-    {
-     "@type": "ContactPoint",
-     "contactType": "reservations",
-     "telephone": "+91 93306 71177",
-     "url": "https://wa.me/919330671177",
-     "description": "WhatsApp booking"
-    },
-    {
-     "@type": "ContactPoint",
-     "contactType": "customer service",
-     "telephone": "+91 70036 11917"
-    }
-   ],
-   "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "261/3 Prince Anwar Shah Road, Manna Khabar More",
-    "addressLocality": "Kolkata",
-    "addressRegion": "West Bengal",
-    "postalCode": "700033",
-    "addressCountry": "IN"
-   },
-   "geo": {
-    "@type": "GeoCoordinates",
-    "latitude": 22.50134,
-    "longitude": 88.35223
-   },
-   "hasMap": "https://www.google.com/maps/search/?api=1&query=22.50134%2C88.35223",
-   "openingHoursSpecification": [
-    {
-     "@type": "OpeningHoursSpecification",
-     "dayOfWeek": [
-      "Monday",
-      "Tuesday",
-      "Wednesday",
-      "Thursday",
-      "Friday",
-      "Saturday",
-      "Sunday"
-     ],
-     "opens": "09:00",
-     "closes": "22:00"
-    }
-   ],
-   "priceRange": "₹30 to ₹5,999",
-   "currenciesAccepted": "INR",
-   "areaServed": "Kolkata",
-   "founder": {
-    "@type": "Person",
-    "name": "Munawar"
-   }
-  },
-  {
-   "@type": "WebSite",
-   "@id": "https://trendy-family-salon.netlify.app/#website",
-   "url": "https://trendy-family-salon.netlify.app/",
-   "name": "Trendy Family Salon",
-   "inLanguage": "en-IN",
-   "publisher": {
-    "@id": "https://trendy-family-salon.netlify.app/#salon"
-   }
-  }
- ]
-}
-</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"HairSalon","@id":"https://trendy-family-salon.netlify.app/#salon","name":"Trendy Family Salon","description":"Family salon for gents and ladies on Prince Anwar Shah Road, near South City Mall, Kolkata, run by Munawar.","url":"https://trendy-family-salon.netlify.app/","image":["https://trendy-family-salon.netlify.app/assets/img/storefront-night.jpg","https://trendy-family-salon.netlify.app/assets/img/storefront.jpg"],"logo":"https://trendy-family-salon.netlify.app/icon-512.png","telephone":"+91 97488 00113","contactPoint":[{"@type":"ContactPoint","contactType":"reservations","telephone":"+91 93306 71177","url":"https://wa.me/919330671177","description":"WhatsApp booking"},{"@type":"ContactPoint","contactType":"customer service","telephone":"+91 70036 11917"}],"address":{"@type":"PostalAddress","streetAddress":"261/3 Prince Anwar Shah Road, Manna Khabar More","addressLocality":"Kolkata","addressRegion":"West Bengal","postalCode":"700033","addressCountry":"IN"},"geo":{"@type":"GeoCoordinates","latitude":22.50134,"longitude":88.35223},"hasMap":"https://www.google.com/maps/search/?api=1&query=22.50134%2C88.35223","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"09:00","closes":"22:00"}],"priceRange":"₹30 to ₹5,999","currenciesAccepted":"INR","areaServed":"Kolkata","founder":{"@type":"Person","name":"Munawar"},"hasOfferCatalog":{"@type":"OfferCatalog","name":"Price list","itemListElement":[{"@type":"Offer","price":"150","priceCurrency":"INR","category":"Gents, Hair and shaving","itemOffered":{"@type":"Service","name":"Haircut (Gents)"}},{"@type":"Offer","price":"50","priceCurrency":"INR","category":"Gents, Hair and shaving","itemOffered":{"@type":"Service","name":"Normal shaving (Gents)"}},{"@type":"Offer","price":"100","priceCurrency":"INR","category":"Gents, Hair and shaving","itemOffered":{"@type":"Service","name":"Gillette foam shaving (Gents)"}},{"@type":"Offer","price":"549","priceCurrency":"INR","category":"Gents, Hair and shaving","itemOffered":{"@type":"Service","name":"L'Oréal hair colour (Gents)"}},{"@type":"Offer","price":"350","priceCurrency":"INR","category":"Gents, Hair and shaving","itemOffered":{"@type":"Service","name":"Garnier hair colour (Gents)"}},{"@type":"Offer","price":"100","priceCurrency":"INR","category":"Gents, Hair and shaving","itemOffered":{"@type":"Service","name":"L'Oréal shampoo (Gents)"}},{"@type":"Offer","price":"599","priceCurrency":"INR","category":"Gents, Hair and shaving","itemOffered":{"@type":"Service","name":"Hair spa (Gents)"}},{"@type":"Offer","price":"1599","priceCurrency":"INR","category":"Gents, Hair and shaving","itemOffered":{"@type":"Service","name":"Hair straightening (Gents)"}},{"@type":"Offer","price":"599","priceCurrency":"INR","category":"Gents, Hair and shaving","itemOffered":{"@type":"Service","name":"Hair fall treatment (Gents)"}},{"@type":"Offer","price":"199","priceCurrency":"INR","category":"Gents, Hair and shaving","itemOffered":{"@type":"Service","name":"Head massage (Gents)"}},{"@type":"Offer","price":"400","priceCurrency":"INR","category":"Gents, Facial and skin","itemOffered":{"@type":"Service","name":"Face and neck de-tan (Gents)"}},{"@type":"Offer","price":"499","priceCurrency":"INR","category":"Gents, Facial and skin","itemOffered":{"@type":"Service","name":"Hand de-tan (Gents)"}},{"@type":"Offer","price":"1499","priceCurrency":"INR","category":"Gents, Facial and skin","itemOffered":{"@type":"Service","name":"O3 facial (Gents)"}},{"@type":"Offer","price":"1199","priceCurrency":"INR","category":"Gents, Facial and skin","itemOffered":{"@type":"Service","name":"Lotus facial (Gents)"}},{"@type":"Offer","price":"1299","priceCurrency":"INR","category":"Gents, Facial and skin","itemOffered":{"@type":"Service","name":"Shahnaz facial (Gents)"}},{"@type":"Offer","price":"599","priceCurrency":"INR","category":"Gents, Hands and feet","itemOffered":{"@type":"Service","name":"Normal pedicure (Gents)"}},{"@type":"Offer","price":"899","priceCurrency":"INR","category":"Gents, Hands and feet","itemOffered":{"@type":"Service","name":"Special pedicure (Gents)"}},{"@type":"Offer","price":"549","priceCurrency":"INR","category":"Gents, Hands and feet","itemOffered":{"@type":"Service","name":"Manicure (Gents)"}},{"@type":"Offer","price":"799","priceCurrency":"INR","category":"Gents, Hands and feet","itemOffered":{"@type":"Service","name":"Special manicure (Gents)"}},{"@type":"Offer","price":"499","priceCurrency":"INR","category":"Gents, Hands and feet","itemOffered":{"@type":"Service","name":"Back polishing (Gents)"}},{"@type":"Offer","price":"499","priceCurrency":"INR","category":"Gents, Hands and feet","itemOffered":{"@type":"Service","name":"Hand polishing (Gents)"}},{"@type":"Offer","price":"5999","priceCurrency":"INR","category":"Gents, Hair wig","itemOffered":{"@type":"Service","name":"Hair wig (Gents)"}},{"@type":"Offer","price":"499","priceCurrency":"INR","category":"Gents, Hair wig","itemOffered":{"@type":"Service","name":"Hair wig servicing (Gents)"}},{"@type":"Offer","price":"399","priceCurrency":"INR","category":"Ladies, Hair care","itemOffered":{"@type":"Service","name":"Ladies haircut (Ladies)"}},{"@type":"Offer","price":"349","priceCurrency":"INR","category":"Ladies, Hair care","itemOffered":{"@type":"Service","name":"L'Oréal shampoo (Ladies)"}},{"@type":"Offer","price":"999","priceCurrency":"INR","category":"Ladies, Hair care","itemOffered":{"@type":"Service","name":"L'Oréal hair spa (Ladies)"}},{"@type":"Offer","price":"599","priceCurrency":"INR","category":"Ladies, Hair care","itemOffered":{"@type":"Service","name":"Oil massage and shoulder massage (Ladies)"}},{"@type":"Offer","price":"349","priceCurrency":"INR","category":"Ladies, Hair care","itemOffered":{"@type":"Service","name":"Head massage (Ladies)"}},{"@type":"Offer","price":"2999","priceCurrency":"INR","category":"Ladies, Hair care","itemOffered":{"@type":"Service","name":"Hair smoothing (Ladies)"}},{"@type":"Offer","price":"399","priceCurrency":"INR","category":"Ladies, Waxing and threading","itemOffered":{"@type":"Service","name":"Full hand waxing (Ladies)"}},{"@type":"Offer","price":"399","priceCurrency":"INR","category":"Ladies, Waxing and threading","itemOffered":{"@type":"Service","name":"Back waxing (Ladies)"}},{"@type":"Offer","price":"599","priceCurrency":"INR","category":"Ladies, Waxing and threading","itemOffered":{"@type":"Service","name":"Full leg waxing (Ladies)"}},{"@type":"Offer","price":"199","priceCurrency":"INR","category":"Ladies, Waxing and threading","itemOffered":{"@type":"Service","name":"Underarm waxing (Ladies)"}},{"@type":"Offer","price":"149","priceCurrency":"INR","category":"Ladies, Waxing and threading","itemOffered":{"@type":"Service","name":"Full face threading (Ladies)"}},{"@type":"Offer","price":"30","priceCurrency":"INR","category":"Ladies, Waxing and threading","itemOffered":{"@type":"Service","name":"Eyebrow threading (Ladies)"}},{"@type":"Offer","price":"1299","priceCurrency":"INR","category":"Ladies, Facial and polishing","itemOffered":{"@type":"Service","name":"Lotus facial (Ladies)"}},{"@type":"Offer","price":"1499","priceCurrency":"INR","category":"Ladies, Facial and polishing","itemOffered":{"@type":"Service","name":"Shahnaz facial (Ladies)"}},{"@type":"Offer","price":"1899","priceCurrency":"INR","category":"Ladies, Facial and polishing","itemOffered":{"@type":"Service","name":"O3 facial (Ladies)"}},{"@type":"Offer","price":"399","priceCurrency":"INR","category":"Ladies, Facial and polishing","itemOffered":{"@type":"Service","name":"Back polishing (Ladies)"}},{"@type":"Offer","price":"299","priceCurrency":"INR","category":"Ladies, Facial and polishing","itemOffered":{"@type":"Service","name":"Hand polishing (Ladies)"}},{"@type":"Offer","price":"499","priceCurrency":"INR","category":"Ladies, Facial and polishing","itemOffered":{"@type":"Service","name":"Full hand polishing (Ladies)"}},{"@type":"Offer","price":"400","priceCurrency":"INR","category":"Ladies, De-tan","itemOffered":{"@type":"Service","name":"De-tan (Ladies)"}},{"@type":"Offer","price":"500","priceCurrency":"INR","category":"Ladies, De-tan","itemOffered":{"@type":"Service","name":"Hand de-tan (Ladies)"}},{"@type":"Offer","price":"649","priceCurrency":"INR","category":"Ladies, Hands and feet","itemOffered":{"@type":"Service","name":"Normal pedicure (Ladies)"}},{"@type":"Offer","price":"549","priceCurrency":"INR","category":"Ladies, Hands and feet","itemOffered":{"@type":"Service","name":"Normal manicure (Ladies)"}},{"@type":"Offer","price":"899","priceCurrency":"INR","category":"Ladies, Hands and feet","itemOffered":{"@type":"Service","name":"Special pedicure (Ladies)"}},{"@type":"Offer","price":"749","priceCurrency":"INR","category":"Ladies, Hands and feet","itemOffered":{"@type":"Service","name":"Special manicure (Ladies)"}}]}},{"@type":"WebSite","@id":"https://trendy-family-salon.netlify.app/#website","url":"https://trendy-family-salon.netlify.app/","name":"Trendy Family Salon","inLanguage":["en-IN","bn-IN","hi-IN"],"publisher":{"@id":"https://trendy-family-salon.netlify.app/#salon"}},{"@type":"WebPage","@id":"https://trendy-family-salon.netlify.app/#page","url":"https://trendy-family-salon.netlify.app/","name":"Trendy Family Salon | Family salon near South City Mall, Kolkata","inLanguage":"en-IN","isPartOf":{"@id":"https://trendy-family-salon.netlify.app/#website"},"about":{"@id":"https://trendy-family-salon.netlify.app/#salon"}}]}</script>
 </head>
-<body>
+<body id="top">
 <a class="skip" href="#main">Skip to the salon details</a>
+
+<nav class="langbar" aria-label="Language">
+  <a href="/" lang="en" hreflang="en" aria-current="true">English</a>
+  <a href="/bn/" lang="bn" hreflang="bn">বাংলা</a>
+  <a href="/hi/" lang="hi" hreflang="hi">हिन्दी</a>
+</nav>
 
 <!-- Reusable icons -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -380,25 +337,25 @@ footer{padding:48px 0 128px;border-top:1px solid var(--line);color:var(--muted);
       <a href="#guests">Guests</a>
       <a href="#visit">Visit</a>
     </nav>
-    <a class="btn btn-gold btn-sm" href="https://wa.me/919330671177?text=Hi%20Munawar%2C%20I%20found%20Trendy%20Family%20Salon%20online%20and%20I%20want%20to%20visit%20your%20salon." target="_blank" rel="noopener" aria-label="Book on WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg>Book</a>
+    <a class="btn btn-gold btn-sm" href="https://wa.me/919330671177?text=Hi%20Munawar%2C%20I%20found%20Trendy%20Family%20Salon%20online%20and%20I%20want%20to%20visit%20your%20salon." target="_blank" rel="noopener" aria-label="Book on WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>Book</span></a>
   </div>
 </header>
 
 <main id="main">
-  <section class="hero" id="top">
+  <section class="hero">
     <div class="wrap hero-grid">
       <div>
         <p class="eyebrow">Family salon near South City Mall</p>
         <h1>Different style, <em>for the whole family.</em></h1>
         <p class="lead">Haircuts, grooming and pedicures by Munawar, the stylist Kolkata families have trusted inside their own homes. Now in his own chair.</p>
         <div class="cta-row">
-          <a class="btn btn-gold" href="https://wa.me/919330671177?text=Hi%20Munawar%2C%20I%20found%20Trendy%20Family%20Salon%20online%20and%20I%20want%20to%20visit%20your%20salon." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Book on WhatsApp</a>
-          <a class="btn btn-line" href="tel:+919748800113" aria-label="Call the salon"><svg aria-hidden="true"><use href="#i-call"/></svg><span>Call<span class="wide"> the salon</span></span></a>
+          <a class="btn btn-gold" href="https://wa.me/919330671177?text=Hi%20Munawar%2C%20I%20found%20Trendy%20Family%20Salon%20online%20and%20I%20want%20to%20visit%20your%20salon." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>Book on WhatsApp</span></a>
+          <a class="btn btn-line" href="tel:+919748800113"><svg aria-hidden="true"><use href="#i-call"/></svg><span>Call<span class="wide"> the salon</span></span></a>
         </div>
         <ul class="facts-line">
           <li><a href="#visit" class="js-open"><span class="dot" aria-hidden="true"></span><span class="js-open-text">Open every day, 9 AM to 10 PM</span></a></li>
           <li><a href="#visit"><svg aria-hidden="true"><use href="#i-pin"/></svg><span>Prince Anwar Shah Road, opposite Lake Gardens flyover</span></a></li>
-          <li><a href="#services"><svg aria-hidden="true"><use href="#i-tag"/></svg><span>Gents haircut &#8377;150, ladies haircut &#8377;399. <span class="u">See all prices</span></span></a></li>
+          <li><a href="#services"><svg aria-hidden="true"><use href="#i-tag"/></svg><span>Gents haircut ₹150, ladies haircut ₹399. <span class="u">See all prices</span></span></a></li>
         </ul>
       </div>
       <div class="stack">
@@ -444,77 +401,77 @@ footer{padding:48px 0 128px;border-top:1px solid var(--line);color:var(--muted);
       <div class="menu" id="gents" role="tabpanel" aria-labelledby="tab-gents" data-for="Gents">
         <h3 class="menu-title">Gents</h3>
         <div class="cat"><h3>Hair and shaving</h3><ul>
-          <li><a class="line" href="https://wa.me/919330671177" target="_blank" rel="noopener"><span>Haircut</span><i aria-hidden="true"></i><b>&#8377;150</b></a></li>
-          <li><a class="line" href="https://wa.me/919330671177" target="_blank" rel="noopener"><span>Normal shaving</span><i aria-hidden="true"></i><b>&#8377;50</b></a></li>
-          <li><a class="line" href="https://wa.me/919330671177" target="_blank" rel="noopener"><span>Gillette foam shaving</span><i aria-hidden="true"></i><b>&#8377;100</b></a></li>
-          <li><a class="line" href="https://wa.me/919330671177" target="_blank" rel="noopener"><span>L'Oréal hair colour</span><i aria-hidden="true"></i><b>&#8377;549</b></a></li>
-          <li><a class="line" href="https://wa.me/919330671177" target="_blank" rel="noopener"><span>Garnier hair colour</span><i aria-hidden="true"></i><b>&#8377;350</b></a></li>
-          <li><a class="line" href="https://wa.me/919330671177" target="_blank" rel="noopener"><span>L'Oréal shampoo</span><i aria-hidden="true"></i><b>&#8377;100</b></a></li>
-          <li><a class="line" href="https://wa.me/919330671177" target="_blank" rel="noopener"><span>Hair spa</span><i aria-hidden="true"></i><b>&#8377;599</b></a></li>
-          <li><a class="line" href="https://wa.me/919330671177" target="_blank" rel="noopener"><span>Hair straightening</span><i aria-hidden="true"></i><b>&#8377;1,599</b></a></li>
-          <li><a class="line" href="https://wa.me/919330671177" target="_blank" rel="noopener"><span>Hair fall treatment</span><i aria-hidden="true"></i><b>&#8377;599</b></a></li>
-          <li><a class="line" href="https://wa.me/919330671177" target="_blank" rel="noopener"><span>Head massage</span><i aria-hidden="true"></i><b>&#8377;199</b></a></li>
+          <li><a class="line" href="https://wa.me/919330671177?text=Hi%20Munawar%2C%20I%20want%20to%20book%20Haircut%20%28Gents%2C%20Rs%20150%29%20at%20Trendy%20Family%20Salon." target="_blank" rel="noopener"><span>Haircut</span><i aria-hidden="true"></i><b>₹150</b></a></li>
+          <li><a class="line" href="https://wa.me/919330671177?text=Hi%20Munawar%2C%20I%20want%20to%20book%20Normal%20shaving%20%28Gents%2C%20Rs%2050%29%20at%20Trendy%20Family%20Salon." target="_blank" rel="noopener"><span>Normal shaving</span><i aria-hidden="true"></i><b>₹50</b></a></li>
+          <li><a class="line" href="https://wa.me/919330671177?text=Hi%20Munawar%2C%20I%20want%20to%20book%20Gillette%20foam%20shaving%20%28Gents%2C%20Rs%20100%29%20at%20Trendy%20Family%20Salon." target="_blank" rel="noopener"><span>Gillette foam shaving</span><i aria-hidden="true"></i><b>₹100</b></a></li>
+          <li><a class="line" href="https://wa.me/919330671177?text=Hi%20Munawar%2C%20I%20want%20to%20book%20L%27Or%C3%A9al%20hair%20colour%20%28Gents%2C%20Rs%20549%29%20at%20Trendy%20Family%20Salon." target="_blank" rel="noopener"><span>L'Oréal hair colour</span><i aria-hidden="true"></i><b>₹549</b></a></li>
+          <li><a class="line" href="https://wa.me/919330671177?text=Hi%20Munawar%2C%20I%20want%20to%20book%20Garnier%20hair%20colour%20%28Gents%2C%20Rs%20350%29%20at%20Trendy%20Family%20Salon." target="_blank" rel="noopener"><span>Garnier hair colour</span><i aria-hidden="true"></i><b>₹350</b></a></li>
+          <li><a class="line" href="https://wa.me/919330671177?text=Hi%20Munawar%2C%20I%20want%20to%20book%20L%27Or%C3%A9al%20shampoo%20%28Gents%2C%20Rs%20100%29%20at%20Trendy%20Family%20Salon." target="_blank" rel="noopener"><span>L'Oréal shampoo</span><i aria-hidden="true"></i><b>₹100</b></a></li>
+          <li><a class="line" href="https://wa.me/919330671177?text=Hi%20Munawar%2C%20I%20want%20to%20book%20Hair%20spa%20%28Gents%2C%20Rs%20599%29%20at%20Trendy%20Family%20Salon." target="_blank" rel="noopener"><span>Hair spa</span><i aria-hidden="true"></i><b>₹599</b></a></li>
+          <li><a class="line" href="https://wa.me/919330671177?text=Hi%20Munawar%2C%20I%20want%20to%20book%20Hair%20straightening%20%28Gents%2C%20Rs%201%2C599%29%20at%20Trendy%20Family%20Salon." target="_blank" rel="noopener"><span>Hair straightening</span><i aria-hidden="true"></i><b>₹1,599</b></a></li>
+          <li><a class="line" href="https://wa.me/919330671177?text=Hi%20Munawar%2C%20I%20want%20to%20book%20Hair%20fall%20treatment%20%28Gents%2C%20Rs%20599%29%20at%20Trendy%20Family%20Salon." target="_blank" rel="noopener"><span>Hair fall treatment</span><i aria-hidden="true"></i><b>₹599</b></a></li>
+          <li><a class="line" href="https://wa.me/919330671177?text=Hi%20Munawar%2C%20I%20want%20to%20book%20Head%20massage%20%28Gents%2C%20Rs%20199%29%20at%20Trendy%20Family%20Salon." target="_blank" rel="noopener"><span>Head massage</span><i aria-hidden="true"></i><b>₹199</b></a></li>
         </ul></div>
         <div class="cat"><h3>Facial and skin</h3><ul>
-          <li><a class="line" href="https://wa.me/919330671177" target="_blank" rel="noopener"><span>Face and neck de-tan</span><i aria-hidden="true"></i><b>&#8377;400</b></a></li>
-          <li><a class="line" href="https://wa.me/919330671177" target="_blank" rel="noopener"><span>Hand de-tan</span><i aria-hidden="true"></i><b>&#8377;499</b></a></li>
-          <li><a class="line" href="https://wa.me/919330671177" target="_blank" rel="noopener"><span>O3 facial</span><i aria-hidden="true"></i><b>&#8377;1,499</b></a></li>
-          <li><a class="line" href="https://wa.me/919330671177" target="_blank" rel="noopener"><span>Lotus facial</span><i aria-hidden="true"></i><b>&#8377;1,199</b></a></li>
-          <li><a class="line" href="https://wa.me/919330671177" target="_blank" rel="noopener"><span>Shahnaz facial</span><i aria-hidden="true"></i><b>&#8377;1,299</b></a></li>
+          <li><a class="line" href="https://wa.me/919330671177?text=Hi%20Munawar%2C%20I%20want%20to%20book%20Face%20and%20neck%20de-tan%20%28Gents%2C%20Rs%20400%29%20at%20Trendy%20Family%20Salon." target="_blank" rel="noopener"><span>Face and neck de-tan</span><i aria-hidden="true"></i><b>₹400</b></a></li>
+          <li><a class="line" href="https://wa.me/919330671177?text=Hi%20Munawar%2C%20I%20want%20to%20book%20Hand%20de-tan%20%28Gents%2C%20Rs%20499%29%20at%20Trendy%20Family%20Salon." target="_blank" rel="noopener"><span>Hand de-tan</span><i aria-hidden="true"></i><b>₹499</b></a></li>
+          <li><a class="line" href="https://wa.me/919330671177?text=Hi%20Munawar%2C%20I%20want%20to%20book%20O3%20facial%20%28Gents%2C%20Rs%201%2C499%29%20at%20Trendy%20Family%20Salon." target="_blank" rel="noopener"><span>O3 facial</span><i aria-hidden="true"></i><b>₹1,499</b></a></li>
+          <li><a class="line" href="https://wa.me/919330671177?text=Hi%20Munawar%2C%20I%20want%20to%20book%20Lotus%20facial%20%28Gents%2C%20Rs%201%2C199%29%20at%20Trendy%20Family%20Salon." target="_blank" rel="noopener"><span>Lotus facial</span><i aria-hidden="true"></i><b>₹1,199</b></a></li>
+          <li><a class="line" href="https://wa.me/919330671177?text=Hi%20Munawar%2C%20I%20want%20to%20book%20Shahnaz%20facial%20%28Gents%2C%20Rs%201%2C299%29%20at%20Trendy%20Family%20Salon." target="_blank" rel="noopener"><span>Shahnaz facial</span><i aria-hidden="true"></i><b>₹1,299</b></a></li>
         </ul></div>
         <div class="cat"><h3>Hands and feet</h3><ul>
-          <li><a class="line" href="https://wa.me/919330671177" target="_blank" rel="noopener"><span>Normal pedicure</span><i aria-hidden="true"></i><b>&#8377;599</b></a></li>
-          <li><a class="line" href="https://wa.me/919330671177" target="_blank" rel="noopener"><span>Special pedicure</span><i aria-hidden="true"></i><b>&#8377;899</b></a></li>
-          <li><a class="line" href="https://wa.me/919330671177" target="_blank" rel="noopener"><span>Manicure</span><i aria-hidden="true"></i><b>&#8377;549</b></a></li>
-          <li><a class="line" href="https://wa.me/919330671177" target="_blank" rel="noopener"><span>Special manicure</span><i aria-hidden="true"></i><b>&#8377;799</b></a></li>
-          <li><a class="line" href="https://wa.me/919330671177" target="_blank" rel="noopener"><span>Back polishing</span><i aria-hidden="true"></i><b>&#8377;499</b></a></li>
-          <li><a class="line" href="https://wa.me/919330671177" target="_blank" rel="noopener"><span>Hand polishing</span><i aria-hidden="true"></i><b>&#8377;499</b></a></li>
+          <li><a class="line" href="https://wa.me/919330671177?text=Hi%20Munawar%2C%20I%20want%20to%20book%20Normal%20pedicure%20%28Gents%2C%20Rs%20599%29%20at%20Trendy%20Family%20Salon." target="_blank" rel="noopener"><span>Normal pedicure</span><i aria-hidden="true"></i><b>₹599</b></a></li>
+          <li><a class="line" href="https://wa.me/919330671177?text=Hi%20Munawar%2C%20I%20want%20to%20book%20Special%20pedicure%20%28Gents%2C%20Rs%20899%29%20at%20Trendy%20Family%20Salon." target="_blank" rel="noopener"><span>Special pedicure</span><i aria-hidden="true"></i><b>₹899</b></a></li>
+          <li><a class="line" href="https://wa.me/919330671177?text=Hi%20Munawar%2C%20I%20want%20to%20book%20Manicure%20%28Gents%2C%20Rs%20549%29%20at%20Trendy%20Family%20Salon." target="_blank" rel="noopener"><span>Manicure</span><i aria-hidden="true"></i><b>₹549</b></a></li>
+          <li><a class="line" href="https://wa.me/919330671177?text=Hi%20Munawar%2C%20I%20want%20to%20book%20Special%20manicure%20%28Gents%2C%20Rs%20799%29%20at%20Trendy%20Family%20Salon." target="_blank" rel="noopener"><span>Special manicure</span><i aria-hidden="true"></i><b>₹799</b></a></li>
+          <li><a class="line" href="https://wa.me/919330671177?text=Hi%20Munawar%2C%20I%20want%20to%20book%20Back%20polishing%20%28Gents%2C%20Rs%20499%29%20at%20Trendy%20Family%20Salon." target="_blank" rel="noopener"><span>Back polishing</span><i aria-hidden="true"></i><b>₹499</b></a></li>
+          <li><a class="line" href="https://wa.me/919330671177?text=Hi%20Munawar%2C%20I%20want%20to%20book%20Hand%20polishing%20%28Gents%2C%20Rs%20499%29%20at%20Trendy%20Family%20Salon." target="_blank" rel="noopener"><span>Hand polishing</span><i aria-hidden="true"></i><b>₹499</b></a></li>
         </ul></div>
         <div class="cat"><h3>Hair wig</h3><ul>
-          <li><a class="line" href="https://wa.me/919330671177" target="_blank" rel="noopener"><span>Hair wig</span><i aria-hidden="true"></i><b>&#8377;5,999</b></a></li>
-          <li><a class="line" href="https://wa.me/919330671177" target="_blank" rel="noopener"><span>Hair wig servicing</span><i aria-hidden="true"></i><b>&#8377;499</b></a></li>
+          <li><a class="line" href="https://wa.me/919330671177?text=Hi%20Munawar%2C%20I%20want%20to%20book%20Hair%20wig%20%28Gents%2C%20Rs%205%2C999%29%20at%20Trendy%20Family%20Salon." target="_blank" rel="noopener"><span>Hair wig</span><i aria-hidden="true"></i><b>₹5,999</b></a></li>
+          <li><a class="line" href="https://wa.me/919330671177?text=Hi%20Munawar%2C%20I%20want%20to%20book%20Hair%20wig%20servicing%20%28Gents%2C%20Rs%20499%29%20at%20Trendy%20Family%20Salon." target="_blank" rel="noopener"><span>Hair wig servicing</span><i aria-hidden="true"></i><b>₹499</b></a></li>
         </ul></div>
       </div>
       <div class="menu" id="ladies" role="tabpanel" aria-labelledby="tab-ladies" data-for="Ladies">
         <h3 class="menu-title">Ladies</h3>
         <div class="cat"><h3>Hair care</h3><ul>
-          <li><a class="line" href="https://wa.me/919330671177" target="_blank" rel="noopener"><span>Ladies haircut</span><i aria-hidden="true"></i><b>&#8377;399</b></a></li>
-          <li><a class="line" href="https://wa.me/919330671177" target="_blank" rel="noopener"><span>L'Oréal shampoo</span><i aria-hidden="true"></i><b>&#8377;349</b></a></li>
-          <li><a class="line" href="https://wa.me/919330671177" target="_blank" rel="noopener"><span>L'Oréal hair spa</span><i aria-hidden="true"></i><b>&#8377;999</b></a></li>
-          <li><a class="line" href="https://wa.me/919330671177" target="_blank" rel="noopener"><span>Oil massage and shoulder massage</span><i aria-hidden="true"></i><b>&#8377;599</b></a></li>
-          <li><a class="line" href="https://wa.me/919330671177" target="_blank" rel="noopener"><span>Head massage</span><i aria-hidden="true"></i><b>&#8377;349</b></a></li>
-          <li><a class="line" href="https://wa.me/919330671177" target="_blank" rel="noopener"><span>Hair smoothing</span><i aria-hidden="true"></i><b>&#8377;2,999</b></a></li>
+          <li><a class="line" href="https://wa.me/919330671177?text=Hi%20Munawar%2C%20I%20want%20to%20book%20Ladies%20haircut%20%28Ladies%2C%20Rs%20399%29%20at%20Trendy%20Family%20Salon." target="_blank" rel="noopener"><span>Ladies haircut</span><i aria-hidden="true"></i><b>₹399</b></a></li>
+          <li><a class="line" href="https://wa.me/919330671177?text=Hi%20Munawar%2C%20I%20want%20to%20book%20L%27Or%C3%A9al%20shampoo%20%28Ladies%2C%20Rs%20349%29%20at%20Trendy%20Family%20Salon." target="_blank" rel="noopener"><span>L'Oréal shampoo</span><i aria-hidden="true"></i><b>₹349</b></a></li>
+          <li><a class="line" href="https://wa.me/919330671177?text=Hi%20Munawar%2C%20I%20want%20to%20book%20L%27Or%C3%A9al%20hair%20spa%20%28Ladies%2C%20Rs%20999%29%20at%20Trendy%20Family%20Salon." target="_blank" rel="noopener"><span>L'Oréal hair spa</span><i aria-hidden="true"></i><b>₹999</b></a></li>
+          <li><a class="line" href="https://wa.me/919330671177?text=Hi%20Munawar%2C%20I%20want%20to%20book%20Oil%20massage%20and%20shoulder%20massage%20%28Ladies%2C%20Rs%20599%29%20at%20Trendy%20Family%20Salon." target="_blank" rel="noopener"><span>Oil massage and shoulder massage</span><i aria-hidden="true"></i><b>₹599</b></a></li>
+          <li><a class="line" href="https://wa.me/919330671177?text=Hi%20Munawar%2C%20I%20want%20to%20book%20Head%20massage%20%28Ladies%2C%20Rs%20349%29%20at%20Trendy%20Family%20Salon." target="_blank" rel="noopener"><span>Head massage</span><i aria-hidden="true"></i><b>₹349</b></a></li>
+          <li><a class="line" href="https://wa.me/919330671177?text=Hi%20Munawar%2C%20I%20want%20to%20book%20Hair%20smoothing%20%28Ladies%2C%20Rs%202%2C999%29%20at%20Trendy%20Family%20Salon." target="_blank" rel="noopener"><span>Hair smoothing</span><i aria-hidden="true"></i><b>₹2,999</b></a></li>
         </ul></div>
         <div class="cat"><h3>Waxing and threading</h3><ul>
-          <li><a class="line" href="https://wa.me/919330671177" target="_blank" rel="noopener"><span>Full hand waxing</span><i aria-hidden="true"></i><b>&#8377;399</b></a></li>
-          <li><a class="line" href="https://wa.me/919330671177" target="_blank" rel="noopener"><span>Back waxing</span><i aria-hidden="true"></i><b>&#8377;399</b></a></li>
-          <li><a class="line" href="https://wa.me/919330671177" target="_blank" rel="noopener"><span>Full leg waxing</span><i aria-hidden="true"></i><b>&#8377;599</b></a></li>
-          <li><a class="line" href="https://wa.me/919330671177" target="_blank" rel="noopener"><span>Underarm waxing</span><i aria-hidden="true"></i><b>&#8377;199</b></a></li>
-          <li><a class="line" href="https://wa.me/919330671177" target="_blank" rel="noopener"><span>Full face threading</span><i aria-hidden="true"></i><b>&#8377;149</b></a></li>
-          <li><a class="line" href="https://wa.me/919330671177" target="_blank" rel="noopener"><span>Eyebrow threading</span><i aria-hidden="true"></i><b>&#8377;30</b></a></li>
+          <li><a class="line" href="https://wa.me/919330671177?text=Hi%20Munawar%2C%20I%20want%20to%20book%20Full%20hand%20waxing%20%28Ladies%2C%20Rs%20399%29%20at%20Trendy%20Family%20Salon." target="_blank" rel="noopener"><span>Full hand waxing</span><i aria-hidden="true"></i><b>₹399</b></a></li>
+          <li><a class="line" href="https://wa.me/919330671177?text=Hi%20Munawar%2C%20I%20want%20to%20book%20Back%20waxing%20%28Ladies%2C%20Rs%20399%29%20at%20Trendy%20Family%20Salon." target="_blank" rel="noopener"><span>Back waxing</span><i aria-hidden="true"></i><b>₹399</b></a></li>
+          <li><a class="line" href="https://wa.me/919330671177?text=Hi%20Munawar%2C%20I%20want%20to%20book%20Full%20leg%20waxing%20%28Ladies%2C%20Rs%20599%29%20at%20Trendy%20Family%20Salon." target="_blank" rel="noopener"><span>Full leg waxing</span><i aria-hidden="true"></i><b>₹599</b></a></li>
+          <li><a class="line" href="https://wa.me/919330671177?text=Hi%20Munawar%2C%20I%20want%20to%20book%20Underarm%20waxing%20%28Ladies%2C%20Rs%20199%29%20at%20Trendy%20Family%20Salon." target="_blank" rel="noopener"><span>Underarm waxing</span><i aria-hidden="true"></i><b>₹199</b></a></li>
+          <li><a class="line" href="https://wa.me/919330671177?text=Hi%20Munawar%2C%20I%20want%20to%20book%20Full%20face%20threading%20%28Ladies%2C%20Rs%20149%29%20at%20Trendy%20Family%20Salon." target="_blank" rel="noopener"><span>Full face threading</span><i aria-hidden="true"></i><b>₹149</b></a></li>
+          <li><a class="line" href="https://wa.me/919330671177?text=Hi%20Munawar%2C%20I%20want%20to%20book%20Eyebrow%20threading%20%28Ladies%2C%20Rs%2030%29%20at%20Trendy%20Family%20Salon." target="_blank" rel="noopener"><span>Eyebrow threading</span><i aria-hidden="true"></i><b>₹30</b></a></li>
         </ul></div>
         <div class="cat"><h3>Facial and polishing</h3><ul>
-          <li><a class="line" href="https://wa.me/919330671177" target="_blank" rel="noopener"><span>Lotus facial</span><i aria-hidden="true"></i><b>&#8377;1,299</b></a></li>
-          <li><a class="line" href="https://wa.me/919330671177" target="_blank" rel="noopener"><span>Shahnaz facial</span><i aria-hidden="true"></i><b>&#8377;1,499</b></a></li>
-          <li><a class="line" href="https://wa.me/919330671177" target="_blank" rel="noopener"><span>O3 facial</span><i aria-hidden="true"></i><b>&#8377;1,899</b></a></li>
-          <li><a class="line" href="https://wa.me/919330671177" target="_blank" rel="noopener"><span>Back polishing</span><i aria-hidden="true"></i><b>&#8377;399</b></a></li>
-          <li><a class="line" href="https://wa.me/919330671177" target="_blank" rel="noopener"><span>Hand polishing</span><i aria-hidden="true"></i><b>&#8377;299</b></a></li>
-          <li><a class="line" href="https://wa.me/919330671177" target="_blank" rel="noopener"><span>Full hand polishing</span><i aria-hidden="true"></i><b>&#8377;499</b></a></li>
+          <li><a class="line" href="https://wa.me/919330671177?text=Hi%20Munawar%2C%20I%20want%20to%20book%20Lotus%20facial%20%28Ladies%2C%20Rs%201%2C299%29%20at%20Trendy%20Family%20Salon." target="_blank" rel="noopener"><span>Lotus facial</span><i aria-hidden="true"></i><b>₹1,299</b></a></li>
+          <li><a class="line" href="https://wa.me/919330671177?text=Hi%20Munawar%2C%20I%20want%20to%20book%20Shahnaz%20facial%20%28Ladies%2C%20Rs%201%2C499%29%20at%20Trendy%20Family%20Salon." target="_blank" rel="noopener"><span>Shahnaz facial</span><i aria-hidden="true"></i><b>₹1,499</b></a></li>
+          <li><a class="line" href="https://wa.me/919330671177?text=Hi%20Munawar%2C%20I%20want%20to%20book%20O3%20facial%20%28Ladies%2C%20Rs%201%2C899%29%20at%20Trendy%20Family%20Salon." target="_blank" rel="noopener"><span>O3 facial</span><i aria-hidden="true"></i><b>₹1,899</b></a></li>
+          <li><a class="line" href="https://wa.me/919330671177?text=Hi%20Munawar%2C%20I%20want%20to%20book%20Back%20polishing%20%28Ladies%2C%20Rs%20399%29%20at%20Trendy%20Family%20Salon." target="_blank" rel="noopener"><span>Back polishing</span><i aria-hidden="true"></i><b>₹399</b></a></li>
+          <li><a class="line" href="https://wa.me/919330671177?text=Hi%20Munawar%2C%20I%20want%20to%20book%20Hand%20polishing%20%28Ladies%2C%20Rs%20299%29%20at%20Trendy%20Family%20Salon." target="_blank" rel="noopener"><span>Hand polishing</span><i aria-hidden="true"></i><b>₹299</b></a></li>
+          <li><a class="line" href="https://wa.me/919330671177?text=Hi%20Munawar%2C%20I%20want%20to%20book%20Full%20hand%20polishing%20%28Ladies%2C%20Rs%20499%29%20at%20Trendy%20Family%20Salon." target="_blank" rel="noopener"><span>Full hand polishing</span><i aria-hidden="true"></i><b>₹499</b></a></li>
         </ul></div>
         <div class="cat"><h3>De-tan</h3><ul>
-          <li><a class="line" href="https://wa.me/919330671177" target="_blank" rel="noopener"><span>De-tan</span><i aria-hidden="true"></i><b>&#8377;400</b></a></li>
-          <li><a class="line" href="https://wa.me/919330671177" target="_blank" rel="noopener"><span>Hand de-tan</span><i aria-hidden="true"></i><b>&#8377;500</b></a></li>
+          <li><a class="line" href="https://wa.me/919330671177?text=Hi%20Munawar%2C%20I%20want%20to%20book%20De-tan%20%28Ladies%2C%20Rs%20400%29%20at%20Trendy%20Family%20Salon." target="_blank" rel="noopener"><span>De-tan</span><i aria-hidden="true"></i><b>₹400</b></a></li>
+          <li><a class="line" href="https://wa.me/919330671177?text=Hi%20Munawar%2C%20I%20want%20to%20book%20Hand%20de-tan%20%28Ladies%2C%20Rs%20500%29%20at%20Trendy%20Family%20Salon." target="_blank" rel="noopener"><span>Hand de-tan</span><i aria-hidden="true"></i><b>₹500</b></a></li>
         </ul></div>
         <div class="cat"><h3>Hands and feet</h3><ul>
-          <li><a class="line" href="https://wa.me/919330671177" target="_blank" rel="noopener"><span>Normal pedicure</span><i aria-hidden="true"></i><b>&#8377;649</b></a></li>
-          <li><a class="line" href="https://wa.me/919330671177" target="_blank" rel="noopener"><span>Normal manicure</span><i aria-hidden="true"></i><b>&#8377;549</b></a></li>
-          <li><a class="line" href="https://wa.me/919330671177" target="_blank" rel="noopener"><span>Special pedicure</span><i aria-hidden="true"></i><b>&#8377;899</b></a></li>
-          <li><a class="line" href="https://wa.me/919330671177" target="_blank" rel="noopener"><span>Special manicure</span><i aria-hidden="true"></i><b>&#8377;749</b></a></li>
+          <li><a class="line" href="https://wa.me/919330671177?text=Hi%20Munawar%2C%20I%20want%20to%20book%20Normal%20pedicure%20%28Ladies%2C%20Rs%20649%29%20at%20Trendy%20Family%20Salon." target="_blank" rel="noopener"><span>Normal pedicure</span><i aria-hidden="true"></i><b>₹649</b></a></li>
+          <li><a class="line" href="https://wa.me/919330671177?text=Hi%20Munawar%2C%20I%20want%20to%20book%20Normal%20manicure%20%28Ladies%2C%20Rs%20549%29%20at%20Trendy%20Family%20Salon." target="_blank" rel="noopener"><span>Normal manicure</span><i aria-hidden="true"></i><b>₹549</b></a></li>
+          <li><a class="line" href="https://wa.me/919330671177?text=Hi%20Munawar%2C%20I%20want%20to%20book%20Special%20pedicure%20%28Ladies%2C%20Rs%20899%29%20at%20Trendy%20Family%20Salon." target="_blank" rel="noopener"><span>Special pedicure</span><i aria-hidden="true"></i><b>₹899</b></a></li>
+          <li><a class="line" href="https://wa.me/919330671177?text=Hi%20Munawar%2C%20I%20want%20to%20book%20Special%20manicure%20%28Ladies%2C%20Rs%20749%29%20at%20Trendy%20Family%20Salon." target="_blank" rel="noopener"><span>Special manicure</span><i aria-hidden="true"></i><b>₹749</b></a></li>
         </ul></div>
       </div>
       <div class="menu-note">
         <p>Not sure what you need. Send a photo of the style you want on WhatsApp.</p>
-        <a class="btn btn-gold btn-sm" href="https://wa.me/919330671177?text=Hi%20Munawar%2C%20I%20found%20Trendy%20Family%20Salon%20online%20and%20I%20want%20to%20visit%20your%20salon." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Ask Munawar</a>
+        <a class="btn btn-gold btn-sm" href="https://wa.me/919330671177?text=Hi%20Munawar%2C%20I%20found%20Trendy%20Family%20Salon%20online%20and%20I%20want%20to%20visit%20your%20salon." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>Ask Munawar</span></a>
       </div>
     </div>
   </section>
@@ -525,7 +482,7 @@ footer{padding:48px 0 128px;border-top:1px solid var(--line);color:var(--muted);
         <p class="eyebrow">Step inside</p>
         <h2>A look around the salon</h2>
         <p class="lead">Take a quick walk past the chairs, the mirrors and the wall of happy regulars before you book your visit.</p>
-        <a class="btn btn-gold" href="https://wa.me/919330671177?text=Hi%20Munawar%2C%20I%20found%20Trendy%20Family%20Salon%20online%20and%20I%20want%20to%20visit%20your%20salon." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Book your chair</a>
+        <a class="btn btn-gold" href="https://wa.me/919330671177?text=Hi%20Munawar%2C%20I%20found%20Trendy%20Family%20Salon%20online%20and%20I%20want%20to%20visit%20your%20salon." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>Book your chair</span></a>
       </div>
       <figure class="tour reveal">
         <video src="/assets/video/salon-tour.mp4" poster="/assets/img/tour-cover.webp" controls muted playsinline preload="none" width="478" height="850" aria-label="Video tour of the inside of Trendy Family Salon, one and a half minutes, no sound"></video>
@@ -558,16 +515,16 @@ footer{padding:48px 0 128px;border-top:1px solid var(--line);color:var(--muted);
           <h2>Come say hello</h2>
         </div>
         <div class="card">
-          <div class="row"><svg aria-hidden="true"><use href="#i-pin"/></svg><div><b>Address</b><span id="addr">261/3 Prince Anwar Shah Road, Manna Khabar More, Kolkata 700033</span><small>Opposite Lake Gardens flyover. About 1 km from South City Mall, on the way to Navina Cinema.</small></div></div>
-          <div class="row"><svg aria-hidden="true"><use href="#i-clock"/></svg><div><b>Hours</b><span id="hours" data-open="09:00" data-close="22:00">Open every day, 9 AM to 10 PM</span><span class="status js-open" hidden><span class="dot" aria-hidden="true"></span><span class="js-open-text"></span></span></div></div>
+          <div class="row"><svg aria-hidden="true"><use href="#i-pin"/></svg><div><b>Address</b><span id="addr">261/3 Prince Anwar Shah Road, Manna Khabar More, Kolkata&nbsp;700033</span><small>Opposite Lake Gardens flyover. About 1&nbsp;km from South City Mall, on the way to Navina Cinema.</small></div></div>
+          <div class="row"><svg aria-hidden="true"><use href="#i-clock"/></svg><div><b>Hours</b><span id="hours" data-open="09:00" data-close="22:00" data-now-open="Open now, until 10 PM" data-now-closing="Open now, closes at 10 PM" data-now-early="Closed now, opens at 9 AM" data-now-late="Closed now, opens at 9 AM tomorrow">Open every day, 9 AM to 10 PM</span><span class="status js-open" hidden><span class="dot" aria-hidden="true"></span><span class="js-open-text"></span></span></div></div>
           <div class="row"><svg aria-hidden="true"><use href="#i-call"/></svg><div><b>WhatsApp and call</b><span id="phone">WhatsApp <a href="https://wa.me/919330671177?text=Hi%20Munawar%2C%20I%20found%20Trendy%20Family%20Salon%20online%20and%20I%20want%20to%20visit%20your%20salon." target="_blank" rel="noopener">+91 93306 71177</a><br>Call <a href="tel:+919748800113">+91 97488 00113</a> or <a href="tel:+917003611917">+91 70036 11917</a></span></div></div>
           <div class="cta-row">
-            <a class="btn btn-gold" href="https://wa.me/919330671177?text=Hi%20Munawar%2C%20I%20found%20Trendy%20Family%20Salon%20online%20and%20I%20want%20to%20visit%20your%20salon." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
-            <a class="btn btn-line" href="https://www.google.com/maps/dir/?api=1&amp;destination=22.50134%2C88.35223" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>Directions</a>
+            <a class="btn btn-gold" href="https://wa.me/919330671177?text=Hi%20Munawar%2C%20I%20found%20Trendy%20Family%20Salon%20online%20and%20I%20want%20to%20visit%20your%20salon." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span></a>
+            <a class="btn btn-line" href="https://www.google.com/maps/dir/?api=1&amp;destination=22.50134%2C88.35223" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg><span>Directions</span></a>
           </div>
         </div>
       </div>
-      <div class="map reveal"><iframe src="https://www.google.com/maps?q=22.50134,88.35223&amp;z=17&amp;output=embed" title="Map showing Trendy Family Salon on Prince Anwar Shah Road, Kolkata" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+      <div class="map reveal"><iframe src="https://www.google.com/maps?q=22.50134,88.35223&amp;z=17&amp;hl=en&amp;output=embed" title="Map showing Trendy Family Salon on Prince Anwar Shah Road, Kolkata" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
     </div>
     <div class="wrap findus">
       <figure class="reveal">
@@ -576,7 +533,7 @@ footer{padding:48px 0 128px;border-top:1px solid var(--line);color:var(--muted);
       </figure>
       <figure class="reveal">
         <video src="/assets/video/walk-to-salon.mp4" poster="/assets/img/walk-cover.webp" controls muted playsinline preload="none" width="474" height="632" aria-label="Video of the short walk from the crossing to the salon door, 28 seconds, no sound"></video>
-        <figcaption>A 30 second walk from the crossing to the salon.</figcaption>
+        <figcaption>A 30&nbsp;second walk from the crossing to the salon.</figcaption>
       </figure>
     </div>
   </section>
@@ -586,45 +543,30 @@ footer{padding:48px 0 128px;border-top:1px solid var(--line);color:var(--muted);
   <div class="wrap foot">
     <div>
       <b>Trendy Family Salon</b>
-      <address>261/3 Prince Anwar Shah Road, Manna Khabar More, Kolkata 700033<br>Open every day, 9 AM to 10 PM<br><a href="tel:+919748800113">+91 97488 00113</a>, <a href="tel:+917003611917">+91 70036 11917</a></address>
+      <address>261/3 Prince Anwar Shah Road, Manna Khabar More, Kolkata&nbsp;700033<br>Open every day, 9 AM to 10 PM<br><a href="tel:+919748800113">+91 97488 00113</a>, <a href="tel:+917003611917">+91 70036 11917</a></address>
     </div>
     <div class="foot-side">
-      <a class="btn btn-line btn-sm" id="share" href="https://wa.me/?text=Trendy%20Family%20Salon%2C%20Prince%20Anwar%20Shah%20Road%2C%20Kolkata.%20Price%20list%20and%20WhatsApp%20booking%3A%20https%3A%2F%2Ftrendy-family-salon.netlify.app%2F" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-share"/></svg>Share the salon with family</a>
-      <span>&copy; <span id="yr">2027</span> Trendy Family Salon, Kolkata. <a href="https://cosmik.work" target="_blank" rel="noopener">Website by cosmik.work</a></span>
+      <a class="btn btn-line btn-sm" id="share" href="https://wa.me/?text=Trendy%20Family%20Salon%2C%20Prince%20Anwar%20Shah%20Road%2C%20Kolkata.%20Price%20list%20and%20WhatsApp%20booking.%20https%3A%2F%2Ftrendy-family-salon.netlify.app%2F" data-text="Trendy Family Salon, Prince Anwar Shah Road, Kolkata. Price list and WhatsApp booking." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-share"/></svg><span>Share the salon with family</span></a>
+      <span>&copy; <span id="yr">2027</span> Trendy Family Salon, Kolkata. Website by <a href="https://growth.cosmik.work/" target="_blank" rel="noopener">CosmikWork</a></span>
     </div>
   </div>
 </footer>
 
 <nav class="dock" aria-label="Quick actions">
-  <a class="btn btn-gold" href="https://wa.me/919330671177?text=Hi%20Munawar%2C%20I%20found%20Trendy%20Family%20Salon%20online%20and%20I%20want%20to%20visit%20your%20salon." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
-  <a class="btn btn-line" href="tel:+919748800113"><svg aria-hidden="true"><use href="#i-call"/></svg>Call</a>
-  <a class="btn btn-line" href="https://www.google.com/maps/dir/?api=1&amp;destination=22.50134%2C88.35223" target="_blank" rel="noopener" aria-label="Map and directions"><svg aria-hidden="true"><use href="#i-pin"/></svg>Map</a>
+  <a class="btn btn-gold" href="https://wa.me/919330671177?text=Hi%20Munawar%2C%20I%20found%20Trendy%20Family%20Salon%20online%20and%20I%20want%20to%20visit%20your%20salon." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span></a>
+  <a class="btn btn-line" href="tel:+919748800113"><svg aria-hidden="true"><use href="#i-call"/></svg><span>Call</span></a>
+  <a class="btn btn-line" href="https://www.google.com/maps/dir/?api=1&amp;destination=22.50134%2C88.35223" target="_blank" rel="noopener" aria-label="Map and directions"><svg aria-hidden="true"><use href="#i-pin"/></svg><span>Map</span></a>
 </nav>
 
 <dialog class="lb" id="lb" aria-label="Guest photo"><button type="button" aria-label="Close photo">&times;</button></dialog>
 
 <script>
 /* Everything a visitor needs is already in the page above. This script only adds the extras:
-   booking messages per service, the Gents and Ladies tabs, the open now line, the photo viewer and sharing. */
+   the Gents and Ladies tabs, the open now line, the photo viewer and sharing.
+   It holds no words of its own, they come from the page, so it is the same in every language. */
 (function(){
   var $ = function(s, el){ return (el || document).querySelector(s); };
   var $$ = function(s, el){ return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
-  var SALON = "Trendy Family Salon";
-
-  // WhatsApp number is read from the first WhatsApp link in the page, so it lives in one place
-  var waBase = ($('a[href^="https://wa.me/"]') || {}).href || "";
-  waBase = waBase.split("?")[0];
-  var waLink = function(msg){ return waBase + "?text=" + encodeURIComponent(msg); };
-
-  // Each price row opens WhatsApp with that service already typed out
-  $$(".menu").forEach(function(panel){
-    var who = panel.getAttribute("data-for");
-    $$(".line", panel).forEach(function(a){
-      var name = $("span", a).textContent.trim();
-      var price = $("b", a).textContent.replace(/[^\d,]/g, "");
-      if(waBase) a.href = waLink("Hi Munawar, I want to book " + name + " (" + who + ", Rs " + price + ") at " + SALON + ".");
-    });
-  });
 
   // Gents and Ladies tabs
   var tabs = $$('[role="tab"]');
@@ -656,7 +598,6 @@ footer{padding:48px 0 128px;border-top:1px solid var(--line);color:var(--muted);
   // Open now line, worked out in Kolkata time from the hours printed on the page
   var hoursEl = $("#hours");
   var toMin = function(s){ var p = s.split(":"); return (+p[0]) * 60 + (+p[1]); };
-  var label = function(m){ var h = Math.floor(m / 60), mm = m % 60; return (h % 12 || 12) + (mm ? ":" + (mm < 10 ? "0" : "") + mm : "") + (h < 12 ? " AM" : " PM"); };
   var tick = function(){
     try{
       var parts = new Intl.DateTimeFormat("en-GB", {timeZone:"Asia/Kolkata", hour:"2-digit", minute:"2-digit", hourCycle:"h23"}).formatToParts(new Date());
@@ -664,8 +605,7 @@ footer{padding:48px 0 128px;border-top:1px solid var(--line);color:var(--muted);
       parts.forEach(function(p){ if(p.type === "hour") now += (+p.value) * 60; if(p.type === "minute") now += (+p.value); });
       var open = toMin(hoursEl.getAttribute("data-open")), close = toMin(hoursEl.getAttribute("data-close"));
       var isOpen = now >= open && now < close;
-      var text = isOpen ? (close - now <= 60 ? "Open now, closes at " + label(close) : "Open now, until " + label(close))
-                        : (now < open ? "Closed now, opens at " + label(open) : "Closed now, opens at " + label(open) + " tomorrow");
+      var text = hoursEl.getAttribute("data-now-" + (isOpen ? (close - now <= 60 ? "closing" : "open") : (now < open ? "early" : "late")));
       $$(".js-open").forEach(function(el){
         el.hidden = false;
         el.classList.toggle("is-open", isOpen);
@@ -698,31 +638,11 @@ footer{padding:48px 0 128px;border-top:1px solid var(--line);color:var(--muted);
   if(share && navigator.share){
     share.addEventListener("click", function(e){
       e.preventDefault();
-      navigator.share({title: SALON, text: SALON + ", Prince Anwar Shah Road, Kolkata. Price list and WhatsApp booking.", url: location.origin + "/"}).catch(function(){});
+      navigator.share({title: "Trendy Family Salon", text: share.getAttribute("data-text"), url: location.origin + location.pathname}).catch(function(){});
     });
   }
 
   $("#yr").textContent = new Date().getFullYear();
-
-  // Tell search engines the price list, built from the rows on the page so it can never disagree with them
-  try{
-    var offers = [];
-    $$(".menu").forEach(function(panel){
-      var who = panel.getAttribute("data-for");
-      $$(".cat", panel).forEach(function(cat){
-        var group = $("h3", cat).textContent.trim();
-        $$(".line", cat).forEach(function(a){
-          offers.push({"@type":"Offer","price": $("b", a).textContent.replace(/[^\d]/g, ""),"priceCurrency":"INR","category": who + ", " + group,
-            "itemOffered":{"@type":"Service","name": $("span", a).textContent.trim() + " (" + who + ")"}});
-        });
-      });
-    });
-    var ld = document.createElement("script");
-    ld.type = "application/ld+json";
-    ld.textContent = JSON.stringify({"@context":"https://schema.org","@id": $('link[rel="canonical"]').href + "#salon","@type":"HairSalon",
-      "hasOfferCatalog":{"@type":"OfferCatalog","name":"Price list","itemListElement": offers}});
-    document.head.appendChild(ld);
-  }catch(e){}
 
   // Reveal on scroll
   var items = $$(".reveal");
