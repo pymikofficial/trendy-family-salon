@@ -214,6 +214,7 @@ def lay_out(layout, w, computed):
 # ---------- the metal visiting card ----------
 # Its QR code opens /card. Steel cannot be changed, so /card has to work for as long as the cards are around.
 CONTACT = "trendy-family-salon.vcf"
+MAKER = "918420270119"                                   # Soumik, CosmikWork
 
 
 def icon(name):
@@ -224,7 +225,6 @@ def icon(name):
 def card_page(lang):
     """What a person sees after scanning the metal card: save the contact, WhatsApp, call, directions."""
     L, w = LANGS[lang], words_for(lang)
-    link = '<a href="https://growth.cosmik.work/" target="_blank" rel="noopener">CosmikWork</a>'
     return lay_out("card.html", w, {
         "LANG_TAG": L["tag"], "PATH": L["path"], "URL": ORIGIN + L["path"], "CARD_URL": ORIGIN + L["path"] + "card",
         "SHARE_CARD": f'{ORIGIN}/assets/img/{L["card"]}',
@@ -237,7 +237,8 @@ def card_page(lang):
         "ICON_WA": icon("wa"), "ICON_CALL": icon("call"),
         "OPEN": FACTS["open"], "CLOSE": FACTS["close"],
         "PIC_NIGHT": photo("storefront-night", [480], "220px", "", 1000, 1333, lazy=False),
-        "CARD_CREDIT": fill(text(w["scan_credit"]), link=link),
+        # whoever scans a steel card is the best person to want one, so this line is here and nowhere else
+        "WA_MAKER": attr(f"https://wa.me/{MAKER}?text=" + quote(w["msg_want"], safe="")),
     })
 
 

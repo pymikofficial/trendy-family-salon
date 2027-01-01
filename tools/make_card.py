@@ -1,4 +1,5 @@
-"""Draws the metal visiting card of the salon, front and back. Run it on a computer, not on Netlify.
+"""Draws the visiting cards of the salon, one steel card for Munawar and the same design on thick paper
+for everyone he meets. Run it on a computer, not on Netlify.
 
     python3 tools/make_card.py
 
@@ -6,6 +7,8 @@ It writes:
   print/trendy-metal-card.pdf         for the card maker, 86 x 54 mm with 3 mm of extra colour on every
                                       side for cutting. Page 1 is the front, page 2 the back, page 3 shows
                                       where no ink goes, because the scissors are the bare steel of the card
+  print/trendy-paper-card.pdf         the same card for a print shop, on thick paper (300 GSM or more),
+                                      with the scissors printed in silver grey
   print/trendy-metal-card-front.png   the two sides as pictures, at the cut size
   print/trendy-metal-card-back.png
   site/assets/img/contact.jpg         the small picture a phone keeps with the saved contact
@@ -42,6 +45,7 @@ OWNER, PHONE = "Munawar", build.show(build.FACTS["whatsapp"])
 WHAT = "Hair, beauty and family care"                    # the line on the salon's own T-shirts
 SCAN = ("Scan for", "prices, photos", "and booking")
 WHERE = "Prince Anwar Shah Road, opposite Lake Gardens flyover, near South City Mall. Open every day."
+BY = "Designed by cosmik.work"                           # small, on the back of every client's card
 OPEN, TURN, SIZE, PIVOT = 30, 13, .2425, (70.1, 29.1)    # how wide the scissors open, their tilt, size and place
 
 
@@ -115,8 +119,9 @@ STYLE = f"""
 .who{{left:5.2mm;bottom:4.4mm;font-size:3.55mm;font-weight:700;line-height:1.36}}
 .qr{{position:absolute;left:5mm;top:8mm;width:38mm;height:38mm;padding:4.1mm;background:{IVORY};border-radius:1.6mm}}
 .qr svg{{display:block;width:100%;height:100%}}
-.card .scan{{left:48.5mm;top:7.5mm;font:500 italic 5.35mm/1.2 BM;font-variation-settings:"opsz" 6;color:{GOLD}}}
-.card .where{{left:48.6mm;right:5mm;bottom:7.8mm;font-size:2.5mm;font-weight:600;line-height:1.42;white-space:normal;text-wrap:pretty}}
+.card .scan{{left:48.5mm;top:7.3mm;font:500 italic 5.35mm/1.2 BM;font-variation-settings:"opsz" 6;color:{GOLD}}}
+.card .where{{left:48.6mm;right:5mm;bottom:12.1mm;font-size:2.5mm;font-weight:600;line-height:1.42;white-space:normal;text-wrap:pretty}}
+.card .by{{left:48.6mm;bottom:8mm;font-size:2mm;font-weight:500;line-height:1;color:#cfc6b4}}
 .note{{position:absolute;left:{BLEED + 5}mm;top:{BLEED + 6}mm;width:44mm;font:600 3.2mm/1.4 MR;color:#000}}
 .face{{width:320px;height:320px;background:{INK}}}
 .face svg{{display:block;width:100%;height:100%}}
@@ -142,7 +147,7 @@ def page(kind):
     front = (f'<div class="sheet">{ground}<div class="card front"><p class="name">Trendy<br><em>Family Salon</em></p>'
              f'<p class="what">{WHAT}</p><p class="who">{OWNER}<br>{PHONE}</p></div></div>')
     back = (f'<div class="sheet">{art(f"""<path fill="{INK}" d="{d(SHEET)}"/>""")}<div class="card back"><div class="qr">{qr()}</div>'
-            f'<p class="scan">{lines(SCAN)}</p><p class="where">{WHERE}</p></div></div>')
+            f'<p class="scan">{lines(SCAN)}</p><p class="where">{WHERE}</p><p class="by">{BY}</p></div></div>')
     bare = (f'<div class="sheet">{art(f"""<path fill="#e6007e" d="{d(STEEL)}"/>""")}'
             '<p class="note">Front side. No ink on the pink shape, the bare steel shows there.</p></div>') if kind == "print" else ""
     return f'<!doctype html><html lang="en"><meta charset="utf-8"><title>{NAME}</title><style>{STYLE}</style><body>{front}{back}{bare}</body></html>'
@@ -230,6 +235,7 @@ def main():
             load(page("picture"))
             for side in ("front", "back"):
                 tab.screenshot(path=os.path.join(OUT, f"{NAME}-{side}.png"), clip=tab.locator("." + side).bounding_box(), full_page=True)
+            tab.pdf(path=os.path.join(OUT, "trendy-paper-card.pdf"), prefer_css_page_size=True, print_background=True)
             load(page("print"))
             tab.pdf(path=os.path.join(OUT, NAME + ".pdf"), prefer_css_page_size=True, print_background=True)
             load(face())

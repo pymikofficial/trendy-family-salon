@@ -84,8 +84,8 @@ main,footer{width:min(440px,100% - 32px);margin-inline:auto}
 .tile.photo .sub{color:#e4dccb}
 address{font-style:normal;color:var(--ivory-dim);font-size:.95rem;margin:20px 4px 0;text-wrap:pretty}
 footer{margin-top:28px;padding:18px 4px calc(28px + env(safe-area-inset-bottom));border-top:1px solid var(--line);color:#a39a89;font-size:.9rem}
-footer a{display:inline-block;padding:6px 0;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;color:var(--ivory-dim)}
-footer a:hover{color:var(--gold-soft)}
+footer a{display:inline-block;padding:6px 0;text-decoration:underline;text-decoration-color:rgba(226,180,60,.55);text-underline-offset:3px;color:var(--gold-soft)}
+footer a:hover{color:var(--ivory)}
 :root:lang(bn) body,:root:lang(hi) body{line-height:1.6}
 @media(prefers-reduced-motion:reduce){.act{transition:none}}
 </style>
@@ -119,7 +119,7 @@ footer a:hover{color:var(--gold-soft)}
   <address>[[address]]</address>
 </main>
 
-<footer>{{CARD_CREDIT}}</footer>
+<footer>[[scan_credit]] <a href="{{WA_MAKER}}" target="_blank" rel="noopener">[[scan_want]]</a></footer>
 
 <script>
 /* Only turns the opening hours into an open now or closed now line, in Kolkata time. The page is complete without it. */

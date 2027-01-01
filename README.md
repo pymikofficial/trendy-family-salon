@@ -75,15 +75,16 @@ These work on the live address and are handy for messages, posters and QR codes.
 | `/prices` or `/menu` | The price list |
 | `/gents`, `/ladies` | That price list, already opened |
 
-## The metal visiting card
+## The visiting cards, steel and paper
 
 Munawar keeps one steel card in his wallet and shows it when someone asks for his details. `tools/make_card.py` draws it, 86 x 54 mm, the size of an ATM card.
 
 - Front: the salon's name, "Hair, beauty and family care" (the line on the salon's own T-shirts), his name and the WhatsApp number. The scissors are not printed. They are the bare steel of the card, showing through the black.
-- Back: the QR code, what it opens, and where the salon is.
+- Back: the QR code, what it opens, where the salon is, and "Designed by cosmik.work" in small letters.
 - `print/trendy-metal-card.pdf` is for the card maker, with 3 mm of extra colour on every side for cutting. Its third page shows where no ink goes.
+- `print/trendy-paper-card.pdf` is the same card for a print shop, on thick paper (300 GSM or more), for Munawar to give to everyone. The scissors are printed in silver grey there.
 
-The QR code opens `/card`, a page with four big buttons: save the contact, WhatsApp, call, directions. Then the price list and the salon. The WhatsApp message from this page says that the card was scanned, so Munawar can tell where the customer came from.
+The QR code opens `/card`, a page with four big buttons: save the contact, WhatsApp, call, directions. Then the price list and the salon. The WhatsApp message from this page says that the card was scanned, so Munawar can tell where the customer came from. The last line on the page is for anyone who wants a card like it, and opens a WhatsApp chat with Soumik.
 
 Steel cannot be changed, so two rules hold for good. Never remove the card pages from `build.py`, and never rename the Netlify project `trendy-family-salon`. The netlify.app address keeps working after a .com is added. To send scans somewhere else, change the page at `/card`, not the card.
 

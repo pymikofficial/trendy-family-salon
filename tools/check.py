@@ -267,7 +267,9 @@ for lang, L in build.LANGS.items():
     words, visible = build.words_for(lang), " ".join("".join(p.text).split())
     hrefs = [a.get("href", "") for t, a in p.tags if t == "a"]
     need("/" + build.CONTACT in hrefs, "the save contact button is missing")
-    wa = [h for h in hrefs if h.startswith("https://wa.me/")]
+    maker = [h for h in hrefs if h.startswith("https://wa.me/" + build.MAKER)]
+    need(len(maker) == 1 and "Trendy Family Salon" in unquote(maker[0]), "the line for people who want such a card is missing")
+    wa = [h for h in hrefs if h.startswith("https://wa.me/") and h not in maker]
     need(len(wa) == 1 and urlparse(wa[0]).path == "/" + build.FACTS["whatsapp"], f"WhatsApp button is wrong: {wa}")
     need(wa and "scan" in unquote(wa[0]).lower(), "the WhatsApp message does not say that the card was scanned")
     need("tel:" + build.FACTS["call_1"] in hrefs, "the call button is missing")
