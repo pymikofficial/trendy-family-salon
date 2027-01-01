@@ -184,7 +184,21 @@
     "alt_guest-2":  { "en": "Selfie with a guest in glasses and a dark jacket", "bn": "চশমা আর গাঢ় রঙের জ্যাকেট পরা এক অতিথির সঙ্গে সেলফি", "hi": "चश्मे और गहरे रंग की जैकेट में एक मेहमान के साथ सेल्फ़ी" },
     "alt_guest-3":  { "en": "Selfie with a guest in an olive shirt", "bn": "জলপাই রঙের শার্ট পরা এক অতিথির সঙ্গে সেলফি", "hi": "ऑलिव रंग की शर्ट में एक मेहमान के साथ सेल्फ़ी" },
     "alt_guest-4":  { "en": "Selfie with a smiling guest in a white vest", "bn": "সাদা স্লিভলেস টি-শার্ট পরা হাসিমুখ এক অতিথির সঙ্গে সেলফি", "hi": "सफ़ेद स्लीवलेस टी-शर्ट में मुस्कुराते एक मेहमान के साथ सेल्फ़ी" },
-    "alt_guest-5":  { "en": "A guest in a cap and printed t-shirt, standing with the stylist", "bn": "টুপি আর ছাপা টি-শার্ট পরা এক অতিথি, স্টাইলিস্টের পাশে", "hi": "टोपी और प्रिंटेड टी-शर्ट में एक मेहमान, स्टाइलिस्ट के साथ" }
+    "alt_guest-5":  { "en": "A guest in a cap and printed t-shirt, standing with the stylist", "bn": "টুপি আর ছাপা টি-শার্ট পরা এক অতিথি, স্টাইলিস্টের পাশে", "hi": "टोपी और प्रिंटेड टी-शर्ट में एक मेहमान, स्टाइलिस्ट के साथ" },
+
+    "scan_title":     { "en": "Munawar, Trendy Family Salon | Save contact", "bn": "Munawar, Trendy Family Salon | নম্বর সেভ করুন", "hi": "Munawar, Trendy Family Salon | नंबर सेव करें" },
+    "scan_desc":      { "en": "Save Munawar's number, message him on WhatsApp, call the salon or get directions to Trendy Family Salon, near South City Mall, Kolkata.", "bn": "Munawar-এর নম্বর সেভ করুন, WhatsApp-এ লিখুন, ফোন করুন বা রাস্তা দেখে নিন। Trendy Family Salon, সাউথ সিটি মলের কাছে, কলকাতা।", "hi": "Munawar का नंबर सेव करें, WhatsApp पर लिखें, कॉल करें या रास्ता देखें। Trendy Family Salon, साउथ सिटी मॉल के पास, कोलकाता।" },
+    "scan_what":      { "en": "Hair, beauty and family care", "bn": "চুল, রূপচর্চা, পুরো পরিবারের যত্ন", "hi": "बाल, ब्यूटी और पूरे परिवार की देखभाल" },
+    "scan_save":      { "en": "Save contact", "bn": "নম্বর সেভ করুন", "hi": "नंबर सेव करें" },
+    "scan_save_sub":  { "en": "Munawar's numbers and the address", "bn": "Munawar-এর নম্বর আর ঠিকানা", "hi": "Munawar के नंबर और पता" },
+    "scan_wa":        { "en": "Message on WhatsApp", "bn": "WhatsApp-এ লিখুন", "hi": "WhatsApp पर लिखें" },
+    "scan_call":      { "en": "Call the salon", "bn": "স্যালনে ফোন করুন", "hi": "सैलून को कॉल करें" },
+    "scan_near":      { "en": "Opposite Lake Gardens flyover", "bn": "লেক গার্ডেন্স ফ্লাইওভারের উল্টোদিকে", "hi": "लेक गार्डन्स फ्लाईओवर के सामने" },
+    "scan_prices_sub": { "en": "Haircuts from ₹{gents_cut}", "bn": "হেয়ারকাট ₹{gents_cut} থেকে", "hi": "हेयरकट ₹{gents_cut} से" },
+    "scan_look":      { "en": "See the salon", "bn": "স্যালনটা দেখুন", "hi": "सैलून देखें" },
+    "scan_look_sub":  { "en": "A short video inside", "bn": "ছোট একটা ভিডিও", "hi": "अंदर का एक छोटा वीडियो" },
+    "scan_credit":    { "en": "Card and website by {link}", "bn": "কার্ড আর ওয়েবসাইট বানিয়েছে {link}", "hi": "कार्ड और वेबसाइट निर्माता {link}" },
+    "msg_scan":       { "en": "Hi Munawar, I scanned your card and I want to visit your salon.", "bn": "হ্যালো Munawar, আপনার কার্ড স্ক্যান করে লিখছি। আমি স্যালনে আসতে চাই। (Card scan)", "hi": "हैलो Munawar, मैंने आपका कार्ड स्कैन किया है। मुझे सैलून आना है। (Card scan)" }
   },
 
   "strip": [

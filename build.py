@@ -7,12 +7,14 @@
 content/site.json          every word, price and contact, in the three languages
 src/page.html              the layout, shared by all three pages
 src/bengali-hindi.css      extra styles for the Bengali and Hindi pages
+src/card.html              the page that opens when someone scans the metal card
+src/card-front.svg         the name and scissors at its top, drawn by tools/make_card.py
 
-In src/page.html, [[name]] is a line from content/site.json, [[=name]] is the same line made safe
+In src/page.html and src/card.html, [[name]] is a line from content/site.json, [[=name]] is the same line made safe
 for use inside an attribute, and {{NAME}} is something worked out below.
 Only the Python standard library is needed.
 """
-import html, json, os, re, sys
+import base64, html, json, os, re, sys
 from urllib.parse import quote
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -197,11 +199,67 @@ def page(lang):
         "PIC_DOOR": photo("storefront", [400, 800], "(min-width:900px) 405px, 48vw", w["alt_door"], 900, 1200),
         "JSONLD": structured_data(lang, w, url),
     }
+    return lay_out("page.html", w, computed)
+
+
+def lay_out(layout, w, computed):
+    """Fills the [[words]] and the {{PIECES}} of a layout in src/."""
     def slot(m):
         if m.group(1):
             return computed[m.group(1)]
         return attr(w[m.group(3)]) if m.group(2) else tidy(w[m.group(3)])
-    return re.sub(r"\{\{(\w+)\}\}|\[\[(=?)([\w-]+)\]\]", slot, read("src", "page.html"))
+    return re.sub(r"\{\{(\w+)\}\}|\[\[(=?)([\w-]+)\]\]", slot, read("src", layout))
+
+
+# ---------- the metal visiting card ----------
+# Its QR code opens /card. Steel cannot be changed, so /card has to work for as long as the cards are around.
+CONTACT = "trendy-family-salon.vcf"
+
+
+def icon(name):
+    """The drawing of an icon that src/page.html already holds."""
+    return re.search(rf'<symbol id="i-{name}".*? d="([^"]+)"', read("src", "page.html")).group(1)
+
+
+def card_page(lang):
+    """What a person sees after scanning the metal card: save the contact, WhatsApp, call, directions."""
+    L, w = LANGS[lang], words_for(lang)
+    link = '<a href="https://growth.cosmik.work/" target="_blank" rel="noopener">CosmikWork</a>'
+    return lay_out("card.html", w, {
+        "LANG_TAG": L["tag"], "PATH": L["path"], "URL": ORIGIN + L["path"], "CARD_URL": ORIGIN + L["path"] + "card",
+        "SHARE_CARD": f'{ORIGIN}/assets/img/{L["card"]}',
+        "LANGBAR": "\n".join(f'  <a href="{o["path"]}card" lang="{code}" hreflang="{code}"' + (' aria-current="true"' if o is L else "") + f'>{o["label"]}</a>'
+                             for code, o in LANGS.items()),
+        "FRONT": read("src", "card-front.svg").strip(), "VCF": CONTACT,
+        "WA_CARD": attr(whatsapp(w["msg_scan"])), "WA_SHOW": show(FACTS["whatsapp"]),
+        "TEL1": FACTS["call_1"], "TEL1_SHOW": show(FACTS["call_1"]),
+        "DIR": attr(f"https://www.google.com/maps/dir/?api=1&destination={FACTS['lat']}%2C{FACTS['lng']}"),
+        "ICON_WA": icon("wa"), "ICON_CALL": icon("call"),
+        "OPEN": FACTS["open"], "CLOSE": FACTS["close"],
+        "PIC_NIGHT": photo("storefront-night", [480], "220px", "", 1000, 1333, lazy=False),
+        "CARD_CREDIT": fill(text(w["scan_credit"]), link=link),
+    })
+
+
+def contact_file():
+    """The contact a phone saves from the card page. One file, in English, the same for every language."""
+    esc = lambda s: str(s).replace("\\", "\\\\").replace(",", "\\,").replace(";", "\\;")
+    with open(os.path.join(SITE, "assets", "img", "contact.jpg"), "rb") as f:
+        picture = base64.b64encode(f.read()).decode()
+    lines = [
+        "BEGIN:VCARD", "VERSION:3.0", "N:Trendy Family Salon;Munawar;;;", "FN:Munawar Trendy Family Salon", "ORG:Trendy Family Salon",
+        f"TEL;TYPE=CELL,VOICE:+{FACTS['whatsapp']}", f"TEL;TYPE=WORK,VOICE:{FACTS['call_1']}", f"TEL;TYPE=WORK,VOICE:{FACTS['call_2']}",
+        f"URL:{ORIGIN}/",
+        f"ADR;TYPE=WORK:;;{esc(FACTS['street_address'])};Kolkata;West Bengal;{FACTS['pin']};India",
+        f"GEO:{FACTS['lat']};{FACTS['lng']}",
+        "NOTE:" + esc(DATA["words"]["scan_what"]["en"] + ". Prices, photos and WhatsApp booking are on the website."),
+        "PHOTO;ENCODING=b;TYPE=JPEG:" + picture, "END:VCARD",
+    ]
+    # a contact file wants lines of at most 75 characters, with a space at the start of each carried over line
+    folded = []
+    for line in lines:
+        folded += [line[:74]] + [" " + line[i:i + 73] for i in range(74, len(line), 73)]
+    return "\r\n".join(folded) + "\r\n"
 
 
 def manifest(lang):
@@ -228,11 +286,12 @@ def sitemap():
 
 
 def outputs():
-    files = {"sitemap.xml": sitemap()}
+    files = {"sitemap.xml": sitemap(), CONTACT: contact_file()}
     for lang, L in LANGS.items():
         folder = L["path"].strip("/")
         files[os.path.join(folder, "index.html")] = page(lang)
         files[os.path.join(folder, "site.webmanifest")] = manifest(lang)
+        files[os.path.join(folder, "card.html")] = card_page(lang)
     return files
 
 
@@ -241,8 +300,12 @@ def stale():
     old = []
     for name, body in outputs().items():
         path = os.path.join(SITE, name)
-        if not os.path.exists(path) or open(path, encoding="utf-8").read() != body:
+        if not os.path.exists(path):
             old.append(name)
+            continue
+        with open(path, encoding="utf-8", newline="") as f:      # newline="" keeps the line ends of the contact file
+            if f.read() != body:
+                old.append(name)
     return old
 
 

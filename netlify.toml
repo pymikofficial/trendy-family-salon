@@ -29,18 +29,18 @@
   [headers.values]
     Cache-Control = "public, max-age=2592000"
 
-# Short links for messages, posters and QR codes
+# The contact a phone saves from the metal card's page. This type makes an iPhone open it straight in Contacts.
+[[headers]]
+  for = "/trendy-family-salon.vcf"
+  [headers.values]
+    Content-Type = "text/vcard; charset=utf-8"
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# Short links for messages, posters and QR codes.
+# /card is not here on purpose. It is a real page, site/card.html, and the QR code on the metal card opens it.
 [[redirects]]
   from = "/book"
   to = "https://wa.me/919330671177?text=Hi%20Munawar%2C%20I%20found%20Trendy%20Family%20Salon%20online%20and%20I%20want%20to%20visit%20your%20salon."
-  status = 302
-  force = true
-
-# Inside the QR code on the salon's metal card. Never remove it. If the website
-# ever moves to a new address, point this line there and every card still works.
-[[redirects]]
-  from = "/card"
-  to = "/"
   status = 302
   force = true
 

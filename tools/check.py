@@ -3,9 +3,9 @@
 
     python3 tools/check.py
 
-It reads the three pages in site/ (English, Bengali, Hindi) and fails loudly if a phone number,
-price, link, photo, address or language has drifted out of step. Only the Python standard
-library is needed.
+It reads the three pages in site/ (English, Bengali, Hindi) and the page behind the metal card's
+QR code, and fails loudly if a phone number, price, link, photo, address or language has drifted
+out of step. Only the Python standard library is needed.
 """
 import json, os, re, sys, tomllib
 from html.parser import HTMLParser
@@ -111,7 +111,7 @@ for key, line in lines:
 notes.append(f"{len(lines)} lines, each in {len(build.LANGS)} languages")
 
 redirects = {r["from"] for r in tomllib.load(open(os.path.join(ROOT, "netlify.toml"), "rb")).get("redirects", [])}
-need("/card" in redirects, "the /card short link is missing, the QR code on the metal card depends on it")
+need("/card" not in redirects, "/card is forwarded in netlify.toml, it should open site/card.html, the page behind the QR code on the metal card")
 
 same = {}          # things that must be identical on all three pages
 def alike(name, value):
@@ -249,8 +249,46 @@ for lang, L in build.LANGS.items():
         notes.append(f"      WhatsApp {', '.join(show(n) for n in wa)}; calls {', '.join(show(t) for t in tels)}")
         notes.append(f"      map point {lat}, {lng}; hours {spec['opens']} to {spec['closes']}; price range {salon.get('priceRange')}")
 
-# 7. robots.txt, sitemap and the home screen files
+# 7. The page behind the QR code on the metal card, and the contact it saves
+with open(os.path.join(SITE, build.CONTACT), encoding="utf-8", newline="") as f:
+    contact = f.read()
+need("\n" not in contact.replace("\r\n", ""), "the contact file lost its Windows line ends, phones may refuse it")
+whole = contact.replace("\r\n ", "").split("\r\n")
+need(whole[0] == "BEGIN:VCARD" and whole[-2:] == ["END:VCARD", ""], "the contact file is cut short")
+saved = {l.split(":", 1)[1] for l in whole if l.startswith("TEL")}
+need(saved == {"+" + build.FACTS["whatsapp"], build.FACTS["call_1"], build.FACTS["call_2"]}, f"the contact file has other numbers: {saved}")
+need(f"URL:{build.ORIGIN}/" in whole, "the contact file has another web address")
+need(any(l.startswith("PHOTO") and len(l) > 2000 for l in whole), "the contact file has no picture")
+for lang, L in build.LANGS.items():
+    where = f"{L['path']}card  "
+    page = open(os.path.join(SITE, L["path"].strip("/"), "card.html"), encoding="utf-8").read()
+    p = Page()
+    p.feed(page)
+    words, visible = build.words_for(lang), " ".join("".join(p.text).split())
+    hrefs = [a.get("href", "") for t, a in p.tags if t == "a"]
+    need("/" + build.CONTACT in hrefs, "the save contact button is missing")
+    wa = [h for h in hrefs if h.startswith("https://wa.me/")]
+    need(len(wa) == 1 and urlparse(wa[0]).path == "/" + build.FACTS["whatsapp"], f"WhatsApp button is wrong: {wa}")
+    need(wa and "scan" in unquote(wa[0]).lower(), "the WhatsApp message does not say that the card was scanned")
+    need("tel:" + build.FACTS["call_1"] in hrefs, "the call button is missing")
+    need(any("google.com/maps/dir" in h and build.FACTS["lat"] in h and build.FACTS["lng"] in h for h in hrefs), "the directions button does not use the salon's map point")
+    for n in (build.FACTS["whatsapp"], build.FACTS["call_1"]):
+        need(show(n) in visible, f"{show(n)} is not printed on the page")
+    need([(b["lang"], b["href"]) for b in p.bar] == [(c, o["path"] + "card") for c, o in build.LANGS.items()], "the language bar is wrong")
+    need([b["lang"] for b in p.bar if b["current"]] == [lang], "the language bar marks the wrong language")
+    need(f'<link rel="canonical" href="{build.ORIGIN}{L["path"]}">' in page, "the page should name the salon page as the main one for Google")
+    for h in hrefs:
+        clean = h.split("#")[0]
+        if clean.startswith("/") and not any(os.path.isfile(os.path.join(SITE, clean.strip("/"), *end)) for end in ((), ("index.html",))) and not os.path.isfile(os.path.join(SITE, clean.strip("/") + ".html")):
+            need(False, f"missing page or file: {h}")
+    for path in re.findall(r'(?:src|srcset|href)="(/[^" ]+\.(?:avif|jpg|png|ico|svg|woff2))|url\((/[^)]+)\)', page):
+        need(os.path.isfile(os.path.join(SITE, (path[0] or path[1]).lstrip("/"))), f"missing file: {path[0] or path[1]}")
+    need("{{" not in page and "[[" not in page and "\u2014" not in page, "an unfilled marker or an em dash in the page")
+    need(50 <= len(words["scan_desc"]) <= 165 and len(words["scan_title"]) <= 70, "the title or description is too long")
 where = ""
+notes.append(f"/card in {len(build.LANGS)} languages, contact file with {len(saved)} numbers and a picture")
+
+# 8. robots.txt, sitemap and the home screen files
 for name in ("robots.txt", "sitemap.xml"):
     body = open(os.path.join(SITE, name), encoding="utf-8").read()
     found = set(re.findall(r"https://[^\s<\"]+", body))

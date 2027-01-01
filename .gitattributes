@@ -1,0 +1,2 @@
+# A contact file needs Windows line ends, so git leaves it exactly as build.py writes it
+*.vcf -text
