@@ -1,7 +1,99 @@
+# Only the "site" folder is published. No build step.
 [build]
-  publish = "."
+  publish = "site"
+
+# Security headers for every page
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=()"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; frame-src https://www.google.com https://maps.google.com; connect-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'self' https://cosmik.work https://*.cosmik.work; upgrade-insecure-requests"
+
+# Fonts never change under the same name, so phones can keep them for a year
+[[headers]]
+  for = "/assets/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Photos and videos are kept for 30 days. When you replace one, give the new file a new name.
+[[headers]]
+  for = "/assets/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
 
 [[headers]]
-  for = "/assets/*"
+  for = "/assets/video/*"
   [headers.values]
-    Cache-Control = "public, max-age=604800"
+    Cache-Control = "public, max-age=2592000"
+
+# Short links for messages, posters and QR codes
+[[redirects]]
+  from = "/book"
+  to = "https://wa.me/919330671177?text=Hi%20Munawar%2C%20I%20found%20Trendy%20Family%20Salon%20online%20and%20I%20want%20to%20visit%20your%20salon."
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/whatsapp"
+  to = "/book"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/directions"
+  to = "https://www.google.com/maps/dir/?api=1&destination=22.50134%2C88.35223"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/map"
+  to = "/directions"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/prices"
+  to = "/#services"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/menu"
+  to = "/#services"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/gents"
+  to = "/#gents"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/ladies"
+  to = "/#ladies"
+  status = 302
+  force = true
+
+# Old file addresses from the first version of the site
+[[redirects]]
+  from = "/assets/salon-tour.mp4"
+  to = "/assets/video/salon-tour.mp4"
+  status = 301
+
+[[redirects]]
+  from = "/assets/walk-to-salon.mp4"
+  to = "/assets/video/walk-to-salon.mp4"
+  status = 301
+
+[[redirects]]
+  from = "/assets/img/walk-poster.jpg"
+  to = "/assets/img/walk-cover.webp"
+  status = 301
+
+[[redirects]]
+  from = "/assets/img/tour-poster.jpg"
+  to = "/assets/img/tour-cover.webp"
+  status = 301
