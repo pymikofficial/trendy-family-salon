@@ -81,6 +81,7 @@ for tag, key in (("img", "src"), ("video", "src"), ("video", "poster"), ("link",
 for srcset in attr("source", "srcset") + attr("img", "srcset"):
     local.update(part.strip().split(" ")[0] for part in srcset.split(","))
 redirects = {r["from"] for r in tomllib.load(open(os.path.join(ROOT, "netlify.toml"), "rb")).get("redirects", [])}
+need("/card" in redirects, "the /card short link is missing, the QR code on the metal card depends on it")
 for path in sorted(local):
     clean = path.split("#")[0].split("?")[0]
     if clean in ("", "/") or clean in redirects:

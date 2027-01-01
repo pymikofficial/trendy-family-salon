@@ -47,6 +47,7 @@ These work on the live address and are handy for messages, posters and QR codes.
 | Link | Goes to |
 | --- | --- |
 | `/book` or `/whatsapp` | WhatsApp chat with the salon |
+| `/card` | The home page. This is the address inside the QR code on the metal card, so never remove it |
 | `/directions` or `/map` | Google Maps directions to the door |
 | `/prices` or `/menu` | The price list |
 | `/gents`, `/ladies` | That price list, already opened |

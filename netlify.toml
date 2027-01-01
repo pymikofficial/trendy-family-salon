@@ -35,6 +35,14 @@
   status = 302
   force = true
 
+# Inside the QR code on the salon's metal card. Never remove it. If the website
+# ever moves to a new address, point this line there and every card still works.
+[[redirects]]
+  from = "/card"
+  to = "/"
+  status = 302
+  force = true
+
 [[redirects]]
   from = "/whatsapp"
   to = "/book"
