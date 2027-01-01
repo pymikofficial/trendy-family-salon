@@ -174,6 +174,9 @@ def page(lang):
                                 + [f'<meta property="og:locale:alternate" content="{o["og"]}">' for o in LANGS.values() if o is not L]),
         "SHARE_CARD": f'{ORIGIN}/assets/img/{L["card"]}',
         "PRELOADS": "\n".join(f'<link rel="preload" href="/assets/fonts/{f}.woff2" as="font" type="font/woff2" crossorigin>' for f in fonts),
+        # the slanted English letters are only needed in English, leaving them out keeps the other two pages lighter
+        "ENGLISH_ITALIC": "" if L["tiro"] else ('@font-face{font-family:"Bodoni Moda";font-style:italic;font-weight:500;font-display:swap;'
+                                                'src:url(/assets/fonts/bodoni-moda-italic.woff2) format("woff2")}\n'),
         "LANG_CSS": extra_css,
         "LANGBAR": "\n".join(f'  <a href="{o["path"]}" lang="{code}" hreflang="{code}"' + (' aria-current="true"' if o is L else "") + f'>{o["label"]}</a>'
                              for code, o in LANGS.items()),
