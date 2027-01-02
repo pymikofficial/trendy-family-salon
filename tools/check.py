@@ -325,6 +325,9 @@ for name in ("robots.txt", "sitemap.xml"):
     need(found and all(u.startswith(build.ORIGIN + "/") for u in found), f"{name} mentions a different web address than {build.ORIGIN}")
     if name == "sitemap.xml":
         need(re.findall(r"<loc>([^<]+)</loc>\n    <lastmod>", body) == [build.ORIGIN + o["path"] for o in build.LANGS.values()], "the sitemap does not list the three pages")
+proof = "google47a9ce0e297b1eb4.html"
+need(os.path.exists(os.path.join(SITE, proof)) and open(os.path.join(SITE, proof), encoding="utf-8").read().strip() == "google-site-verification: " + proof,
+     "Google's proof file for Search Console is missing or changed")
 for L in build.LANGS.values():
     app = json.load(open(os.path.join(SITE, L["path"].strip("/"), "site.webmanifest"), encoding="utf-8"))
     need(app["start_url"] == L["path"], f"the home screen icon of {L['path']} opens {app['start_url']}")

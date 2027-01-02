@@ -89,6 +89,11 @@ On 2 January 2027 Munawar sent the logo he uses on his T-shirts and his door, th
 - `site/assets/logo` holds the ones the pages show, in the header, the footer, the scan page and the 404 page.
 - After a change in `tools/logo`, run `tools/make_logo.py`, `tools/build_share_cards.py`, `tools/make_card.py` and `python3 build.py`, in this order.
 
+## Google Search Console
+
+The site is registered there under Soumik's own Google account, since 2 January 2027. `site/google47a9ce0e297b1eb4.html`
+is Google's proof for it, so never delete that file. Search Console shows which words people type before they see the site.
+
 ## Munawar is calling
 
 The round picture of Munawar under the first buttons, and on top of the card's scan page, opens a 15 second film
