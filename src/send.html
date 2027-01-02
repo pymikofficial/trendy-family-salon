@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="{{LANG_TAG}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>[[send_title]]</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f0e0c">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="[[=send_title]]">
+<meta property="og:description" content="[[=send_desc]]">
+<meta property="og:image" content="{{SHARE_CARD}}">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="{{PATH}}send.webmanifest">
+<link rel="preload" href="/assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Manrope";font-style:normal;font-weight:400 700;font-display:swap;src:url(/assets/fonts/manrope.woff2) format("woff2")}
+@font-face{font-family:"Manrope fb";src:local("Roboto"),local("Arial"),local("Helvetica Neue");size-adjust:103.5%}
+:root{--ink:#0f0e0c;--gold:#e2b43c;--gold-soft:#f1d27a;--ivory:#f6f0e3;--ivory-dim:#cfc6b4;--line:rgba(226,180,60,.3);
+  --sans:"Manrope","Manrope fb","Kohinoor Bangla","Noto Sans Bengali","Nirmala UI",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+:root:lang(hi){--sans:"Manrope","Manrope fb","Kohinoor Devanagari","Noto Sans Devanagari","Nirmala UI",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--ink);color:var(--ivory);font-family:var(--sans);font-size:17px;line-height:1.5;-webkit-tap-highlight-color:rgba(226,180,60,.18)}
+a{color:inherit;text-decoration:none}
+img,svg{display:block}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.langbar{display:grid;grid-template-columns:repeat(3,1fr);background:var(--gold)}
+.langbar a{display:flex;align-items:center;justify-content:center;min-height:46px;padding:4px;border-left:1px solid rgba(15,14,12,.28);color:var(--ink);
+  font-family:system-ui,"Noto Sans","Noto Sans Bengali","Noto Sans Devanagari",sans-serif;font-size:1.05rem;font-weight:700;line-height:1.3;
+  text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.langbar a:first-child{border-left:0}
+.langbar a[aria-current]{background:var(--ink);color:var(--gold);text-decoration:none}
+main{width:min(440px,100% - 32px);margin-inline:auto;padding-bottom:calc(36px + env(safe-area-inset-bottom))}
+h1,h2{display:flex;align-items:center;gap:12px;font-size:1.3rem;font-weight:700;line-height:1.3;color:var(--gold-soft)}
+.n{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--gold);color:var(--ink);font-size:1.05rem}
+.step{margin-top:22px}
+.step+.step{margin-top:30px;padding-top:26px;border-top:1px solid var(--line)}
+.say{margin:6px 0 14px;color:var(--ivory-dim)}
+.qr{width:min(100%,46vh,340px);margin-inline:auto;border-radius:18px;background:#fff}
+.qr img{width:100%;height:auto;border-radius:18px}
+label{display:block;margin:12px 0 8px;font-weight:600}
+input{width:100%;height:64px;padding:0 20px;border:2px solid rgba(246,240,227,.45);border-radius:16px;background:#1b1813;color:#fff;font:700 1.6rem/1 var(--sans);letter-spacing:.04em}
+input::placeholder{color:#8f8676;font-weight:400}
+input:focus{outline:0;border-color:var(--gold)}
+.wrong{min-height:1.5em;margin-top:6px;color:#ffb59f;font-weight:600}
+.go{display:flex;align-items:center;justify-content:center;gap:14px;min-height:72px;margin-top:4px;border-radius:18px;background:#25d366;color:#06301a;font-size:1.3rem;font-weight:700}
+.go svg{width:32px;height:32px;flex:none}
+.go:active{background:#1fbd5a}
+.hint{margin-top:12px;color:var(--ivory-dim);font-size:.95rem}
+.goes{margin:22px 0 8px;font-size:.95rem;font-weight:600;color:var(--ivory-dim)}
+.bubble{padding:14px 16px;border-radius:4px 16px 16px;background:#144d37;color:#eafff4;font-size:.98rem;line-height:1.5;overflow-wrap:anywhere}
+.bubble a{color:#7fd6ff;text-decoration:underline;text-underline-offset:2px}
+:root:lang(bn) body,:root:lang(hi) body{line-height:1.6}
+</style>
+</head>
+<body>
+<nav class="langbar" aria-label="[[=language]]">
+{{LANGBAR}}
+</nav>
+<main>
+  <section class="step">
+    <h1><span class="n">1</span><span>[[send_here]]</span></h1>
+    <p class="say">[[send_show]]</p>
+    <div class="qr"><img src="/assets/review-qr.svg" width="340" height="340" alt="[[=send_qr_alt]]"></div>
+  </section>
+  <section class="step">
+    <h2><span class="n">2</span><span>[[send_gone]]</span></h2>
+    <label for="no">[[send_type]]</label>
+    <input id="no" type="tel" inputmode="numeric" autocomplete="off" placeholder="98300 00000" aria-describedby="wrong">
+    <p class="wrong" id="wrong" role="alert" data-wrong="[[=send_wrong]]"></p>
+    <a class="go" id="go" href="{{WA_ANY}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="{{ICON_WA}}"/></svg><span>[[send_btn]]</span></a>
+    <p class="hint">[[send_none]]</p>
+    <p class="goes">[[send_goes]]</p>
+    <div class="bubble">{{BUBBLE}}</div>
+  </section>
+</main>
+<script>
+/* Puts the typed number into the WhatsApp link. The number goes to WhatsApp only, this page does not keep it or send it anywhere else. */
+(function(){
+  var no = document.getElementById("no"), go = document.getElementById("go"), wrong = document.getElementById("wrong"), any = go.getAttribute("href");
+  var bars = document.querySelectorAll(".langbar a");
+  var ten = function(){ var d = no.value.replace(/\D/g, ""); if(d.length === 12 && d.slice(0, 2) === "91") d = d.slice(2); if(d.length === 11 && d.charAt(0) === "0") d = d.slice(1); return d; };
+  var ready = function(){
+    var d = ten(), ok = d.length === 10 && /^[6-9]/.test(d);
+    go.setAttribute("href", ok ? any.replace("wa.me/?", "wa.me/91" + d + "?") : any);
+    if(ok || !d) wrong.textContent = "";
+    for(var i = 0; i < bars.length; i++) bars[i].setAttribute("href", bars[i].getAttribute("href").split("#")[0] + (d ? "#" + d : ""));
+    return ok || !d;
+  };
+  if(/^#\d{1,12}$/.test(location.hash)){ no.value = location.hash.slice(1); history.replaceState(null, "", location.pathname); }
+  no.addEventListener("input", ready);
+  go.addEventListener("click", function(e){ if(!ready()){ e.preventDefault(); wrong.textContent = wrong.getAttribute("data-wrong"); no.focus(); } });
+  ready();
+})();
+</script>
+</body>
+</html>

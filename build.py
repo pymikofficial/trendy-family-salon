@@ -8,8 +8,9 @@ content/site.json          every word, price and contact, in the three languages
 src/page.html              the layout, shared by all three pages
 src/bengali-hindi.css      extra styles for the Bengali and Hindi pages
 src/card.html              the page that opens when someone scans the visiting card
+src/send.html              the page Munawar uses himself, to ask a customer for a review and send the website
 
-In src/page.html and src/card.html, [[name]] is a line from content/site.json, [[=name]] is the same line made safe
+In the layouts in src/, [[name]] is a line from content/site.json, [[=name]] is the same line made safe
 for use inside an attribute, and {{NAME}} is something worked out below.
 Only the Python standard library is needed.
 """
@@ -292,6 +293,35 @@ def contact_file():
     return "\r\n".join(folded) + "\r\n"
 
 
+# ---------- Munawar's own page ----------
+def thank_you(lang):
+    """The WhatsApp message to a customer. The website comes first, because WhatsApp shows the picture of the first link."""
+    L, w = LANGS[lang], words_for(lang)
+    site = ORIGIN + (L["path"] if L["path"] != "/" else "")
+    return f'{w["msg_thanks"]}\n\n{w["msg_thanks_web"]}\n{site}\n\n{w["msg_thanks_star"]}\n{ORIGIN}/review\n\nMunawar'
+
+
+def send_page(lang):
+    """/send, for Munawar's phone. The review code to show, and a button that opens WhatsApp with the message written."""
+    L, w, message = LANGS[lang], words_for(lang), thank_you(lang)
+    return lay_out("send.html", w, {
+        "LANG_TAG": L["tag"], "PATH": L["path"], "SHARE_CARD": f'{ORIGIN}/assets/img/{L["card"]}',
+        "LANGBAR": "\n".join(f'  <a href="{o["path"]}send" lang="{code}" hreflang="{code}"' + (' aria-current="true"' if o is L else "") + f'>{o["label"]}</a>'
+                             for code, o in LANGS.items()),
+        "WA_ANY": attr("https://wa.me/?text=" + quote(message, safe="")), "ICON_WA": icon("wa"),
+        "BUBBLE": re.sub(r"https://\S+", lambda m: f'<a href="{m[0]}" target="_blank" rel="noopener">{m[0]}</a>', text(message)).replace("\n", "<br>"),
+    })
+
+
+def send_manifest(lang):
+    """So that /send, added to the home screen, opens /send and not the salon page."""
+    L, app = LANGS[lang], json.loads(manifest(lang))
+    app.update({"name": "Trendy, send to a customer", "short_name": "Trendy Send", "description": words_for(lang)["send_desc"],
+                "id": L["path"] + "send", "start_url": L["path"] + "send"})
+    del app["shortcuts"]
+    return json.dumps(app, ensure_ascii=False, indent=2) + "\n"
+
+
 def manifest(lang):
     """Name, icon and start page when someone adds the site to their phone's home screen."""
     L, w = LANGS[lang], words_for(lang)
@@ -323,6 +353,8 @@ def outputs():
         files[os.path.join(folder, "index.html")] = page(lang)
         files[os.path.join(folder, "site.webmanifest")] = manifest(lang)
         files[os.path.join(folder, "card.html")] = card_page(lang)
+        files[os.path.join(folder, "send.html")] = send_page(lang)
+        files[os.path.join(folder, "send.webmanifest")] = send_manifest(lang)
     return files
 
 

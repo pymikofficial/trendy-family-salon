@@ -294,6 +294,29 @@ for lang, L in build.LANGS.items():
 where = ""
 notes.append(f"/card in {len(build.LANGS)} languages, contact file with {len(saved)} numbers and a picture")
 
+# Munawar's own page, /send: the review code to show and the WhatsApp message with both links
+need("/send" not in redirects, "/send is forwarded in netlify.toml, it should open site/send.html")
+for lang, L in build.LANGS.items():
+    where = f"{L['path']}send  "
+    page = open(os.path.join(SITE, L["path"].strip("/"), "send.html"), encoding="utf-8").read()
+    p = Page()
+    p.feed(page)
+    hrefs = [a.get("href", "") for t, a in p.tags if t == "a"]
+    wa = [h for h in hrefs if h.startswith("https://wa.me/")]
+    need(len(wa) == 1 and wa[0].startswith("https://wa.me/?text="), f"the green button should open WhatsApp without a number: {wa}")
+    message = unquote(wa[0].split("text=", 1)[1]) if wa else ""
+    links = re.findall(r"https://\S+", message)
+    need(links == [build.ORIGIN + (L["path"] if lang != "en" else ""), build.ORIGIN + "/review"], f"the message should carry the website and then the review link: {links}")
+    need(message == build.thank_you(lang), "the message is not the one in content/site.json")
+    need([(b["lang"], b["href"]) for b in p.bar] == [(c, o["path"] + "send") for c, o in build.LANGS.items()], "the language bar is wrong")
+    need('<meta name="robots" content="noindex">' in page, "this page is for Munawar, Google should not list it")
+    need('src="/assets/review-qr.svg"' in page and os.path.isfile(os.path.join(SITE, "assets", "review-qr.svg")), "the review code is missing")
+    need("{{" not in page and "[[" not in page and "\u2014" not in page, "an unfilled marker or an em dash in the page")
+    need(json.load(open(os.path.join(SITE, L["path"].strip("/"), "send.webmanifest"), encoding="utf-8"))["start_url"] == L["path"] + "send", "the home screen icon opens another page")
+where = ""
+need("/review" in redirects, "/review is missing in netlify.toml, every printed review code opens it")
+notes.append(f"/send in {len(build.LANGS)} languages")
+
 # 8. robots.txt, sitemap and the home screen files
 for name in ("robots.txt", "sitemap.xml"):
     body = open(os.path.join(SITE, name), encoding="utf-8").read()

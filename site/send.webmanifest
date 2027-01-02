@@ -1,0 +1,30 @@
+{
+  "name": "Trendy, send to a customer",
+  "short_name": "Trendy Send",
+  "description": "For Munawar. The review code to show, and one button that sends the website and the review link on WhatsApp.",
+  "lang": "en-IN",
+  "id": "/send",
+  "start_url": "/send",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0f0e0c",
+  "theme_color": "#0f0e0c",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

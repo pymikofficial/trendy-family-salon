@@ -18,11 +18,12 @@ The first thing on every page is a bar with the three languages. Netlify publish
 | `src/page.html` | The layout, styles and small script, shared by all three pages. |
 | `src/bengali-hindi.css` | Extra styles for the Bengali and Hindi pages. |
 | `src/card.html` | The layout of the page that the QR code on the visiting card opens. |
+| `src/send.html` | The layout of `/send`, the page Munawar uses himself to ask for a review and send the website. |
 | `build.py` | Puts the words into the layouts and writes the three pages, the card pages, the contact file, the sitemap and the home screen files into `site`. |
 | `site/index.html`, `site/bn/index.html`, `site/hi/index.html` | The finished pages. Made by `build.py`, never edit them by hand. |
 | `site/card.html`, `site/bn/card.html`, `site/hi/card.html`, `site/trendy-family-salon.vcf` | The page behind the QR code and the contact it saves. Also made by `build.py`. |
 | `brand` | The official logo of the salon, light and dark, as SVG and PNG. These are the files to hand to a printer or a sign maker. |
-| `print` | The visiting card, both sides as pictures and as a PDF. |
+| `print` | The visiting card, both sides as pictures and as a PDF, and the "Review us on Google" code for the phone and for the counter. |
 | `site/404.html` | Page shown for a wrong link. |
 | `site/assets/img` | Photos. The `.jpg` files are the masters, the `.avif` files are lighter copies made from them. |
 | `site/assets/video` | The salon tour and the walk to the door. |
@@ -32,6 +33,7 @@ The first thing on every page is a bar with the three languages. Netlify publish
 | `tools/build_images.py`, `tools/build_fonts.py`, `tools/build_share_cards.py` | Rebuild the light photo copies, the fonts and the link preview pictures. |
 | `tools/make_logo.py`, `tools/logo` | Draw the official logo and write it in every size, the icons of the site too. |
 | `tools/make_card.py` | Draws the visiting card. |
+| `tools/make_review_qr.py` | Draws the review code, for the phone, for the counter and for `/send`. |
 
 ## Every change, three steps
 
@@ -72,6 +74,7 @@ These work on the live address and are handy for messages, posters and QR codes.
 | --- | --- |
 | `/book` or `/whatsapp` | WhatsApp chat with the salon |
 | `/card` | The page behind the QR code on the visiting card, `/bn/card` and `/hi/card` are the same in Bengali and Hindi. A real page, not a forward. Never remove it |
+| `/send` | Munawar's own page, in the three languages. The review code to show a customer, and a button that opens WhatsApp with the website and the review link already written. Google does not list it |
 | `/bangla` or `/bengali`, `/hindi`, `/english` | The site in that language |
 | `/directions` or `/map` | Google Maps directions to the door |
 | `/review` | The star box of the salon on Google, for reviews |
@@ -85,6 +88,14 @@ On 2 January 2027 Munawar sent the logo he uses on his T-shirts and his door, th
 - `brand` holds the files for a printer, a sign maker or a social page.
 - `site/assets/logo` holds the ones the pages show, in the header, the footer, the scan page and the 404 page.
 - After a change in `tools/logo`, run `tools/make_logo.py`, `tools/build_share_cards.py`, `tools/make_card.py` and `python3 build.py`, in this order.
+
+## Asking for reviews
+
+One code, one job. `tools/make_review_qr.py` draws `print/trendy-review-phone.png` for Munawar's gallery, `print/trendy-review-counter.pdf` (A5) for the counter or the mirror, and the code on `/send`. All of them open `/review`, and `netlify.toml` sends that to the star box of the salon on Google, so a printed code can be pointed elsewhere without printing again. Never remove that forward.
+
+On `/send` he types the customer's number, or leaves it empty and picks a chat, and WhatsApp opens with the message written. The number goes to WhatsApp only, the page keeps nothing. The message is made of `msg_thanks`, `msg_thanks_web` and `msg_thanks_star` in `content/site.json`.
+
+Google's rules: ask every customer and not only the happy ones, never give a discount or a gift for a review, and the owner and the workers do not review their own salon.
 
 ## The visiting card
 
