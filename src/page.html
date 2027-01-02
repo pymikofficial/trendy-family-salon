@@ -92,9 +92,10 @@ h2{font-size:clamp(2rem,5vw,3.1rem)}
 header{position:sticky;top:0;z-index:40;background:rgba(15,14,12,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;height:66px}
 .brand{display:flex;align-items:center;gap:10px}
-.brand svg{width:34px;height:34px;color:var(--gold)}
-.brand b{font-family:var(--name);font-weight:700;font-size:1.12rem;letter-spacing:.01em;line-height:1;display:block}
-.brand small{display:block;font-size:.62rem;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-top:4px}
+/* the official logo of the salon, its drawing and its name. The files come from tools/make_logo.py */
+.brand .mark{width:46px;height:47px;flex:none}
+.brand .name{width:min(192px,45vw);height:auto}
+.brand small{display:block;font-size:.62rem;line-height:1.3;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-top:5px}
 .nav{display:none;gap:30px;font-size:.92rem;color:var(--ivory-dim)}
 .nav a{padding:8px 0}
 .nav a:hover{color:var(--gold-soft)}
@@ -114,7 +115,7 @@ header{position:sticky;top:0;z-index:40;background:rgba(15,14,12,.88);backdrop-f
 .nb{white-space:nowrap}
 @media(min-width:480px){.btn .wide{position:static;width:auto;height:auto;overflow:visible;clip-path:none}}
 @media(max-width:479px){.cta-row .btn{flex:1 1 auto;padding:0 14px}.bar .btn{padding:0 15px;gap:7px}}
-@media(max-width:379px){.brand{gap:8px}.brand svg{width:30px;height:30px}.brand b{font-size:1rem}.bar .btn{padding:0 12px}}
+@media(max-width:379px){.brand{gap:8px}.brand .mark{width:38px;height:39px}.brand .name{width:43vw}.bar .btn{padding:0 12px}}
 
 /* hero */
 .hero{position:relative;padding:40px 0 64px;overflow:hidden}
@@ -247,7 +248,8 @@ footer{padding:48px 0 128px;border-top:1px solid var(--line);color:var(--muted);
 @media(min-width:760px){footer{padding-bottom:48px}}
 .foot{display:grid;gap:28px}
 @media(min-width:760px){.foot{grid-template-columns:1.3fr 1fr;align-items:end}}
-.foot b{font-family:var(--name);font-weight:700;font-size:1.15rem;color:var(--ivory);display:block;margin-bottom:6px}
+.foot img{width:176px;height:auto;margin:0 0 18px -6px}
+.foot b{display:none}
 .foot address{font-style:normal;line-height:1.7}
 .foot a:not(.btn){text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;display:inline-block;padding:2px 0}
 .foot a:not(.btn):hover{color:var(--gold-soft)}
@@ -276,7 +278,8 @@ footer{padding:48px 0 128px;border-top:1px solid var(--line);color:var(--muted);
   body{display:flex;flex-direction:column;background:#fff!important;color:#000!important;font-size:11pt}
   .langbar,header,.dock,.strip,.hero,#about,.inside,.guests,.visit,.tabs,.menu-note,.foot-side,.skip,.head .lead,.services .eyebrow{display:none!important}
   footer{order:-1;padding:0 0 10px;border:0;border-bottom:1px solid #999;color:#000}
-  .foot b{color:#000;font-size:20pt}
+  .foot img{display:none}
+  .foot b{display:block;color:#000;font-family:var(--name);font-weight:700;font-size:20pt;margin-bottom:6px}
   .foot a:not(.btn){text-decoration:none;color:#000}
   .services{background:#fff!important;padding:14px 0 0}
   .head{margin-bottom:6px}
@@ -310,15 +313,14 @@ footer{padding:48px 0 128px;border-top:1px solid var(--line);color:var(--muted);
     <symbol id="i-home" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/></symbol>
     <symbol id="i-family" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8" cy="7" r="3"/><circle cx="17" cy="9" r="2.3"/><path d="M2.5 20c0-3.3 2.5-6 5.5-6s5.5 2.7 5.5 6M14 20c0-2.6 1.3-4.6 3-4.6s3.5 2 3.5 4.6"/></g></symbol>
     <symbol id="i-star" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></symbol>
-    <symbol id="i-mark" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22.5" fill="none" stroke="currentColor" stroke-width="1.4"/><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="17.5" cy="33.5" r="4.2"/><circle cx="30.5" cy="33.5" r="4.2"/><path d="M20.2 30.3 31 11M27.8 30.3 17 11"/></g><circle cx="24" cy="22.6" r="1.3" fill="currentColor"/></symbol>
   </defs>
 </svg>
 
 <header>
   <div class="wrap bar">
     <a class="brand" href="#top">
-      <svg aria-hidden="true"><use href="#i-mark"/></svg>
-      <span><b>Trendy Family Salon</b><small>[[city]]</small></span>
+      <img class="mark" src="/assets/logo/mark-dark.svg" width="46" height="47" alt="">
+      <span><img class="name" src="/assets/logo/name-dark.svg" width="192" height="12" alt="Trendy Family Salon"><small>[[city]]</small></span>
     </a>
     <nav class="nav" aria-label="[[=nav_label]]">
       <a href="#about">Munawar</a>
@@ -458,6 +460,7 @@ footer{padding:48px 0 128px;border-top:1px solid var(--line);color:var(--muted);
 <footer>
   <div class="wrap foot">
     <div>
+      <img src="/assets/logo/logo-dark.svg" width="176" height="176" alt="Trendy Family Salon. Hair, beauty, family care" loading="lazy">
       <b>Trendy Family Salon</b>
       <address>[[address]]<br>[[hours_line]]<br><a href="tel:{{TEL1}}">{{TEL1_SHOW}}</a>, <a href="tel:{{TEL2}}">{{TEL2_SHOW}}</a></address>
     </div>

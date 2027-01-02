@@ -17,11 +17,12 @@ The first thing on every page is a bar with the three languages. Netlify publish
 | `content/site.json` | **Every word, price, phone number and the address**, each line in English, Bengali and Hindi. This is the file to edit. |
 | `src/page.html` | The layout, styles and small script, shared by all three pages. |
 | `src/bengali-hindi.css` | Extra styles for the Bengali and Hindi pages. |
-| `src/card.html`, `src/card-front.svg` | The layout of the page that the QR code on the metal card opens, and the name and scissors at its top. |
+| `src/card.html` | The layout of the page that the QR code on the visiting card opens. |
 | `build.py` | Puts the words into the layouts and writes the three pages, the card pages, the contact file, the sitemap and the home screen files into `site`. |
 | `site/index.html`, `site/bn/index.html`, `site/hi/index.html` | The finished pages. Made by `build.py`, never edit them by hand. |
 | `site/card.html`, `site/bn/card.html`, `site/hi/card.html`, `site/trendy-family-salon.vcf` | The page behind the QR code and the contact it saves. Also made by `build.py`. |
-| `print` | The metal visiting card for the card maker, and both sides as pictures. |
+| `brand` | The official logo of the salon, light and dark, as SVG and PNG. These are the files to hand to a printer or a sign maker. |
+| `print` | The visiting card, both sides as pictures and as a PDF. |
 | `site/404.html` | Page shown for a wrong link. |
 | `site/assets/img` | Photos. The `.jpg` files are the masters, the `.avif` files are lighter copies made from them. |
 | `site/assets/video` | The salon tour and the walk to the door. |
@@ -29,7 +30,8 @@ The first thing on every page is a bar with the three languages. Netlify publish
 | `netlify.toml` | Publish folder, security headers, caching and the short links. |
 | `tools/check.py` | Checks all three pages before a push. |
 | `tools/build_images.py`, `tools/build_fonts.py`, `tools/build_share_cards.py` | Rebuild the light photo copies, the fonts and the link preview pictures. |
-| `tools/make_card.py` | Draws the metal visiting card. |
+| `tools/make_logo.py`, `tools/logo` | Draw the official logo and write it in every size, the icons of the site too. |
+| `tools/make_card.py` | Draws the visiting card. |
 
 ## Every change, three steps
 
@@ -69,26 +71,31 @@ These work on the live address and are handy for messages, posters and QR codes.
 | Link | Goes to |
 | --- | --- |
 | `/book` or `/whatsapp` | WhatsApp chat with the salon |
-| `/card` | The page behind the QR code on the metal card, `/bn/card` and `/hi/card` are the same in Bengali and Hindi. A real page, not a forward. Never remove it |
+| `/card` | The page behind the QR code on the visiting card, `/bn/card` and `/hi/card` are the same in Bengali and Hindi. A real page, not a forward. Never remove it |
 | `/bangla` or `/bengali`, `/hindi`, `/english` | The site in that language |
 | `/directions` or `/map` | Google Maps directions to the door |
 | `/prices` or `/menu` | The price list |
 | `/gents`, `/ladies` | That price list, already opened |
 
-## The visiting cards, steel and paper
+## The logo
 
-Munawar keeps one steel card in his wallet and shows it when someone asks for his details. `tools/make_card.py` draws it, 86 x 54 mm, the size of an ATM card.
+On 2 January 2027 Munawar sent the logo he uses on his T-shirts and his door, the golden scissors with the family in a circle. It is the only logo of the salon from that day. Two versions, light for white grounds and dark for black ones. The drawing the site had before is gone.
 
-- Front: the salon's name, "Hair, beauty and family care" (the line on the salon's own T-shirts), his name and the WhatsApp number. The scissors are not printed. They are the bare steel of the card, showing through the black.
-- Back: the QR code, what it opens, where the salon is, and "Designed by cosmik.work" in small letters.
-- `print/trendy-metal-card.pdf` is for the card maker, with 3 mm of extra colour on every side for cutting. Its third page shows where no ink goes.
-- `print/trendy-paper-card.pdf` is the same card for a print shop, on thick paper (300 GSM or more), for Munawar to give to everyone. The scissors are printed in silver grey there.
+- `brand` holds the files for a printer, a sign maker or a social page.
+- `site/assets/logo` holds the ones the pages show, in the header, the footer, the scan page and the 404 page.
+- After a change in `tools/logo`, run `tools/make_logo.py`, `tools/build_share_cards.py`, `tools/make_card.py` and `python3 build.py`, in this order.
+
+## The visiting card
+
+One design for two uses. A PVC card, the plastic of an ATM card, for Munawar's own pocket, and the same card on thick paper (300 GSM or more) for everyone he meets. `tools/make_card.py` draws it, 86 x 54 mm.
+
+- Front: the dark logo, his name and the WhatsApp number. Back: white, with the QR code, the address and what the scan gives.
+- `print/trendy-card-front.png` and `-back.png` are for a shop that prints one card at a time from pictures.
+- `print/trendy-card.pdf` is for a printer who cuts, with 3 mm of extra colour on every side.
 
 The QR code opens `/card`, a page with four big buttons: save the contact, WhatsApp, call, directions. Then the price list and the salon. The WhatsApp message from this page says that the card was scanned, so Munawar can tell where the customer came from. The last line on the page is for anyone who wants a card like it, and opens a WhatsApp chat with Soumik.
 
-A plastic card, the kind an ATM card is made of, comes from `tools/make_pvc_card.py`. Same layout, with the scissors printed in silver and a QR code that still opens when it is scratched. The files are `print/trendy-pvc-card-front.png` and `-back.png` for a shop that prints from pictures, and `print/trendy-pvc-card.pdf` for a printer who cuts.
-
-Steel cannot be changed, so two rules hold for good. Never remove the card pages from `build.py`, and never rename the Netlify project `trendy-family-salon`. The netlify.app address keeps working after a .com is added. To send scans somewhere else, change the page at `/card`, not the card.
+A printed card cannot be changed, so two rules hold for good. Never remove the card pages from `build.py`, and never rename the Netlify project `trendy-family-salon`. The netlify.app address keeps working after a .com is added. To send scans somewhere else, change the page at `/card`, not the card.
 
 After changing a number, the address or the card picture, run `python3 build.py`, so the contact file follows. The card itself is redrawn with `python3 tools/make_card.py`. The maker, the price and the rules for every client's card are in the Claude doc "Metal card, shared notes".
 

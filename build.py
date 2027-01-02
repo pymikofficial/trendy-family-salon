@@ -8,7 +8,6 @@ content/site.json          every word, price and contact, in the three languages
 src/page.html              the layout, shared by all three pages
 src/bengali-hindi.css      extra styles for the Bengali and Hindi pages
 src/card.html              the page that opens when someone scans the metal card
-src/card-front.svg         the name and scissors at its top, drawn by tools/make_card.py
 
 In src/page.html and src/card.html, [[name]] is a line from content/site.json, [[=name]] is the same line made safe
 for use inside an attribute, and {{NAME}} is something worked out below.
@@ -21,9 +20,9 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.join(ROOT, "site")
 
 LANGS = {
-    "en": {"label": "English", "path": "/",    "tag": "en-IN", "og": "en_IN", "card": "share-card.jpg",    "tiro": None},
-    "bn": {"label": "বাংলা",   "path": "/bn/", "tag": "bn-IN", "og": "bn_IN", "card": "share-card-bn.jpg", "tiro": "tiro-bangla"},
-    "hi": {"label": "हिन्दी",    "path": "/hi/", "tag": "hi-IN", "og": "hi_IN", "card": "share-card-hi.jpg", "tiro": "tiro-hindi"},
+    "en": {"label": "English", "path": "/",    "tag": "en-IN", "og": "en_IN", "card": "share-logo.jpg",    "tiro": None},
+    "bn": {"label": "বাংলা",   "path": "/bn/", "tag": "bn-IN", "og": "bn_IN", "card": "share-logo-bn.jpg", "tiro": "tiro-bangla"},
+    "hi": {"label": "हिन्दी",    "path": "/hi/", "tag": "hi-IN", "og": "hi_IN", "card": "share-logo-hi.jpg", "tiro": "tiro-hindi"},
 }
 
 
@@ -125,7 +124,7 @@ def structured_data(lang, w, url):
         "description": w["about_business"],
         "url": ORIGIN + "/",
         "image": [ORIGIN + "/assets/img/storefront-night.jpg", ORIGIN + "/assets/img/storefront.jpg"],
-        "logo": ORIGIN + "/icon-512.png",
+        "logo": ORIGIN + "/assets/logo/logo-light.png",
         "telephone": show(FACTS["call_1"]),
         "contactPoint": [
             {"@type": "ContactPoint", "contactType": "reservations", "telephone": show(FACTS["whatsapp"]),
@@ -230,7 +229,7 @@ def card_page(lang):
         "SHARE_CARD": f'{ORIGIN}/assets/img/{L["card"]}',
         "LANGBAR": "\n".join(f'  <a href="{o["path"]}card" lang="{code}" hreflang="{code}"' + (' aria-current="true"' if o is L else "") + f'>{o["label"]}</a>'
                              for code, o in LANGS.items()),
-        "FRONT": read("src", "card-front.svg").strip(), "VCF": CONTACT,
+        "VCF": CONTACT,
         "WA_CARD": attr(whatsapp(w["msg_scan"])), "WA_SHOW": show(FACTS["whatsapp"]),
         "TEL1": FACTS["call_1"], "TEL1_SHOW": show(FACTS["call_1"]),
         "DIR": attr(f"https://www.google.com/maps/dir/?api=1&destination={FACTS['lat']}%2C{FACTS['lng']}"),
