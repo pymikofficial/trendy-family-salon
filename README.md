@@ -86,6 +86,8 @@ Munawar keeps one steel card in his wallet and shows it when someone asks for hi
 
 The QR code opens `/card`, a page with four big buttons: save the contact, WhatsApp, call, directions. Then the price list and the salon. The WhatsApp message from this page says that the card was scanned, so Munawar can tell where the customer came from. The last line on the page is for anyone who wants a card like it, and opens a WhatsApp chat with Soumik.
 
+A plastic card, the kind an ATM card is made of, comes from `tools/make_pvc_card.py`. Same layout, with the scissors printed in silver and a QR code that still opens when it is scratched. The files are `print/trendy-pvc-card-front.png` and `-back.png` for a shop that prints from pictures, and `print/trendy-pvc-card.pdf` for a printer who cuts.
+
 Steel cannot be changed, so two rules hold for good. Never remove the card pages from `build.py`, and never rename the Netlify project `trendy-family-salon`. The netlify.app address keeps working after a .com is added. To send scans somewhere else, change the page at `/card`, not the card.
 
 After changing a number, the address or the card picture, run `python3 build.py`, so the contact file follows. The card itself is redrawn with `python3 tools/make_card.py`. The maker, the price and the rules for every client's card are in the Claude doc "Metal card, shared notes".
