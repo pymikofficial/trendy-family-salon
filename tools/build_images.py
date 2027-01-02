@@ -17,6 +17,12 @@ JOBS = {
     "guest-3.jpg": [480, 900],
     "guest-4.jpg": [560, 1000],
     "guest-5.jpg": [400, 718],
+    "munawar.jpg": [480, 900],
+    "team.jpg": [560, 1100],
+    "inside-chair.jpg": [360, 720],
+    "inside-wall.jpg": [360, 720],
+    "inside-mirror.jpg": [360, 720],
+    "at-work.jpg": [560, 1100],
 }
 QUALITY = 58
 

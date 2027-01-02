@@ -7,7 +7,7 @@
 content/site.json          every word, price and contact, in the three languages
 src/page.html              the layout, shared by all three pages
 src/bengali-hindi.css      extra styles for the Bengali and Hindi pages
-src/card.html              the page that opens when someone scans the metal card
+src/card.html              the page that opens when someone scans the visiting card
 
 In src/page.html and src/card.html, [[name]] is a line from content/site.json, [[=name]] is the same line made safe
 for use inside an attribute, and {{NAME}} is something worked out below.
@@ -40,6 +40,11 @@ attr = lambda s: html.escape(s, quote=True)
 text = lambda s: html.escape(s, quote=False)
 show = lambda n: "+91 " + n[-10:-5] + " " + n[-5:]          # +91 93306 71177
 money = lambda n: f"₹{n:,}"
+
+# The salon on Google Maps. The place ID makes phones show the salon's name and not only a point on the map.
+GOOGLE_PAGE = "https://www.google.com/maps?cid=" + FACTS["google_cid"]
+DIRECTIONS = (f"https://www.google.com/maps/dir/?api=1&destination={FACTS['lat']}%2C{FACTS['lng']}"
+              f"&destination_place_id={FACTS['google_place']}")
 
 
 def fill(line, **values):
@@ -96,6 +101,30 @@ def gallery(w):
     return "\n".join(out)
 
 
+LOOK = [  # the photos under the film in Step inside, None is the long tour
+    ("at-work", [560, 1100], "(min-width:900px) 580px, 92vw", 1400, 1050),
+    ("inside-chair", [360, 720], "(min-width:900px) 281px, 46vw", 900, 1350),
+    ("inside-wall", [360, 720], "(min-width:900px) 281px, 46vw", 900, 1350),
+    None,
+    ("inside-mirror", [360, 720], "(min-width:900px) 281px, 46vw", 900, 1350),
+    ("team", [560, 1100], "(min-width:900px) 580px, 92vw", 1400, 1050),
+]
+
+
+def look(w):
+    out = []
+    for item in LOOK:
+        if item is None:
+            out.append(f'        <li class="vid"><video src="/assets/video/salon-tour.mp4" poster="/assets/img/tour-cover.webp" controls muted playsinline '
+                       f'preload="none" width="478" height="850" aria-label="{attr(w["tour_aria"])}"></video><span aria-hidden="true">{text(w["tour_cap"])}</span></li>')
+            continue
+        stem, widths, sizes, width, height = item
+        alt = w["alt_" + stem]
+        out.append(f'        <li{" class=" + chr(34) + "wide" + chr(34) if width > height else ""}><a class="shot" href="/assets/img/{stem}.jpg" '
+                   f'aria-label="{attr(fill(w["view_photo"], alt=alt))}">{photo(stem, widths, sizes, alt, width, height)}</a></li>')
+    return "\n".join(out)
+
+
 def price_panel(lang, w, panel):
     """One price list. Every row is a WhatsApp link with that service already typed out."""
     who_en = DATA["words"][panel]["en"]
@@ -123,7 +152,7 @@ def structured_data(lang, w, url):
         "@type": "HairSalon", "@id": SALON_ID, "name": "Trendy Family Salon",
         "description": w["about_business"],
         "url": ORIGIN + "/",
-        "image": [ORIGIN + "/assets/img/storefront-night.jpg", ORIGIN + "/assets/img/storefront.jpg"],
+        "image": [f"{ORIGIN}/assets/img/{name}.jpg" for name in ("storefront-night", "at-work", "team", "inside-chair")],
         "logo": ORIGIN + "/assets/logo/logo-light.png",
         "telephone": show(FACTS["call_1"]),
         "contactPoint": [
@@ -133,13 +162,13 @@ def structured_data(lang, w, url):
         "address": {"@type": "PostalAddress", "streetAddress": FACTS["street_address"], "addressLocality": "Kolkata",
                     "addressRegion": "West Bengal", "postalCode": FACTS["pin"], "addressCountry": "IN"},
         "geo": {"@type": "GeoCoordinates", "latitude": float(FACTS["lat"]), "longitude": float(FACTS["lng"])},
-        "hasMap": f"https://www.google.com/maps/search/?api=1&query={FACTS['lat']}%2C{FACTS['lng']}",
+        "hasMap": GOOGLE_PAGE, "sameAs": [GOOGLE_PAGE],
         "openingHoursSpecification": [{"@type": "OpeningHoursSpecification",
             "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
             "opens": FACTS["open"], "closes": FACTS["close"]}],
         "priceRange": f"{money(min(every_price))} to {money(max(every_price))}",
         "currenciesAccepted": "INR", "areaServed": "Kolkata",
-        "founder": {"@type": "Person", "name": "Munawar"},
+        "founder": {"@type": "Person", "name": "Munawar", "jobTitle": DATA["words"]["owner_role"]["en"], "image": ORIGIN + "/assets/img/munawar.jpg"},
         "hasOfferCatalog": {"@type": "OfferCatalog", "name": w["price_eyebrow"], "itemListElement": offers},
     }
     graph = [
@@ -185,14 +214,15 @@ def page(lang):
         "WA": attr(whatsapp(w["msg_hello"])), "WA_SHOW": show(FACTS["whatsapp"]),
         "TEL1": FACTS["call_1"], "TEL1_SHOW": show(FACTS["call_1"]),
         "TEL2": FACTS["call_2"], "TEL2_SHOW": show(FACTS["call_2"]),
-        "DIR": attr("https://www.google.com/maps/dir/?api=1&destination=" + point),
+        "DIR": attr(DIRECTIONS), "REVIEW": attr(FACTS["google_review"]),
         "MAP_EMBED": attr(f"https://www.google.com/maps?q={FACTS['lat']},{FACTS['lng']}&z=17&hl={lang}&output=embed"),
         "SHARE": attr("https://wa.me/?text=" + quote(w["share_text"] + " " + url, safe="")),
         "OPEN": FACTS["open"], "CLOSE": FACTS["close"], "YEAR": FACTS["year"],
         "CREDIT": fill(text(w["credit"]), link=link),
         "STRIP": f"      {strip}\n      {strip}",
         "MENU_GENTS": price_panel(lang, w, "gents"), "MENU_LADIES": price_panel(lang, w, "ladies"),
-        "GALLERY": gallery(w),
+        "GALLERY": gallery(w), "LOOK": look(w),
+        "PIC_MUNAWAR": photo("munawar", [480, 900], "(min-width:900px) 400px, 92vw", w["alt_munawar"], 1200, 1500),
         "PIC_HERO_A": photo("storefront-night", [480, 800], "(min-width:900px) 304px, 62vw", w["alt_night"], 1000, 1333, lazy=False, extra=' fetchpriority="high"'),
         "PIC_HERO_B": photo("guest-5", [400, 718], "(min-width:900px) 212px, 43vw", w["alt_guest-5"], 718, 949, lazy=False),
         "PIC_DOOR": photo("storefront", [400, 800], "(min-width:900px) 405px, 48vw", w["alt_door"], 900, 1200),
@@ -210,8 +240,8 @@ def lay_out(layout, w, computed):
     return re.sub(r"\{\{(\w+)\}\}|\[\[(=?)([\w-]+)\]\]", slot, read("src", layout))
 
 
-# ---------- the metal visiting card ----------
-# Its QR code opens /card. Steel cannot be changed, so /card has to work for as long as the cards are around.
+# ---------- the visiting card ----------
+# Its QR code opens /card. A printed card cannot be changed, so /card has to work for as long as the cards are around.
 CONTACT = "trendy-family-salon.vcf"
 MAKER = "918420270119"                                   # Soumik, CosmikWork
 
@@ -222,7 +252,7 @@ def icon(name):
 
 
 def card_page(lang):
-    """What a person sees after scanning the metal card: save the contact, WhatsApp, call, directions."""
+    """What a person sees after scanning the card: save the contact, WhatsApp, call, directions, a Google review."""
     L, w = LANGS[lang], words_for(lang)
     return lay_out("card.html", w, {
         "LANG_TAG": L["tag"], "PATH": L["path"], "URL": ORIGIN + L["path"], "CARD_URL": ORIGIN + L["path"] + "card",
@@ -232,11 +262,11 @@ def card_page(lang):
         "VCF": CONTACT,
         "WA_CARD": attr(whatsapp(w["msg_scan"])), "WA_SHOW": show(FACTS["whatsapp"]),
         "TEL1": FACTS["call_1"], "TEL1_SHOW": show(FACTS["call_1"]),
-        "DIR": attr(f"https://www.google.com/maps/dir/?api=1&destination={FACTS['lat']}%2C{FACTS['lng']}"),
-        "ICON_WA": icon("wa"), "ICON_CALL": icon("call"),
+        "DIR": attr(DIRECTIONS), "REVIEW": attr(FACTS["google_review"]),
+        "ICON_WA": icon("wa"), "ICON_CALL": icon("call"), "ICON_STAR": icon("star"),
         "OPEN": FACTS["open"], "CLOSE": FACTS["close"],
         "PIC_NIGHT": photo("storefront-night", [480], "220px", "", 1000, 1333, lazy=False),
-        # whoever scans a steel card is the best person to want one, so this line is here and nowhere else
+        # whoever scans a card is the best person to want one, so this line is here and nowhere else
         "WA_MAKER": attr(f"https://wa.me/{MAKER}?text=" + quote(w["msg_want"], safe="")),
     })
 
@@ -279,7 +309,8 @@ def manifest(lang):
 def sitemap():
     links = "".join(f'\n    <xhtml:link rel="alternate" hreflang="{code}" href="{ORIGIN}{o["path"]}"/>' for code, o in LANGS.items())
     links += f'\n    <xhtml:link rel="alternate" hreflang="x-default" href="{ORIGIN}/"/>'
-    photos = "".join(f"\n    <image:image><image:loc>{ORIGIN}/assets/img/{name}</image:loc></image:image>" for name in ("storefront-night.jpg", "storefront.jpg"))
+    photos = "".join(f"\n    <image:image><image:loc>{ORIGIN}/assets/img/{name}</image:loc></image:image>" for name in ("storefront-night.jpg", "storefront.jpg", "munawar.jpg", "team.jpg",
+                      "at-work.jpg", "inside-chair.jpg", "inside-wall.jpg", "inside-mirror.jpg"))
     urls = "".join(f'\n  <url>\n    <loc>{ORIGIN}{o["path"]}</loc>\n    <lastmod>{FACTS["updated"]}</lastmod>{links}{photos}\n  </url>' for o in LANGS.values())
     return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
             'xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">' + urls + "\n</urlset>\n")

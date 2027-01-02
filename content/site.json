@@ -13,7 +13,10 @@
     "street_address": "261/3 Prince Anwar Shah Road, Manna Khabar More",
     "pin": "700033",
     "year": "2027",
-    "updated": "2027-01-01"
+    "updated": "2027-01-02",
+    "google_place": "ChIJ7T7pph9xAjoRBr0repiC49I",
+    "google_cid": "15196133159074512134",
+    "google_review": "https://g.page/r/CQa9K3qYguPSEAE/review"
   },
 
   "words": {
@@ -78,6 +81,7 @@
     "hero_tag":     { "en": "Familiar faces in Munawar's chair", "bn": "Munawar-এর চেয়ারে চেনা মুখ", "hi": "Munawar की चेयर पर मशहूर चेहरे" },
 
     "about_eyebrow":{ "en": "Meet your stylist", "bn": "আপনার স্টাইলিস্ট", "hi": "आपके स्टाइलिस्ट" },
+    "owner_role":   { "en": "Owner and stylist", "bn": "স্যালনের মালিক আর স্টাইলিস্ট", "hi": "सैलून के मालिक और स्टाइलिस्ट" },
     "about_quote":  { "en": "Munawar spent years grooming Kolkata families <em>at their own homes.</em> Trendy Family Salon is where that same care now has a chair of its own.",
                       "bn": "বহু বছর ধরে Munawar কলকাতার নানা পরিবারের চুল কেটেছেন, যত্ন নিয়েছেন, <em>তাঁদের বাড়িতে গিয়ে।</em> সেই একই যত্ন এখন পাবেন Trendy Family Salon-এ।",
                       "hi": "Munawar ने कई सालों तक कोलकाता के परिवारों को संवारा है, <em>उनके अपने घर जाकर।</em> वही देखभाल अब मिलेगी Trendy Family Salon में।" },
@@ -116,6 +120,14 @@
                       "bn": "Trendy Family Salon-এর ভেতরের ভিডিও, দেড় মিনিট, শব্দ নেই",
                       "hi": "Trendy Family Salon के अंदर का वीडियो, डेढ़ मिनट, बिना आवाज़" },
 
+    "welcome_aria": { "en": "Munawar welcomes you to Trendy Family Salon and opens the door, 26 seconds, with sound",
+                      "bn": "Munawar আপনাকে Trendy Family Salon-এ স্বাগত জানিয়ে দরজা খুলে দিচ্ছেন, ২৬ সেকেন্ড, শব্দ আছে",
+                      "hi": "Munawar Trendy Family Salon में आपका स्वागत करते हैं और दरवाज़ा खोलते हैं, 26 सेकंड, आवाज़ के साथ" },
+    "welcome_cap":  { "en": "Munawar opens the door for you. A 26 second film, with sound.",
+                      "bn": "Munawar নিজে দরজা খুলে দিচ্ছেন। ২৬ সেকেন্ড, শব্দ আছে।",
+                      "hi": "Munawar खुद आपके लिए दरवाज़ा खोलते हैं। 26 सेकंड, आवाज़ के साथ।" },
+    "tour_cap":     { "en": "Full tour", "bn": "পুরো স্যালন", "hi": "पूरा सैलून" },
+
     "guests_eyebrow":{ "en": "Guests", "bn": "অতিথি", "hi": "मेहमान" },
     "guests_h2":    { "en": "Familiar faces", "bn": "চেনা মুখ", "hi": "जाने-पहचाने चेहरे" },
     "guests_lead":  { "en": "A few of the well known guests Munawar has groomed over the years.",
@@ -150,6 +162,9 @@
                       "bn": "মোড় থেকে স্যালন, হেঁটে মাত্র ৩০ সেকেন্ড।",
                       "hi": "मोड़ से सैलून, पैदल सिर्फ़ 30 सेकंड।" },
 
+    "review_btn":   { "en": "Review us on Google", "bn": "Google-এ রিভিউ দিন", "hi": "Google पर रिव्यू दें" },
+    "review_sub":   { "en": "It takes one minute", "bn": "মাত্র এক মিনিট লাগে", "hi": "बस एक मिनट लगता है" },
+
     "share":        { "en": "Share the salon with family", "bn": "পরিবারের সঙ্গে শেয়ার করুন", "hi": "परिवार के साथ शेयर करें" },
     "share_text":   { "en": "Trendy Family Salon, Prince Anwar Shah Road, Kolkata. Price list and WhatsApp booking.",
                       "bn": "Trendy Family Salon, প্রিন্স আনোয়ার শাহ রোড, কলকাতা। রেট লিস্ট আর WhatsApp-এ বুকিং।",
@@ -159,7 +174,7 @@
     "dock_label":   { "en": "Quick actions", "bn": "চটজলদি যোগাযোগ", "hi": "तुरंत संपर्क" },
     "map":          { "en": "Map", "bn": "ম্যাপ", "hi": "मैप" },
     "map_aria":     { "en": "Map and directions", "bn": "ম্যাপ আর রাস্তা", "hi": "मैप और रास्ता" },
-    "photo_label":  { "en": "Guest photo", "bn": "অতিথির ছবি", "hi": "मेहमान की फोटो" },
+    "photo_label":  { "en": "Photo", "bn": "ছবি", "hi": "फोटो" },
     "photo_close":  { "en": "Close photo", "bn": "ছবি বন্ধ করুন", "hi": "फोटो बंद करें" },
 
     "now_open":     { "en": "Open now, until {close}", "bn": "এখন খোলা, {close} পর্যন্ত", "hi": "अभी खुला है, {close} तक" },
@@ -180,6 +195,24 @@
     "alt_door":     { "en": "The black and gold glass door of Trendy Family Salon, with a hairstyle poster beside it",
                       "bn": "Trendy Family Salon-এর কালো আর সোনালি কাচের দরজা, পাশে হেয়ারস্টাইলের পোস্টার",
                       "hi": "Trendy Family Salon का काला और सुनहरा कांच का दरवाज़ा, बगल में हेयरस्टाइल का पोस्टर" },
+    "alt_munawar":  { "en": "Munawar in his salon, beside the gold mosaic glass and a styling chair",
+                      "bn": "নিজের স্যালনে Munawar, পাশে সোনালি মোজাইক কাচ আর স্টাইলিং চেয়ার",
+                      "hi": "अपने सैलून में Munawar, पास में सुनहरा मोज़ेक शीशा और स्टाइलिंग चेयर" },
+    "alt_team":     { "en": "Munawar and his colleague under the lit signboard of Trendy Family Salon",
+                      "bn": "Trendy Family Salon-এর আলো জ্বলা সাইনবোর্ডের নীচে Munawar আর তাঁর সহকর্মী",
+                      "hi": "Trendy Family Salon के रोशन साइनबोर्ड के नीचे Munawar और उनके साथी" },
+    "alt_inside-chair":   { "en": "A black styling chair, the gold mosaic glass and a hanging lamp, seen in the mirror",
+                      "bn": "আয়নায় কালো স্টাইলিং চেয়ার, সোনালি মোজাইক কাচ আর ঝোলানো বাতি",
+                      "hi": "शीशे में काली स्टाइलिंग चेयर, सुनहरा मोज़ेक शीशा और लटकता लैंप" },
+    "alt_inside-wall":    { "en": "The salon wall with the logo, the words different style and the products in use",
+                      "bn": "স্যালনের দেওয়ালে লোগো, different style লেখা আর তাকে সাজানো প্রোডাক্ট",
+                      "hi": "सैलून की दीवार पर लोगो, different style लिखा हुआ और शेल्फ पर प्रोडक्ट" },
+    "alt_inside-mirror":  { "en": "Munawar at the mirror, with hair and skin products on the shelves",
+                      "bn": "আয়নার সামনে Munawar, তাকে চুল আর ত্বকের প্রোডাক্ট",
+                      "hi": "शीशे के सामने Munawar, शेल्फ पर बालों और त्वचा के प्रोडक्ट" },
+    "alt_at-work":  { "en": "Munawar shaping the hairline of a guest in the chair",
+                      "bn": "আয়নার সামনে এক অতিথির চুলের ধার ঠিক করছেন Munawar",
+                      "hi": "शीशे के सामने एक मेहमान की हेयरलाइन संवारते Munawar" },
     "alt_guest-1":  { "en": "Selfie with a smiling guest in a grey vest", "bn": "ধূসর স্লিভলেস টি-শার্ট পরা হাসিমুখ এক অতিথির সঙ্গে সেলফি", "hi": "ग्रे स्लीवलेस टी-शर्ट में मुस्कुराते एक मेहमान के साथ सेल्फ़ी" },
     "alt_guest-2":  { "en": "Selfie with a guest in glasses and a dark jacket", "bn": "চশমা আর গাঢ় রঙের জ্যাকেট পরা এক অতিথির সঙ্গে সেলফি", "hi": "चश्मे और गहरे रंग की जैकेट में एक मेहमान के साथ सेल्फ़ी" },
     "alt_guest-3":  { "en": "Selfie with a guest in an olive shirt", "bn": "জলপাই রঙের শার্ট পরা এক অতিথির সঙ্গে সেলফি", "hi": "ऑलिव रंग की शर्ट में एक मेहमान के साथ सेल्फ़ी" },

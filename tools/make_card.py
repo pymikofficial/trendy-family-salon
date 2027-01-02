@@ -49,11 +49,11 @@ STYLE = f"""
 .card>*{{position:absolute}}
 .card p{{white-space:nowrap}}
 .front{{color:{IVORY}}}
-.logo{{left:4.6mm;top:4.5mm;width:43.9mm}}
+.logo{{left:5mm;top:4.9mm;width:43.1mm}}
 .logo svg,.qr svg{{display:block;width:100%;height:auto}}
-.line{{left:52.9mm;top:13mm;width:.26mm;height:28mm;background:linear-gradient({INK},#c8993f 22%,#c8993f 78%,{INK})}}
-.name{{left:56.3mm;top:19.6mm;font:500 6.1mm/1 PL;color:#f1d48a;letter-spacing:.01em}}
-.tel{{left:56.5mm;top:29.4mm;font-size:2.72mm;font-weight:600;line-height:1;letter-spacing:.01em}}
+.line{{left:52.1mm;top:13mm;width:.26mm;height:28mm;background:linear-gradient({INK},#c8993f 22%,#c8993f 78%,{INK})}}
+.name{{left:55.4mm;top:20.6mm;font:500 5.9mm/1 PL;color:#f1d48a;letter-spacing:.01em}}
+.tel{{left:55.6mm;top:30.2mm;font-size:2.72mm;font-weight:600;line-height:1;letter-spacing:.01em}}
 .back{{color:#1b1712}}
 .qr{{left:5mm;top:7.5mm;width:39mm;height:39mm}}
 .scan{{left:48.6mm;top:6.6mm;font:500 5.2mm/1.15 PL;color:{BROWN}}}

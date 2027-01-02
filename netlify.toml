@@ -52,13 +52,20 @@
 
 [[redirects]]
   from = "/directions"
-  to = "https://www.google.com/maps/dir/?api=1&destination=22.50134%2C88.35223"
+  to = "https://www.google.com/maps/dir/?api=1&destination=22.50134%2C88.35223&destination_place_id=ChIJ7T7pph9xAjoRBr0repiC49I"
   status = 302
   force = true
 
 [[redirects]]
   from = "/map"
   to = "/directions"
+  status = 302
+  force = true
+
+# Opens the star box of the salon on Google
+[[redirects]]
+  from = "/review"
+  to = "https://g.page/r/CQa9K3qYguPSEAE/review"
   status = 302
   force = true
 

@@ -3,7 +3,7 @@
 
     python3 tools/check.py
 
-It reads the three pages in site/ (English, Bengali, Hindi) and the page behind the metal card's
+It reads the three pages in site/ (English, Bengali, Hindi) and the page behind the visiting card's
 QR code, and fails loudly if a phone number, price, link, photo, address or language has drifted
 out of step. Only the Python standard library is needed.
 """
@@ -111,7 +111,7 @@ for key, line in lines:
 notes.append(f"{len(lines)} lines, each in {len(build.LANGS)} languages")
 
 redirects = {r["from"] for r in tomllib.load(open(os.path.join(ROOT, "netlify.toml"), "rb")).get("redirects", [])}
-need("/card" not in redirects, "/card is forwarded in netlify.toml, it should open site/card.html, the page behind the QR code on the metal card")
+need("/card" not in redirects, "/card is forwarded in netlify.toml, it should open site/card.html, the page behind the QR code on the visiting card")
 
 same = {}          # things that must be identical on all three pages
 def alike(name, value):
@@ -249,7 +249,7 @@ for lang, L in build.LANGS.items():
         notes.append(f"      WhatsApp {', '.join(show(n) for n in wa)}; calls {', '.join(show(t) for t in tels)}")
         notes.append(f"      map point {lat}, {lng}; hours {spec['opens']} to {spec['closes']}; price range {salon.get('priceRange')}")
 
-# 7. The page behind the QR code on the metal card, and the contact it saves
+# 7. The page behind the QR code on the visiting card, and the contact it saves
 with open(os.path.join(SITE, build.CONTACT), encoding="utf-8", newline="") as f:
     contact = f.read()
 need("\n" not in contact.replace("\r\n", ""), "the contact file lost its Windows line ends, phones may refuse it")
