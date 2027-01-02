@@ -16,7 +16,9 @@
     "updated": "2027-01-02",
     "google_place": "ChIJ7T7pph9xAjoRBr0repiC49I",
     "google_cid": "15196133159074512134",
-    "google_review": "https://g.page/r/CQa9K3qYguPSEAE/review"
+    "google_review": "https://g.page/r/CQa9K3qYguPSEAE/review",
+    "facebook": "https://www.facebook.com/profile.php?id=61598282195439",
+    "instagram": ""
   },
 
   "words": {
@@ -116,9 +118,9 @@
                       "bn": "আসার আগে একবার দেখে নিন চেয়ার, আয়না আর দেওয়াল জুড়ে চেনা মুখের ছবি।",
                       "hi": "आने से पहले देख लीजिए चेयर, शीशे और दीवार पर लगी जाने-पहचाने चेहरों की तस्वीरें।" },
     "book_chair":   { "en": "Book your chair", "bn": "চেয়ার বুক করুন", "hi": "अपनी चेयर बुक करें" },
-    "tour_aria":    { "en": "Video tour of the inside of Trendy Family Salon, one and a half minutes, no sound",
-                      "bn": "Trendy Family Salon-এর ভেতরের ভিডিও, দেড় মিনিট, শব্দ নেই",
-                      "hi": "Trendy Family Salon के अंदर का वीडियो, डेढ़ मिनट, बिना आवाज़" },
+    "day_aria":     { "en": "A 27 second film with music, one day at Trendy Family Salon from 9 AM to 10 PM",
+                      "bn": "২৭ সেকেন্ডের ভিডিও, গান সহ, সকাল ৯টা থেকে রাত ১০টা পর্যন্ত Trendy Family Salon-এর একটা দিন",
+                      "hi": "27 सेकंड का वीडियो, म्यूज़िक के साथ, सुबह 9 से रात 10 बजे तक Trendy Family Salon का एक दिन" },
 
     "welcome_aria": { "en": "Munawar welcomes you to Trendy Family Salon and opens the door, 26 seconds, with sound",
                       "bn": "Munawar আপনাকে Trendy Family Salon-এ স্বাগত জানিয়ে দরজা খুলে দিচ্ছেন, ২৬ সেকেন্ড, শব্দ আছে",
@@ -126,7 +128,6 @@
     "welcome_cap":  { "en": "Munawar opens the door for you. A 26 second film, with sound.",
                       "bn": "Munawar নিজে দরজা খুলে দিচ্ছেন। ২৬ সেকেন্ড, শব্দ আছে।",
                       "hi": "Munawar खुद आपके लिए दरवाज़ा खोलते हैं। 26 सेकंड, आवाज़ के साथ।" },
-    "tour_cap":     { "en": "Full tour", "bn": "পুরো স্যালন", "hi": "पूरा सैलून" },
 
     "guests_eyebrow":{ "en": "Guests", "bn": "অতিথি", "hi": "मेहमान" },
     "guests_h2":    { "en": "Familiar faces", "bn": "চেনা মুখ", "hi": "जाने-पहचाने चेहरे" },
@@ -218,6 +219,9 @@
     "alt_guest-3":  { "en": "Selfie with a guest in an olive shirt", "bn": "জলপাই রঙের শার্ট পরা এক অতিথির সঙ্গে সেলফি", "hi": "ऑलिव रंग की शर्ट में एक मेहमान के साथ सेल्फ़ी" },
     "alt_guest-4":  { "en": "Selfie with a smiling guest in a white vest", "bn": "সাদা স্লিভলেস টি-শার্ট পরা হাসিমুখ এক অতিথির সঙ্গে সেলফি", "hi": "सफ़ेद स्लीवलेस टी-शर्ट में मुस्कुराते एक मेहमान के साथ सेल्फ़ी" },
     "alt_guest-5":  { "en": "A guest in a cap and printed t-shirt, standing with the stylist", "bn": "টুপি আর ছাপা টি-শার্ট পরা এক অতিথি, স্টাইলিস্টের পাশে", "hi": "टोपी और प्रिंटेड टी-शर्ट में एक मेहमान, स्टाइलिस्ट के साथ" },
+
+    "official":       { "en": "This is the only official website of Trendy Family Salon, Prince Anwar Shah Road.", "bn": "প্রিন্স আনোয়ার শাহ রোডের Trendy Family Salon-এর এটাই একমাত্র অফিসিয়াল ওয়েবসাইট।", "hi": "प्रिंस अनवर शाह रोड के Trendy Family Salon की यही एकमात्र आधिकारिक वेबसाइट है।" },
+    "follow_t":       { "en": "Follow us", "bn": "ফলো করুন", "hi": "फॉलो करें" },
 
     "send_title":     { "en": "Send to a customer | Trendy Family Salon", "bn": "কাস্টমারকে পাঠান | Trendy Family Salon", "hi": "ग्राहक को भेजें | Trendy Family Salon" },
     "send_desc":      { "en": "For Munawar. The review code to show, and one button that sends the website and the review link on WhatsApp.", "bn": "Munawar-এর জন্য। দেখানোর রিভিউ কোড, আর এক বোতামে WhatsApp-এ ওয়েবসাইট আর রিভিউ লিঙ্ক।", "hi": "Munawar के लिए। दिखाने का रिव्यू कोड, और एक बटन से WhatsApp पर वेबसाइट और रिव्यू लिंक।" },

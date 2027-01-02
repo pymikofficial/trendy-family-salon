@@ -121,7 +121,7 @@
 # Old file addresses from the first version of the site
 [[redirects]]
   from = "/assets/salon-tour.mp4"
-  to = "/assets/video/salon-tour.mp4"
+  to = "/assets/video/one-day-bn.mp4"
   status = 301
 
 [[redirects]]
@@ -136,7 +136,17 @@
 
 [[redirects]]
   from = "/assets/img/tour-poster.jpg"
-  to = "/assets/img/tour-cover.webp"
+  to = "/assets/img/one-day-bn.webp"
+  status = 301
+
+[[redirects]]
+  from = "/assets/video/salon-tour.mp4"
+  to = "/assets/video/one-day-bn.mp4"
+  status = 301
+
+[[redirects]]
+  from = "/assets/img/tour-cover.webp"
+  to = "/assets/img/one-day-bn.webp"
   status = 301
 
 [[headers]]
@@ -151,5 +161,20 @@
 
 [[headers]]
   for = "/hi/site.webmanifest"
+  [headers.values]
+    Content-Type = "application/manifest+json; charset=utf-8"
+
+[[headers]]
+  for = "/send.webmanifest"
+  [headers.values]
+    Content-Type = "application/manifest+json; charset=utf-8"
+
+[[headers]]
+  for = "/bn/send.webmanifest"
+  [headers.values]
+    Content-Type = "application/manifest+json; charset=utf-8"
+
+[[headers]]
+  for = "/hi/send.webmanifest"
   [headers.values]
     Content-Type = "application/manifest+json; charset=utf-8"

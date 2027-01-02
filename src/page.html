@@ -211,7 +211,6 @@ section{padding:88px 0}
 .look .wide .shot{position:relative;aspect-ratio:4/3}
 .look .wide img{position:absolute;inset:0}
 .look .vid{position:relative;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--ink-3)}
-.look .vid span{position:absolute;left:10px;top:10px;padding:4px 12px;border-radius:999px;background:rgba(15,14,12,.78);color:var(--gold-soft);font-size:.8rem;font-weight:600;pointer-events:none}
 @media(min-width:900px){.look{grid-template-columns:repeat(4,1fr);gap:18px;margin-top:64px}.look .wide .shot{aspect-ratio:auto;height:100%}}
 
 /* guests */
@@ -264,6 +263,7 @@ footer{padding:48px 0 128px;border-top:1px solid var(--line);color:var(--muted);
 .foot img{width:176px;height:auto;margin:0 0 18px -6px}
 .foot b{display:none}
 .foot address{font-style:normal;line-height:1.7}
+.official{margin-top:14px;max-width:38ch;text-wrap:pretty}
 .foot a:not(.btn){text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;display:inline-block;padding:2px 0}
 .foot a:not(.btn):hover{color:var(--gold-soft)}
 .foot-side{display:grid;gap:14px;justify-items:start}
@@ -457,6 +457,7 @@ footer{padding:48px 0 128px;border-top:1px solid var(--line);color:var(--muted);
           <div class="row"><svg aria-hidden="true"><use href="#i-clock"/></svg><div><b>[[hours_t]]</b><span id="hours" data-open="{{OPEN}}" data-close="{{CLOSE}}" data-now-open="[[=now_open]]" data-now-closing="[[=now_closing]]" data-now-early="[[=now_early]]" data-now-late="[[=now_late]]">[[hours_line]]</span><span class="status js-open" hidden><span class="dot" aria-hidden="true"></span><span class="js-open-text"></span></span></div></div>
           <div class="row"><svg aria-hidden="true"><use href="#i-call"/></svg><div><b>[[phone_t]]</b><span id="phone">WhatsApp <a href="{{WA}}" target="_blank" rel="noopener">{{WA_SHOW}}</a><br>[[call]] <a href="tel:{{TEL1}}">{{TEL1_SHOW}}</a> [[or]] <a href="tel:{{TEL2}}">{{TEL2_SHOW}}</a></span></div></div>
           <div class="row"><svg aria-hidden="true"><use href="#i-star"/></svg><div><b>Google</b><span><a href="{{REVIEW}}" target="_blank" rel="noopener">[[review_btn]]</a></span><small>[[review_sub]]</small></div></div>
+          <div class="row"><svg aria-hidden="true"><use href="#i-share"/></svg><div><b>[[follow_t]]</b><span>{{FOLLOW}}</span></div></div>
           <div class="cta-row">
             <a class="btn btn-gold" href="{{WA}}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span></a>
             <a class="btn btn-line" href="{{DIR}}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg><span>[[directions]]</span></a>
@@ -483,7 +484,8 @@ footer{padding:48px 0 128px;border-top:1px solid var(--line);color:var(--muted);
     <div>
       <img src="/assets/logo/logo-dark.svg" width="176" height="176" alt="Trendy Family Salon. Hair, beauty, family care" loading="lazy">
       <b>Trendy Family Salon</b>
-      <address>[[address]]<br>[[hours_line]]<br><a href="tel:{{TEL1}}">{{TEL1_SHOW}}</a>, <a href="tel:{{TEL2}}">{{TEL2_SHOW}}</a></address>
+      <address>[[address]]<br>[[hours_line]]<br><a href="tel:{{TEL1}}">{{TEL1_SHOW}}</a>, <a href="tel:{{TEL2}}">{{TEL2_SHOW}}</a><br>{{FOLLOW}}</address>
+      <p class="official">[[official]]</p>
     </div>
     <div class="foot-side">
       <a class="btn btn-line btn-sm" href="{{REVIEW}}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-star"/></svg><span>[[review_btn]]</span></a>

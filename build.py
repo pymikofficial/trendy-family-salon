@@ -47,6 +47,9 @@ GOOGLE_PAGE = "https://www.google.com/maps?cid=" + FACTS["google_cid"]
 DIRECTIONS = ("https://www.google.com/maps/dir/?api=1&destination=" + quote(f"Trendy Family Salon, {FACTS['street_address']}, Kolkata {FACTS['pin']}", safe="")
               + f"&destination_place_id={FACTS['google_place']}")
 
+# The salon's own pages elsewhere. Leave one empty in content/site.json and it does not show.
+SOCIAL = [(name, FACTS[key]) for name, key in (("Facebook", "facebook"), ("Instagram", "instagram")) if FACTS.get(key)]
+
 
 def fill(line, **values):
     """Puts values into the {curly} slots of a line and leaves every other slot alone."""
@@ -102,7 +105,7 @@ def gallery(w):
     return "\n".join(out)
 
 
-LOOK = [  # the photos under the film in Step inside, None is the long tour
+LOOK = [  # the photos under the film in Step inside, None is the one day film
     ("at-work", [560, 1100], "(min-width:900px) 580px, 92vw", 1400, 1050),
     ("inside-chair", [360, 720], "(min-width:900px) 281px, 46vw", 900, 1350),
     ("inside-wall", [360, 720], "(min-width:900px) 281px, 46vw", 900, 1350),
@@ -112,12 +115,13 @@ LOOK = [  # the photos under the film in Step inside, None is the long tour
 ]
 
 
-def look(w):
+def look(lang, w):
     out = []
     for item in LOOK:
         if item is None:
-            out.append(f'        <li class="vid"><video src="/assets/video/salon-tour.mp4" poster="/assets/img/tour-cover.webp" controls muted playsinline '
-                       f'preload="none" width="478" height="850" aria-label="{attr(w["tour_aria"])}"></video><span aria-hidden="true">{text(w["tour_cap"])}</span></li>')
+            film = "one-day-" + ("hi" if lang == "hi" else "bn")      # the small lines in the film are Bengali or Hindi
+            out.append(f'        <li class="vid"><video src="/assets/video/{film}.mp4" poster="/assets/img/{film}.webp" controls playsinline '
+                       f'preload="none" width="720" height="1280" aria-label="{attr(w["day_aria"])}"></video></li>')
             continue
         stem, widths, sizes, width, height = item
         alt = w["alt_" + stem]
@@ -151,6 +155,7 @@ def structured_data(lang, w, url):
               for panel in PRICES for g in PRICES[panel] for i in g["items"]]
     salon = {
         "@type": "HairSalon", "@id": SALON_ID, "name": "Trendy Family Salon",
+        "alternateName": ["ট্রেন্ডি ফ্যামিলি স্যালন", "ट्रेंडी फैमिली सैलून"],
         "description": w["about_business"],
         "url": ORIGIN + "/",
         "image": [f"{ORIGIN}/assets/img/{name}.jpg" for name in ("storefront-night", "at-work", "team", "inside-chair")],
@@ -163,7 +168,7 @@ def structured_data(lang, w, url):
         "address": {"@type": "PostalAddress", "streetAddress": FACTS["street_address"], "addressLocality": "Kolkata",
                     "addressRegion": "West Bengal", "postalCode": FACTS["pin"], "addressCountry": "IN"},
         "geo": {"@type": "GeoCoordinates", "latitude": float(FACTS["lat"]), "longitude": float(FACTS["lng"])},
-        "hasMap": GOOGLE_PAGE, "sameAs": [GOOGLE_PAGE],
+        "hasMap": GOOGLE_PAGE, "sameAs": [GOOGLE_PAGE] + [link for _, link in SOCIAL],
         "openingHoursSpecification": [{"@type": "OpeningHoursSpecification",
             "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
             "opens": FACTS["open"], "closes": FACTS["close"]}],
@@ -216,13 +221,14 @@ def page(lang):
         "TEL1": FACTS["call_1"], "TEL1_SHOW": show(FACTS["call_1"]),
         "TEL2": FACTS["call_2"], "TEL2_SHOW": show(FACTS["call_2"]),
         "DIR": attr(DIRECTIONS), "REVIEW": attr(FACTS["google_review"]),
+        "FOLLOW": ", ".join(f'<a href="{attr(link)}" target="_blank" rel="noopener me">{name}</a>' for name, link in SOCIAL),
         "MAP_EMBED": attr(f"https://www.google.com/maps?q={FACTS['lat']},{FACTS['lng']}&z=17&hl={lang}&output=embed"),
         "SHARE": attr("https://wa.me/?text=" + quote(w["share_text"] + " " + url, safe="")),
         "OPEN": FACTS["open"], "CLOSE": FACTS["close"], "YEAR": FACTS["year"],
         "CREDIT": fill(text(w["credit"]), link=link),
         "STRIP": f"      {strip}\n      {strip}",
         "MENU_GENTS": price_panel(lang, w, "gents"), "MENU_LADIES": price_panel(lang, w, "ladies"),
-        "GALLERY": gallery(w), "LOOK": look(w),
+        "GALLERY": gallery(w), "LOOK": look(lang, w),
         "PIC_MUNAWAR": photo("munawar", [480, 900], "(min-width:900px) 400px, 92vw", w["alt_munawar"], 1200, 1500),
         "PIC_HERO_A": photo("storefront-night", [480, 800], "(min-width:900px) 304px, 62vw", w["alt_night"], 1000, 1333, lazy=False, extra=' fetchpriority="high"'),
         "PIC_HERO_B": photo("guest-5", [400, 718], "(min-width:900px) 212px, 43vw", w["alt_guest-5"], 718, 949, lazy=False),
