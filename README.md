@@ -89,6 +89,13 @@ On 2 January 2027 Munawar sent the logo he uses on his T-shirts and his door, th
 - `site/assets/logo` holds the ones the pages show, in the header, the footer, the scan page and the 404 page.
 - After a change in `tools/logo`, run `tools/make_logo.py`, `tools/build_share_cards.py`, `tools/make_card.py` and `python3 build.py`, in this order.
 
+## Munawar is calling
+
+The round picture of Munawar under the first buttons, and on top of the card's scan page, opens a 15 second film
+where he invites people himself. `site/assets/video/call-bn.mp4` has Bengali words and is used on the English and
+Bengali pages, `call-hi.mp4` has Hindi words. These two are cut to start when the call is picked up, because the
+button on the page already does the ringing. Without JavaScript the link simply plays the film.
+
 ## Asking for reviews
 
 One code, one job. `tools/make_review_qr.py` draws `print/trendy-review-phone.png` for Munawar's gallery, `print/trendy-review-counter.pdf` (A5) for the counter or the mirror, and the code on `/send`. All of them open `/review`, and `netlify.toml` sends that to the star box of the salon on Google, so a printed code can be pointed elsewhere without printing again. Never remove that forward.

@@ -130,6 +130,11 @@ def look(lang, w):
     return "\n".join(out)
 
 
+def call_film(lang):
+    """The film "Munawar is calling". This cut starts when the call is picked up, the button on the page was the ringing."""
+    return f'/assets/video/call-{"hi" if lang == "hi" else "bn"}.mp4'
+
+
 def price_panel(lang, w, panel):
     """One price list. Every row is a WhatsApp link with that service already typed out."""
     who_en = DATA["words"][panel]["en"]
@@ -228,7 +233,7 @@ def page(lang):
         "CREDIT": fill(text(w["credit"]), link=link),
         "STRIP": f"      {strip}\n      {strip}",
         "MENU_GENTS": price_panel(lang, w, "gents"), "MENU_LADIES": price_panel(lang, w, "ladies"),
-        "GALLERY": gallery(w), "LOOK": look(lang, w),
+        "GALLERY": gallery(w), "LOOK": look(lang, w), "CALL_FILM": call_film(lang),
         "PIC_MUNAWAR": photo("munawar", [480, 900], "(min-width:900px) 400px, 92vw", w["alt_munawar"], 1200, 1500),
         "PIC_HERO_A": photo("storefront-night", [480, 800], "(min-width:900px) 304px, 62vw", w["alt_night"], 1000, 1333, lazy=False, extra=' fetchpriority="high"'),
         "PIC_HERO_B": photo("guest-5", [400, 718], "(min-width:900px) 212px, 43vw", w["alt_guest-5"], 718, 949, lazy=False),
@@ -266,7 +271,7 @@ def card_page(lang):
         "SHARE_CARD": f'{ORIGIN}/assets/img/{L["card"]}',
         "LANGBAR": "\n".join(f'  <a href="{o["path"]}card" lang="{code}" hreflang="{code}"' + (' aria-current="true"' if o is L else "") + f'>{o["label"]}</a>'
                              for code, o in LANGS.items()),
-        "VCF": CONTACT,
+        "VCF": CONTACT, "CALL_FILM": call_film(lang),
         "WA_CARD": attr(whatsapp(w["msg_scan"])), "WA_SHOW": show(FACTS["whatsapp"]),
         "TEL1": FACTS["call_1"], "TEL1_SHOW": show(FACTS["call_1"]),
         "DIR": attr(DIRECTIONS), "REVIEW": attr(FACTS["google_review"]),

@@ -283,6 +283,22 @@ footer{padding:48px 0 128px;border-top:1px solid var(--line);color:var(--muted);
 @media(max-width:340px){.dock{gap:6px}.dock .btn{padding:0 4px;gap:5px;font-size:.84rem}}
 @media(min-width:760px){.dock{display:none}}
 
+/* Munawar is calling, his short film opens over the page */
+.ringing{display:inline-flex;align-items:center;gap:14px;max-width:100%;padding:8px 10px 8px 8px;border:1px solid var(--line);border-radius:999px;background:rgba(226,180,60,.09);color:var(--ivory);text-decoration:none;transition:border-color .2s ease,background .2s ease}
+.ringing:hover{border-color:var(--gold);background:rgba(226,180,60,.16)}
+.ringing .face{position:relative;flex:none;width:56px;height:56px}
+.ringing .face img{width:56px;height:56px;border-radius:50%;border:2px solid var(--gold)}
+.ringing .face::after{content:"";position:absolute;inset:0;border:2px solid var(--gold);border-radius:50%;animation:ringing 1.7s ease-out infinite}
+@keyframes ringing{from{transform:scale(1);opacity:.85}to{transform:scale(1.55);opacity:0}}
+.ringing b,.ringing small{display:block;line-height:1.35}
+.ringing b{font-size:1.05rem;font-weight:700}
+.ringing small{font-size:.9rem;color:var(--ivory-dim)}
+.ringing .pick{flex:none;display:grid;place-items:center;width:44px;height:44px;margin-left:4px;border-radius:50%;background:#1c8243;color:#fff}
+.ringing .pick svg{width:22px;height:22px}
+.ring-row{margin:22px 0 4px}
+.film{display:flex;flex-direction:column;align-items:center;gap:14px}
+.film video{display:block;width:auto;height:min(76vh,150vw);height:min(76dvh,150vw);aspect-ratio:9/16;border-radius:18px;background:#000}
+
 /* gentle reveal on scroll, only when scripts run */
 .js .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
 .js .reveal.in{opacity:1;transform:none}
@@ -291,7 +307,8 @@ footer{padding:48px 0 128px;border-top:1px solid var(--line);color:var(--muted);
   html{scroll-behavior:auto}
   .strip-track{animation:none}
   .js .reveal{opacity:1;transform:none;transition:none}
-  .shot img,.btn{transition:none}
+  .shot img,.btn,.ringing{transition:none}
+  .ringing .face::after{animation:none;opacity:0}
 }
 
 @font-face{font-family:"Tiro";font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/tiro-hindi.woff2) format("woff2")}
@@ -394,6 +411,7 @@ h2{font-size:clamp(1.95rem,4.8vw,2.9rem)}
           <a class="btn btn-gold" href="https://wa.me/919330671177?text=%E0%A4%B9%E0%A5%88%E0%A4%B2%E0%A5%8B%20Munawar%2C%20%E0%A4%AE%E0%A5%88%E0%A4%82%E0%A4%A8%E0%A5%87%20Trendy%20Family%20Salon%20%E0%A4%95%E0%A5%80%20%E0%A4%B5%E0%A5%87%E0%A4%AC%E0%A4%B8%E0%A4%BE%E0%A4%87%E0%A4%9F%20%E0%A4%A6%E0%A5%87%E0%A4%96%E0%A5%80%20%E0%A4%B9%E0%A5%88%E0%A5%A4%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%B8%E0%A5%88%E0%A4%B2%E0%A5%82%E0%A4%A8%20%E0%A4%86%E0%A4%A8%E0%A4%BE%20%E0%A4%B9%E0%A5%88%E0%A5%A4" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp पर बुक करें</span></a>
           <a class="btn btn-line" href="tel:+919748800113"><svg aria-hidden="true"><use href="#i-call"/></svg><span><span class="wide">सैलून को </span>कॉल<span class="wide"> करें</span></span></a>
         </div>
+        <p class="ring-row"><a class="ringing" id="ringing" href="/assets/video/call-hi.mp4"><span class="face"><img src="/assets/img/munawar-face.webp" width="56" height="56" alt=""></span><span><b>Munawar बुला रहे हैं</b><small>कॉल उठाइए, 15&nbsp;सेकंड</small></span><span class="pick"><svg aria-hidden="true"><use href="#i-call"/></svg></span></a></p>
         <ul class="facts-line">
           <li><a href="#visit" class="js-open"><span class="dot" aria-hidden="true"></span><span class="js-open-text">रोज़ खुला, सुबह 9 बजे से रात 10 बजे तक</span></a></li>
           <li><a href="#visit"><svg aria-hidden="true"><use href="#i-pin"/></svg><span>प्रिंस अनवर शाह रोड, लेक गार्डन्स फ्लाईओवर के सामने</span></a></li>
@@ -617,6 +635,8 @@ h2{font-size:clamp(1.95rem,4.8vw,2.9rem)}
   <a class="btn btn-line" href="https://www.google.com/maps/dir/?api=1&amp;destination=Trendy%20Family%20Salon%2C%20261%2F3%20Prince%20Anwar%20Shah%20Road%2C%20Manna%20Khabar%20More%2C%20Kolkata%20700033&amp;destination_place_id=ChIJ7T7pph9xAjoRBr0repiC49I" target="_blank" rel="noopener" aria-label="मैप और रास्ता"><svg aria-hidden="true"><use href="#i-pin"/></svg><span>मैप</span></a>
 </nav>
 
+<dialog class="lb" id="call" aria-label="Munawar आपको सैलून बुला रहे हैं, 15 सेकंड का वीडियो, आवाज़ के साथ"><button type="button" aria-label="कॉल खत्म करें">&times;</button><div class="film"><video playsinline controls preload="none" width="720" height="1280" aria-label="Munawar आपको सैलून बुला रहे हैं, 15 सेकंड का वीडियो, आवाज़ के साथ"></video><a class="btn btn-gold" href="https://wa.me/919330671177?text=%E0%A4%B9%E0%A5%88%E0%A4%B2%E0%A5%8B%20Munawar%2C%20%E0%A4%AE%E0%A5%88%E0%A4%82%E0%A4%A8%E0%A5%87%20Trendy%20Family%20Salon%20%E0%A4%95%E0%A5%80%20%E0%A4%B5%E0%A5%87%E0%A4%AC%E0%A4%B8%E0%A4%BE%E0%A4%87%E0%A4%9F%20%E0%A4%A6%E0%A5%87%E0%A4%96%E0%A5%80%20%E0%A4%B9%E0%A5%88%E0%A5%A4%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%B8%E0%A5%88%E0%A4%B2%E0%A5%82%E0%A4%A8%20%E0%A4%86%E0%A4%A8%E0%A4%BE%20%E0%A4%B9%E0%A5%88%E0%A5%A4" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp पर बुक करें</span></a></div></dialog>
+
 <dialog class="lb" id="lb" aria-label="फोटो"><button type="button" aria-label="फोटो बंद करें">&times;</button></dialog>
 
 <script>
@@ -690,6 +710,21 @@ h2{font-size:clamp(1.95rem,4.8vw,2.9rem)}
       });
     });
     lb.addEventListener("click", function(e){ if(e.target !== big) lb.close(); });
+  }
+
+  // Munawar is calling. The link alone plays the film, with this script it opens over the page
+  var ringing = $("#ringing"), call = $("#call");
+  if(ringing && call && call.showModal){
+    var film = $("video", call);
+    ringing.addEventListener("click", function(e){
+      e.preventDefault();
+      if(film.getAttribute("src")) film.currentTime = 0; else film.src = ringing.href;
+      call.showModal();
+      var p = film.play();
+      if(p) p.catch(function(){});
+    });
+    call.addEventListener("click", function(e){ if(e.target === call || e.target.closest("button")) call.close(); });
+    call.addEventListener("close", function(){ film.pause(); });
   }
 
   // Share button uses the phone's own share sheet when it has one

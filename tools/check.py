@@ -273,9 +273,10 @@ for lang, L in build.LANGS.items():
     maker = [h for h in hrefs if h.startswith("https://wa.me/" + build.MAKER)]
     need(len(maker) == 1 and "Trendy Family Salon" in unquote(maker[0]), "the line for people who want such a card is missing")
     wa = [h for h in hrefs if h.startswith("https://wa.me/") and h not in maker]
-    need(len(wa) == 1 and urlparse(wa[0]).path == "/" + build.FACTS["whatsapp"], f"WhatsApp button is wrong: {wa}")
+    need(len(wa) == 2 and len(set(wa)) == 1 and urlparse(wa[0]).path == "/" + build.FACTS["whatsapp"], f"WhatsApp button is wrong: {wa}")
     need(wa and "scan" in unquote(wa[0]).lower(), "the WhatsApp message does not say that the card was scanned")
     need("tel:" + build.FACTS["call_1"] in hrefs, "the call button is missing")
+    need(build.call_film(lang) in hrefs and '<dialog class="lb" id="call"' in page, "the call from Munawar is missing")
     need(any("google.com/maps/dir" in h and "destination_place_id=" + build.FACTS["google_place"] in h for h in hrefs), "the directions button does not open the salon on Google Maps")
     need(any(h == build.FACTS["google_review"] for h in hrefs), "the Google review button is missing")
     for n in (build.FACTS["whatsapp"], build.FACTS["call_1"]):
