@@ -94,6 +94,11 @@ On 2 January 2027 Munawar sent the logo he uses on his T-shirts and his door, th
 The site is registered there under Soumik's own Google account, since 2 January 2027. `site/google47a9ce0e297b1eb4.html`
 is Google's proof for it, so never delete that file. Search Console shows which words people type before they see the site.
 
+## Which page brings customers
+
+Films on Facebook end with `/fb` and films on Instagram with `/ig`. Both open Munawar's WhatsApp, and the ready message
+says on which page the customer saw the film.
+
 ## Munawar is calling
 
 The round picture of Munawar under the first buttons, and on top of the card's scan page, opens a 15 second film

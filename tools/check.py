@@ -315,6 +315,7 @@ for lang, L in build.LANGS.items():
     need("{{" not in page and "[[" not in page and "\u2014" not in page, "an unfilled marker or an em dash in the page")
     need(json.load(open(os.path.join(SITE, L["path"].strip("/"), "send.webmanifest"), encoding="utf-8"))["start_url"] == L["path"] + "send", "the home screen icon opens another page")
 where = ""
+need({"/fb", "/ig"} <= redirects, "/fb or /ig is missing in netlify.toml, the films on Facebook and Instagram use them")
 need("/review" in redirects, "/review is missing in netlify.toml, every printed review code opens it")
 notes.append(f"/send in {len(build.LANGS)} languages")
 

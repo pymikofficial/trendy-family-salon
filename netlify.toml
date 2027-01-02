@@ -44,6 +44,19 @@
   status = 302
   force = true
 
+# The same booking, but the message says where the customer saw the film. So Munawar's chat shows which page brings people.
+[[redirects]]
+  from = "/fb"
+  to = "https://wa.me/919330671177?text=Hi%20Munawar%2C%20I%20saw%20your%20film%20on%20Facebook%20and%20I%20want%20to%20visit%20your%20salon."
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/ig"
+  to = "https://wa.me/919330671177?text=Hi%20Munawar%2C%20I%20saw%20your%20film%20on%20Instagram%20and%20I%20want%20to%20visit%20your%20salon."
+  status = 302
+  force = true
+
 [[redirects]]
   from = "/whatsapp"
   to = "/book"
