@@ -199,7 +199,7 @@
     "scan_look_sub":  { "en": "A short video inside", "bn": "ছোট একটা ভিডিও", "hi": "अंदर का एक छोटा वीडियो" },
     "scan_credit":    { "en": "This card is designed by CosmikWork.", "bn": "এই কার্ড ডিজাইন করেছে CosmikWork।", "hi": "यह कार्ड CosmikWork ने डिज़ाइन किया है।" },
     "scan_want":      { "en": "Get one for your business", "bn": "আপনার ব্যবসার জন্য একটা বানান", "hi": "अपने बिज़नेस के लिए बनवाएँ" },
-    "msg_want":       { "en": "Hi Soumik, I scanned the Trendy Family Salon steel card and I want one for my business.", "bn": "নমস্কার সৌমিক, Trendy Family Salon-এর স্টিলের কার্ড স্ক্যান করে লিখছি। আমার ব্যবসার জন্য এমন একটা কার্ড চাই।", "hi": "नमस्ते सौमिक, मैंने Trendy Family Salon का स्टील कार्ड स्कैन किया। मुझे अपने बिज़नेस के लिए ऐसा कार्ड चाहिए।" },
+    "msg_want":       { "en": "Hi Soumik, I scanned the Trendy Family Salon card and I want one for my business.", "bn": "নমস্কার সৌমিক, Trendy Family Salon-এর কার্ড স্ক্যান করে লিখছি। আমার ব্যবসার জন্য এমন একটা কার্ড চাই।", "hi": "नमस्ते सौमिक, मैंने Trendy Family Salon का कार्ड स्कैन किया। मुझे अपने बिज़नेस के लिए ऐसा कार्ड चाहिए।" },
     "msg_scan":       { "en": "Hi Munawar, I scanned your card and I want to visit your salon.", "bn": "হ্যালো Munawar, আপনার কার্ড স্ক্যান করে লিখছি। আমি স্যালনে আসতে চাই। (Card scan)", "hi": "हैलो Munawar, मैंने आपका कार्ड स्कैन किया है। मुझे सैलून आना है। (Card scan)" }
   },
 
