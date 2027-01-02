@@ -52,7 +52,7 @@
 
 [[redirects]]
   from = "/directions"
-  to = "https://www.google.com/maps/dir/?api=1&destination=22.50134%2C88.35223&destination_place_id=ChIJ7T7pph9xAjoRBr0repiC49I"
+  to = "https://www.google.com/maps/dir/?api=1&destination=Trendy%20Family%20Salon%2C%20261%2F3%20Prince%20Anwar%20Shah%20Road%2C%20Manna%20Khabar%20More%2C%20Kolkata%20700033&destination_place_id=ChIJ7T7pph9xAjoRBr0repiC49I"
   status = 302
   force = true
 

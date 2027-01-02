@@ -208,9 +208,12 @@ for lang, L in build.LANGS.items():
             need(salon.get("priceRange") == want, f"priceRange should be {want!r}, found {salon.get('priceRange')!r}")
         need(len(salon["hasOfferCatalog"]["itemListElement"]) == len(p.rows), "the price list for Google has a different number of services")
         lat, lng = f"{salon['geo']['latitude']:.5f}", f"{salon['geo']['longitude']:.5f}"
-        for what, values in (("map", attr("iframe", "src")), ("directions link", [h for h in hrefs if "google.com/maps" in h])):
-            need(values and all(lat in unquote(v) and lng in unquote(v) for v in values),
-                 f"{what} does not use the same map point as the structured data ({lat}, {lng})")
+        need(all(lat in v and lng in v for v in attr("iframe", "src")) and attr("iframe", "src"),
+             f"map does not use the same map point as the structured data ({lat}, {lng})")
+        # the directions open the salon's own page on Google Maps, by its place ID, so the phone shows its name
+        ways = [h for h in hrefs if "google.com/maps/dir" in h]
+        need(ways and all("destination_place_id=" + build.FACTS["google_place"] in h for h in ways), "directions link does not carry the salon's place ID on Google Maps")
+        need(any(h == build.FACTS["google_review"] for h in hrefs), "the Google review button is missing")
         alike("the business block for Google", {k: salon[k] for k in ("@id", "url", "telephone", "address", "geo", "priceRange", "openingHoursSpecification")})
 
     # 5. One web address, and the three pages know about each other
@@ -273,7 +276,8 @@ for lang, L in build.LANGS.items():
     need(len(wa) == 1 and urlparse(wa[0]).path == "/" + build.FACTS["whatsapp"], f"WhatsApp button is wrong: {wa}")
     need(wa and "scan" in unquote(wa[0]).lower(), "the WhatsApp message does not say that the card was scanned")
     need("tel:" + build.FACTS["call_1"] in hrefs, "the call button is missing")
-    need(any("google.com/maps/dir" in h and build.FACTS["lat"] in h and build.FACTS["lng"] in h for h in hrefs), "the directions button does not use the salon's map point")
+    need(any("google.com/maps/dir" in h and "destination_place_id=" + build.FACTS["google_place"] in h for h in hrefs), "the directions button does not open the salon on Google Maps")
+    need(any(h == build.FACTS["google_review"] for h in hrefs), "the Google review button is missing")
     for n in (build.FACTS["whatsapp"], build.FACTS["call_1"]):
         need(show(n) in visible, f"{show(n)} is not printed on the page")
     need([(b["lang"], b["href"]) for b in p.bar] == [(c, o["path"] + "card") for c, o in build.LANGS.items()], "the language bar is wrong")

@@ -43,8 +43,8 @@ money = lambda n: f"₹{n:,}"
 
 # The salon on Google Maps. The place ID makes phones show the salon's name and not only a point on the map.
 GOOGLE_PAGE = "https://www.google.com/maps?cid=" + FACTS["google_cid"]
-DIRECTIONS = (f"https://www.google.com/maps/dir/?api=1&destination={FACTS['lat']}%2C{FACTS['lng']}"
-              f"&destination_place_id={FACTS['google_place']}")
+DIRECTIONS = ("https://www.google.com/maps/dir/?api=1&destination=" + quote(f"Trendy Family Salon, {FACTS['street_address']}, Kolkata {FACTS['pin']}", safe="")
+              + f"&destination_place_id={FACTS['google_place']}")
 
 
 def fill(line, **values):

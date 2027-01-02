@@ -74,6 +74,7 @@ These work on the live address and are handy for messages, posters and QR codes.
 | `/card` | The page behind the QR code on the visiting card, `/bn/card` and `/hi/card` are the same in Bengali and Hindi. A real page, not a forward. Never remove it |
 | `/bangla` or `/bengali`, `/hindi`, `/english` | The site in that language |
 | `/directions` or `/map` | Google Maps directions to the door |
+| `/review` | The star box of the salon on Google, for reviews |
 | `/prices` or `/menu` | The price list |
 | `/gents`, `/ladies` | That price list, already opened |
 
@@ -93,7 +94,7 @@ One design for two uses. A PVC card, the plastic of an ATM card, for Munawar's o
 - `print/trendy-card-front.png` and `-back.png` are for a shop that prints one card at a time from pictures.
 - `print/trendy-card.pdf` is for a printer who cuts, with 3 mm of extra colour on every side.
 
-The QR code opens `/card`, a page with four big buttons: save the contact, WhatsApp, call, directions. Then the price list and the salon. The WhatsApp message from this page says that the card was scanned, so Munawar can tell where the customer came from. The last line on the page is for anyone who wants a card like it, and opens a WhatsApp chat with Soumik.
+The QR code opens `/card`, a page with five big buttons: save the contact, WhatsApp, call, directions, and a Google review. Then the price list and the salon. The WhatsApp message from this page says that the card was scanned, so Munawar can tell where the customer came from. The last line on the page is for anyone who wants a card like it, and opens a WhatsApp chat with Soumik.
 
 A printed card cannot be changed, so two rules hold for good. Never remove the card pages from `build.py`, and never rename the Netlify project `trendy-family-salon`. The netlify.app address keeps working after a .com is added. To send scans somewhere else, change the page at `/card`, not the card.
 
@@ -107,6 +108,6 @@ After changing a number, the address or the card picture, run `python3 build.py`
 
 ## Notes
 
-1. The map and the directions link use a map point, not a place search. Google still lists the salon at an old address, so a search by name would send people to the wrong place. Once the Google listing is corrected, the map can point at the listing instead.
+1. The Google listing was corrected on 2 January 2027, so the directions open the salon's own page on Google Maps by its place ID. The map on the page still uses the map point, because that is what draws the red pin. A second, older listing with the same name sits at the old Bikramgarh address, so never link to a plain search by name.
 2. The page sends a strict security policy. If you add anything loaded from another website, for example an analytics script, allow it in the `Content-Security-Policy` line in `netlify.toml` or the browser will block it.
 3. Plain text on the Bengali and Hindi pages uses the phone's own letters, so those pages stay light. Only the headings use our own fonts.
